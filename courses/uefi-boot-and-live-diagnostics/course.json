@@ -1,0 +1,10 @@
+{
+  "title": "UEFI Boot, Ventoy, and Custom Linux Diagnostic ISOs",
+  "tagline": "Trace x86-64 UEFI firmware, El Torito boot catalogs, and build self-contained RAM-booting Linux ISOs with QEMU.",
+  "track": "A",
+  "icon": "💿",
+  "status": "Active",
+  "level": "Undergrad Core + Hobbyist/Repro + Grad/Honors",
+  "prerequisites": "[Foundations (00)](./foundations/README.md), basic Linux terminal",
+  "tags": ["uefi", "ventoy", "iso9660", "grub2", "qemu"]
+}

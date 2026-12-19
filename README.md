@@ -1,10 +1,69 @@
 # Engineering Course Works
 
+<!-- STATS:START -->
+![Courses](https://img.shields.io/badge/Courses-3-0969DA?style=for-the-badge)
+![Modules](https://img.shields.io/badge/Modules-17-1A7F37?style=for-the-badge)
+![Hands-On Labs](https://img.shields.io/badge/Hands--On%20Labs-9-8250DF?style=for-the-badge)
+![Case Studies](https://img.shields.io/badge/Case%20Studies-11-BF8700?style=for-the-badge)
+![Active Tracks](https://img.shields.io/badge/Active%20Tracks-2%2F5-57606A?style=for-the-badge)
+<!-- STATS:END -->
+
 > **Learn computer science and systems engineering from first principles through real-world engineering problems, guided hands-on labs, hardware reproduction blueprints, and production-inspired debugging challenges.**
 
 This repository is a living, open-source engineering curriculum designed for **undergraduate CS/CE students and self-taught hobbyists starting with zero prior domain knowledge**, with dedicated **Hardware / Hobbyist Reproduction** blueprints and **Graduate / Honors extensions** for deeper study.
 
 Every course here is distilled from real engineering work — real architectures, working principles, pinouts and register maps, trade-offs, and hard-won debugging lessons — rebuilt into clean, self-contained, reproducible learning modules.
+
+---
+
+## Available Courses
+
+<!-- COURSES:START -->
+<table>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>🔧 <a href="./courses/embedded-linux-arm64-bringup/README.md">Embedded Linux and ARM64 SoC Bring-Up</a></h3>
+      <p><img src="https://img.shields.io/badge/Status-Active-1A7F37?style=flat-square" alt="Status: Active" /> <sub>Track A · Systems, OS &amp; Embedded Engineering</sub></p>
+      <p>Boot mainline Linux on ARM64 SoCs from ROM and Device Trees to MIPI displays, I2C drivers, and V4L2 cameras.</p>
+      <p>📚 <strong>9</strong> Modules · <strong>4</strong> Labs · <strong>5</strong> Case Studies</p>
+      <p><code>arm64</code> <code>linux-kernel</code> <code>device-tree</code> <code>i2c</code> <code>mipi</code></p>
+      <p><sub><a href="./courses/embedded-linux-arm64-bringup/README.md">Syllabus</a> · <a href="./courses/embedded-linux-arm64-bringup/setup/README.md">Setup</a> · <a href="./courses/embedded-linux-arm64-bringup/case-studies/README.md">Case Studies</a> · <a href="./courses/embedded-linux-arm64-bringup/reference/hardware-blueprint.md">Hardware Blueprint</a> · <a href="./courses/embedded-linux-arm64-bringup/capstone/README.md">Capstone</a></sub></p>
+    </td>
+    <td width="50%" valign="top">
+      <h3>💿 <a href="./courses/uefi-boot-and-live-diagnostics/README.md">UEFI Boot, Ventoy, and Custom Linux Diagnostic ISOs</a></h3>
+      <p><img src="https://img.shields.io/badge/Status-Active-1A7F37?style=flat-square" alt="Status: Active" /> <sub>Track A · Systems, OS &amp; Embedded Engineering</sub></p>
+      <p>Trace x86-64 UEFI firmware, El Torito boot catalogs, and build self-contained RAM-booting Linux ISOs with QEMU.</p>
+      <p>📚 <strong>2</strong> Modules · <strong>1</strong> Lab · <strong>1</strong> Case Study</p>
+      <p><code>uefi</code> <code>ventoy</code> <code>iso9660</code> <code>grub2</code> <code>qemu</code></p>
+      <p><sub><a href="./courses/uefi-boot-and-live-diagnostics/README.md">Syllabus</a> · <a href="./courses/uefi-boot-and-live-diagnostics/setup/README.md">Setup</a> · <a href="./courses/uefi-boot-and-live-diagnostics/case-studies/README.md">Case Studies</a> · <a href="./courses/uefi-boot-and-live-diagnostics/reference/hardware-blueprint.md">Hardware Blueprint</a> · <a href="./courses/uefi-boot-and-live-diagnostics/capstone/README.md">Capstone</a></sub></p>
+    </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>📡 <a href="./courses/embedded-routers-networking-telephony/README.md">Embedded Linux Routers, Networking &amp; Real-Time Telephony</a></h3>
+      <p><img src="https://img.shields.io/badge/Status-Active-1A7F37?style=flat-square" alt="Status: Active" /> <sub>Track B · Networking, Telephony &amp; Distributed Systems</sub></p>
+      <p>Build dual-SoC OpenWrt networking, firewall segmentation, single-threaded C event loops, ALSA audio, and Asterisk ARI telephony.</p>
+      <p>📚 <strong>6</strong> Modules · <strong>4</strong> Labs · <strong>5</strong> Case Studies</p>
+      <p><code>openwrt</code> <code>networking</code> <code>c-event-loop</code> <code>alsa</code> <code>telephony</code></p>
+      <p><sub><a href="./courses/embedded-routers-networking-telephony/README.md">Syllabus</a> · <a href="./courses/embedded-routers-networking-telephony/setup/README.md">Setup</a> · <a href="./courses/embedded-routers-networking-telephony/case-studies/README.md">Case Studies</a> · <a href="./courses/embedded-routers-networking-telephony/reference/hardware-blueprint.md">Hardware Blueprint</a> · <a href="./courses/embedded-routers-networking-telephony/capstone/README.md">Capstone</a></sub></p>
+    </td>
+    <td width="50%" valign="top"><sub><em>More courses coming soon — see <a href="./CATALOG.md">CATALOG.md</a> for all 5 tracks.</em></sub></td>
+  </tr>
+</table>
+
+<details>
+<summary><strong>📋 Compact Table View</strong> (click to expand)</summary>
+
+| Track | Course | Content | Status |
+| :--- | :--- | :--- | :--- |
+| 🖥️ **Track A** | 🔧 [**Embedded Linux and ARM64 SoC Bring-Up**](./courses/embedded-linux-arm64-bringup/README.md)<br><sub>Boot mainline Linux on ARM64 SoCs from ROM and Device Trees to MIPI displays, I2C drivers, and V4L2 cameras.</sub> | 9 Modules · 4 Labs · 5 Cases · Blueprint | ![Active](https://img.shields.io/badge/Status-Active-1A7F37?style=flat-square) |
+| 🖥️ **Track A** | 💿 [**UEFI Boot, Ventoy, and Custom Linux Diagnostic ISOs**](./courses/uefi-boot-and-live-diagnostics/README.md)<br><sub>Trace x86-64 UEFI firmware, El Torito boot catalogs, and build self-contained RAM-booting Linux ISOs with QEMU.</sub> | 2 Modules · 1 Lab · 1 Case · Blueprint | ![Active](https://img.shields.io/badge/Status-Active-1A7F37?style=flat-square) |
+| 📡 **Track B** | 📡 [**Embedded Linux Routers, Networking & Real-Time Telephony**](./courses/embedded-routers-networking-telephony/README.md)<br><sub>Build dual-SoC OpenWrt networking, firewall segmentation, single-threaded C event loops, ALSA audio, and Asterisk ARI telephony.</sub> | 6 Modules · 4 Labs · 5 Cases · Blueprint | ![Active](https://img.shields.io/badge/Status-Active-1A7F37?style=flat-square) |
+
+</details>
+<!-- COURSES:END -->
+
+> Full track breakdown, prerequisites, and roadmap: [**CATALOG.md**](./CATALOG.md).
 
 ---
 
@@ -49,7 +108,7 @@ Eng_Course_Works/
 ├── foundations/               # Module 00: Universal zero-prior-knowledge onboarding
 ├── courses/                   # Individual courses organized by slug (with modules/, labs/, reference/, case-studies/, capstone/)
 ├── templates/                 # Reusable course, module, lab, reference, and case-study templates
-└── scripts/                   # Helper scripts (e.g., new_course.sh)
+└── scripts/                   # Helper scripts (new_course.sh, build_index.py)
 ```
 
 ---

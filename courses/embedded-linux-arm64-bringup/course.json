@@ -1,0 +1,10 @@
+{
+  "title": "Embedded Linux and ARM64 SoC Bring-Up",
+  "tagline": "Boot mainline Linux on ARM64 SoCs from ROM and Device Trees to MIPI displays, I2C drivers, and V4L2 cameras.",
+  "track": "A",
+  "icon": "🔧",
+  "status": "Active",
+  "level": "Undergrad Core + Hobbyist/Repro + Grad/Honors",
+  "prerequisites": "[Foundations (00)](./foundations/README.md), basic C & Python 3",
+  "tags": ["arm64", "linux-kernel", "device-tree", "i2c", "mipi"]
+}

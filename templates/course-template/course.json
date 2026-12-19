@@ -1,0 +1,10 @@
+{
+  "title": "{{COURSE_TITLE}}",
+  "tagline": "One-sentence plain-English summary of what students will build and learn.",
+  "track": "A",
+  "icon": "📘",
+  "status": "Draft",
+  "level": "Undergrad Core + Hobbyist/Repro + Grad/Honors",
+  "prerequisites": "[Foundations (00)](./foundations/README.md)",
+  "tags": ["systems", "hands-on"]
+}
