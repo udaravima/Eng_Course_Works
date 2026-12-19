@@ -3,6 +3,7 @@
 > **Prerequisites:** [Environment Setup](../../setup/README.md)
 > **Estimated Reading Time:** 30–45 minutes
 > **Paired Lab:** [Lab 01](../../labs/lab-01-starter/README.md)
+> **Reference Blueprint:** [Hardware / System Blueprint](../../reference/hardware-blueprint.md)
 
 ---
 
@@ -37,6 +38,11 @@ flowchart LR
 | Trap | What It Looks Like | What Actually Happens | How to Avoid It |
 | :--- | :--- | :--- | :--- |
 | *Example trap* | *Symptom* | *True causal mechanism* | *Concrete guardrail* |
+
+---
+
+> **[Hardware / Hobbyist Track]**
+> *Add concrete CLI diagnostic commands, real register/pin references (linking to `../../reference/hardware-blueprint.md`), or a safe experiment a maker can run on their own machine or board.*
 
 ---
 

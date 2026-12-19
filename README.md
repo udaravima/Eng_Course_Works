@@ -1,38 +1,40 @@
 # Engineering Course Works
 
-> **Learn computer science and systems engineering from first principles through real-world engineering problems, guided hands-on labs, and production-inspired debugging challenges.**
+> **Learn computer science and systems engineering from first principles through real-world engineering problems, guided hands-on labs, hardware reproduction blueprints, and production-inspired debugging challenges.**
 
-This repository is a living, open-source university curriculum designed for **undergraduate Computer Science / Computer Engineering students starting with zero prior domain knowledge**, with dedicated **Graduate / Honors extensions** for deeper theoretical, architectural, and systems-level study.
+This repository is a living, open-source engineering curriculum designed for **undergraduate CS/CE students and self-taught hobbyists starting with zero prior domain knowledge**, with dedicated **Hardware / Hobbyist Reproduction** blueprints and **Graduate / Honors extensions** for deeper study.
 
-Every course here is distilled from real engineering work — real architectures, working principles, trade-offs, and hard-won debugging lessons — rebuilt into clean, self-contained, reproducible learning modules.
+Every course here is distilled from real engineering work — real architectures, working principles, pinouts and register maps, trade-offs, and hard-won debugging lessons — rebuilt into clean, self-contained, reproducible learning modules.
 
 ---
 
-## How to Start (For Students)
+## How to Start
 
 1. **New to command-line tools, Git, or systematic debugging?**
    Start with [**Foundations (Module 00)**](./foundations/README.md). It assumes no prior tooling knowledge and gets your environment ready for every course in this repository.
 2. **Browse the Course Catalog**
    Open [**CATALOG.md**](./CATALOG.md) to pick a course by topic track, difficulty level, or prerequisite chain.
 3. **Follow the Learning Loop inside each course:**
-   - **`setup/`** — Prepare and verify your lab environment before reading code.
+   - **`setup/`** — Prepare and verify your laptop lab environment (plus optional real-hardware safety guide).
    - **`modules/`** — Read the first-principles lesson, trace the causal chain, and answer `check-yourself.md`.
-   - **`labs/`** — Build from `starter/` first; check `solution/` only after you have attempted the lab or hit a verified blocker.
+   - **`labs/`** — Build from `starter/` first; check `solution/` only after you have attempted the lab or hit a verified blocker, then try the **Tinker & Explore** prompts.
+   - **`reference/`** — Dive into complete sanitized hardware blueprints (pinouts, I2C/register maps, init sequences) and end-to-end reproduction cookbooks.
    - **`case-studies/`** — Diagnose real-world failure modes ("Break & Fix" scenarios distilled from real engineering bugs).
    - **`capstone/`** — Integrate everything in an end-of-course mini-project graded against a clear rubric.
 
 ---
 
-## Dual-Track Learning Model
+## Three-Track Learning Model
 
-Every course supports two depth tiers in the same structure:
+Every course supports three depth/hands-on paths in the same clean structure:
 
 | Track | Target Audience | Focus |
 | :--- | :--- | :--- |
-| **Core Track (Undergraduate)** | 1st–4th year CS/CE students (zero prior domain knowledge) | First-principles intuition, mental models, guided step-by-step hands-on labs, clean working implementations, debugging fundamentals. |
+| **Core Track (Undergraduate)** | 1st–4th year CS/CE students & beginners (zero prior domain knowledge) | First-principles intuition, mental models, guided laptop-runnable hands-on labs, clean working implementations, debugging fundamentals. |
+| **Hardware / Hobbyist Track** | Makers, tinkerers & builders reproducing on real hardware | Full sanitized pinouts, I2C/register maps, CLI diagnostic recipes, cheap practice hardware options, safety guardrails, and end-to-end reproduction cookbooks (`reference/`). |
 | **Honors / Graduate Track** | Advanced undergrads & graduate students | Formal trade-offs, kernel/protocol/runtime internals, concurrency & failure-mode analysis, performance measurement, open-ended research & hardening extensions. |
 
-Look for **`[Grad / Honors Extension]`** callouts in lessons, labs, and capstone rubrics.
+Look for **`[Hardware / Hobbyist Track]`** and **`[Grad / Honors Extension]`** callouts in lessons, labs, and capstone rubrics.
 
 ---
 
@@ -42,11 +44,11 @@ Look for **`[Grad / Honors Extension]`** callouts in lessons, labs, and capstone
 Eng_Course_Works/
 ├── README.md                  # You are here
 ├── CATALOG.md                 # Master index of all courses, tracks, and prerequisites
-├── CURRICULUM_STANDARDS.md    # Pedagogical framework, lab standards, and privacy rules
+├── CURRICULUM_STANDARDS.md    # Pedagogical framework, lab standards, preservation & privacy rules
 ├── AGENTS.md                  # Instructions for AI agents maintaining this curriculum
 ├── foundations/               # Module 00: Universal zero-prior-knowledge onboarding
-├── courses/                   # Individual courses organized by slug
-├── templates/                 # Reusable course, module, lab, and case-study templates
+├── courses/                   # Individual courses organized by slug (with modules/, labs/, reference/, case-studies/, capstone/)
+├── templates/                 # Reusable course, module, lab, reference, and case-study templates
 └── scripts/                   # Helper scripts (e.g., new_course.sh)
 ```
 

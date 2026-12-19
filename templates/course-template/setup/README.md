@@ -1,8 +1,8 @@
 # Environment Setup — {{COURSE_TITLE}}
 
-> **Goal:** Prepare a clean, reproducible environment so every hands-on lab in this course runs without guesswork.
+> **Goal:** Prepare a clean, reproducible laptop environment so every hands-on lab runs without guesswork — plus optional hardware options and safety guardrails for hobbyists.
 
-## Required Tools
+## Required Tools (Laptop Core Track)
 
 | Tool | Minimum Version | Purpose |
 | :--- | :--- | :--- |
@@ -20,8 +20,17 @@
 # Replace with Homebrew or equivalent commands
 ```
 
-### Hardware-Independent / Container Option *(if applicable)*
-*If this course relates to specialized hardware or OS features, explain the Docker / QEMU / virtual device / mock-harness path here so every student can complete the labs on a standard laptop.*
+## Optional Real-Hardware Options & Safety Guardrails *(Hobbyist Track)*
+
+You do **not** need specialized hardware to complete the core labs. If you want to tinker on physical hardware alongside this course:
+
+| Option | Approx. Cost | What You Can Practice Safely |
+| :--- | :--- | :--- |
+| *(e.g., Linux laptop / Raspberry Pi / cheap USB adapter / spare board)* | *(e.g., \$0–\$25)* | *(Exact safe experiments)* |
+
+**Safety Guardrails (What Can vs. Cannot Break Your Hardware):**
+- **100% Safe (Read-Only):** *(e.g., inspecting `dmesg`, `/sys/`, `readelf`, `i2cdetect` on test boards)*
+- **Requires Backups First:** *(e.g., flashing storage, modifying partition tables, wiring power rails)*
 
 ## Verification Check
 

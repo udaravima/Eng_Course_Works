@@ -1,6 +1,6 @@
 # Lab 01: Starter Lab
 
-> **Goal:** *One sentence stating what the student will build, run, and observe.*
+> **Goal:** *One sentence stating what the learner will build, run, and observe.*
 > **Paired Lesson:** [Module 01](../../modules/01-fundamentals/lesson.md)
 > **Estimated Time:** 60 minutes
 
@@ -34,7 +34,7 @@ cd starter
 **Checkpoint 2:** *Exact command and expected output/metrics proving Step 2 works.*
 
 ### Step 3: Observe & Break It on Purpose (Mini Debugging Drill)
-*Have the student intentionally trigger a controlled edge case or failure mode, inspect the telemetry/logs, and fix it.*
+*Have the learner intentionally trigger a controlled edge case or failure mode, inspect the telemetry/logs, and fix it.*
 
 **Checkpoint 3:** *How to verify the fix holds under the edge case.*
 
@@ -45,6 +45,13 @@ cd starter
 | Error / Symptom | Likely Cause | First Diagnostic Check |
 | :--- | :--- | :--- |
 | *Example error* | *Root cause* | *Exact command or counter to inspect* |
+
+---
+
+## 5. Tinker & Explore (On Your Own Machine or Hardware)
+
+> **[Hardware / Hobbyist Track]**
+> *Provide 2–3 safe, open-ended exploration prompts (e.g., inspecting real `/sys/` or `/proc/` files on the learner's own Linux laptop/Pi, or trying a variant experiment on a cheap hobbyist board).*
 
 ---
 
