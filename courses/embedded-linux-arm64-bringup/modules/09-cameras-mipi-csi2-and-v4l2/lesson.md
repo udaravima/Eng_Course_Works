@@ -3,6 +3,7 @@
 > **Prerequisites:** [Module 05: I2C & Kernel Bug Hunting](../05-i2c-pmic-input-and-debugging/lesson.md)
 > **Estimated Reading Time:** 55–60 minutes
 > **Paired Lab:** [Lab 04: MIPI RAW10 Bayer Unpacker & V4L2 Streaming Bug Hunt](../../labs/lab-04-raw10-and-camera-pipeline/README.md)
+> **Reference Blueprint:** [Hardware Blueprint (Section 5)](../../reference/hardware-blueprint.md) · [Hardware API Cookbook (Section 1)](../../reference/hardware-api-cookbook.md)
 
 ---
 

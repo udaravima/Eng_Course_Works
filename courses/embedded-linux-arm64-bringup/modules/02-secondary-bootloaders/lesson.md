@@ -3,6 +3,7 @@
 > **Prerequisites:** [Module 01: Hardware Forensics & Boot Chain](../01-hardware-discovery-and-safety/lesson.md)
 > **Estimated Reading Time:** 30–35 minutes
 > **Paired Lab:** [Lab 01: Boot-Chain ELF & Safe GPT Partition Inspector](../../labs/lab-01-elf-and-gpt-inspector/README.md)
+> **Reference Blueprint:** [Hardware Blueprint](../../reference/hardware-blueprint.md) · [Reproduction Cookbook (Phase B)](../../reference/reproduction-cookbook.md)
 
 ---
 
@@ -106,6 +107,11 @@ An embedded phone has **two** bootable slots: `boot` (`p23`) and `recovery` (`p2
 | **Using `fastboot flash` during experiments** | A broken kernel bricks normal boot and wears out eMMC | `fastboot flash` overwrites storage permanently | Always use `fastboot boot test.img` (RAM-only) until a kernel is proven stable |
 | **Triggering `fastboot oem ramoops` on 1.5 GiB RAM** | Bootloader freezes and reboots immediately | Hardcoded scratch math (`scratch + 0x1ff00000`) lands in unmapped/protected memory on 1.5 GiB devices, causing a CPU data abort | Configure Linux's own `ramoops` reserved memory region in the Device Tree instead |
 | **Putting `lk2nd` on `recovery`** | Every reboot loops back into `lk2nd` | `adb reboot recovery` sets a persistent `boot-recovery` flag that `lk2nd` never clears | Keep TWRP on `recovery` and put `lk2nd` on `boot` |
+
+---
+
+> **[Hardware / Hobbyist Track]**
+> For the exact 32-bit `lk2nd` build command (`TOOLCHAIN_PREFIX=arm-linux-gnueabi-`), `fastboot getvar` verification checks (`lk2nd:compatible`, `lk2nd:panel`, `lk2nd:bootloader`), and the 30-second Fastboot/TWRP recovery plan, see **Phase B** of [reference/reproduction-cookbook.md](../../reference/reproduction-cookbook.md). Tip for tinkering on any unlocked Android device: `fastboot getvar all` and `fastboot boot test.img` are read-only/RAM-only and safe to practice without touching flash.
 
 ---
 

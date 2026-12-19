@@ -3,6 +3,7 @@
 > **Prerequisites:** [Module 02: Secondary Bootloaders](../02-secondary-bootloaders/lesson.md)
 > **Estimated Reading Time:** 45 minutes
 > **Paired Lab:** [Lab 02: Reserved Memory Map & MIPI-DSI Timing Validator](../../labs/lab-02-memory-map-and-dsi-validator/README.md)
+> **Reference Blueprint:** [Hardware Blueprint](../../reference/hardware-blueprint.md) · [Reproduction Cookbook (Phases C–D)](../../reference/reproduction-cookbook.md)
 
 ---
 
@@ -93,6 +94,11 @@ That single log line told us the kernel was healthy and ready for Module 04 (wri
 | **Building critical drivers as `=m` in early initramfs** | Kernel boots, but USB or eMMC never appears | Loadable modules (`=m`) live in `/lib/modules/` on disk—which a tiny RAM-only initramfs does not carry yet | Build bring-up essentials (`GCC`, `PINCTRL`, `USB`, `RNDIS`, `EXTCON`, `MMC`) as `=y` (built-in) |
 | **Missing `telnetd` applet in minimal BusyBox** | `lsusb` and `ping` work, yet `telnet` gets `Connection refused` | Minimal Alpine BusyBox omits `telnetd`, so `/init` fails silently on that line | Test which applets exist (`busybox --list`) or use `nc -l -p 2323 -e /bin/sh` |
 | **Leaving `CONFIG_DEBUG_INFO_BTF=y` without `pahole`** | Build fails at the very last link step (`libelf.h: No such file`) | BTF generation needs host `libelf-dev` and `pahole` | Disable `DEBUG_INFO_BTF` (`DEBUG_INFO_NONE=y`) during fast bring-up builds |
+
+---
+
+> **[Hardware / Hobbyist Track]**
+> Want the complete copy-pasteable ConfigFS USB-RNDIS `/init` script, out-of-tree cross-compile commands (`O=../linux-out`), and exact `mkbootimg` offset flags (`--tags_offset 0x02200000 --ramdisk_offset 0x02400000`)? See **Phases C–D** of [reference/reproduction-cookbook.md](../../reference/reproduction-cookbook.md) and the healthy `dmesg` boot signatures in **Section 6** of [reference/hardware-blueprint.md](../../reference/hardware-blueprint.md). On a Raspberry Pi Zero 2W or Linux laptop, you can also inspect live clock trees read-only via `sudo cat /sys/kernel/debug/clk/clk_summary | head -n 30`.
 
 ---
 

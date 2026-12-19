@@ -3,6 +3,7 @@
 > **Prerequisites:** [Module 03: Cross-Compiling Linux & USB Bring-Up](../03-first-kernel-boot/lesson.md)
 > **Estimated Reading Time:** 45 minutes
 > **Paired Lab:** [Lab 02: Reserved Memory Map & MIPI-DSI Timing Validator](../../labs/lab-02-memory-map-and-dsi-validator/README.md)
+> **Reference Blueprint:** [Hardware Blueprint (Section 4)](../../reference/hardware-blueprint.md)
 
 ---
 
