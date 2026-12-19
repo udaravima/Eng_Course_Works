@@ -1,0 +1,18 @@
+[
+  {"number": 1,  "name": "sbl1",     "start": 8192,    "end": 9215},
+  {"number": 5,  "name": "aboot",    "start": 16384,   "end": 20479},
+  {"number": 7,  "name": "tz",       "start": 24576,   "end": 28671},
+  {"number": 8,  "name": "hyp",      "start": 28672,   "end": 29695},
+  {"number": 19, "name": "modemst1", "start": 81920,   "end": 88063},
+  {"number": 20, "name": "modemst2", "start": 88064,   "end": 94207},
+  {"number": 22, "name": "efs",      "start": 100352,  "end": 129023},
+  {"number": 23, "name": "boot",     "start": 131072,  "end": 196607},
+  {"number": 24, "name": "recovery", "start": 196608,  "end": 262143},
+  {"number": 42, "name": "modem",    "start": 400000,  "end": 570000},
+  {"number": 43, "name": "apnhlos",  "start": 570001,  "end": 630000},
+  {"number": 44, "name": "persist",  "start": 630001,  "end": 638975},
+  {"number": 45, "name": "system",   "start": 638976,  "end": 7503871},
+  {"number": 46, "name": "cache",    "start": 7503872, "end": 7913471},
+  {"number": 47, "name": "hidden",   "start": 7913472, "end": 8036351},
+  {"number": 48, "name": "userdata", "start": 8036352, "end": 30777303}
+]

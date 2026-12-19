@@ -1,0 +1,28 @@
+{
+  "boot": {
+    "base": 2147483648,
+    "kernel_offset": 524288,
+    "uncompressed_kernel_bytes": 25165824,
+    "tags_offset": 35651584,
+    "ramdisk_offset": 37748736
+  },
+  "reserved_memory": {
+    "pool_start": 2256535552,
+    "pool_size": 134217728,
+    "regions": [
+      {"name": "ramoops",   "base": 2248146944, "size": 1048576,  "min_required_size": 1048576,  "in_pool": false},
+      {"name": "mpss_mem",  "base": 2256535552, "size": 94371840, "min_required_size": 94371840, "in_pool": true},
+      {"name": "adsp_mem",  "base": null,       "size": 25165824, "min_required_size": 25165824, "in_pool": true},
+      {"name": "wcnss_mem", "base": null,       "size": 7340032,  "min_required_size": 7340032,  "in_pool": true},
+      {"name": "gps_mem",   "base": null,       "size": 2097152,  "min_required_size": 2097152,  "in_pool": true},
+      {"name": "mba_mem",   "base": null,       "size": 1048576,  "min_required_size": 1048576,  "in_pool": true},
+      {"name": "venus_mem", "base": 2390753280, "size": 4194304,  "min_required_size": 4194304,  "in_pool": false}
+    ]
+  },
+  "display": {
+    "width": 540, "hfp": 126, "hpw": 1, "hbp": 43,
+    "height": 960, "vfp": 4, "vpw": 1, "vbp": 11,
+    "fps": 60, "bpp": 24, "lanes": 2,
+    "vendor_clock_hz": 500000000
+  }
+}

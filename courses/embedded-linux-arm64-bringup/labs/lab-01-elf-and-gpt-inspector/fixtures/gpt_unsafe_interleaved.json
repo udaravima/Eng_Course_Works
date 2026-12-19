@@ -1,0 +1,11 @@
+[
+  {"number": 1,  "name": "sbl1",     "start": 8192,    "end": 9215},
+  {"number": 5,  "name": "aboot",    "start": 16384,   "end": 20479},
+  {"number": 7,  "name": "tz",       "start": 24576,   "end": 28671},
+  {"number": 22, "name": "efs",      "start": 100352,  "end": 129023},
+  {"number": 45, "name": "system",   "start": 638976,  "end": 7503871},
+  {"number": 42, "name": "modem",    "start": 7503872, "end": 7673871},
+  {"number": 46, "name": "cache",    "start": 7673872, "end": 8083471},
+  {"number": 47, "name": "hidden",   "start": 8083472, "end": 8206351},
+  {"number": 48, "name": "userdata", "start": 8206352, "end": 30777303}
+]

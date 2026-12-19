@@ -17,7 +17,7 @@ This is the master index of all courses in **Engineering Course Works**. Courses
 ### Track A — Systems, OS & Embedded Engineering
 | Course | Slug / Path | Level | Prerequisites | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| *Courses will be added here as systems & embedded projects are documented.* | — | — | — | — |
+| [Embedded Linux and ARM64 SoC Bring-Up](./courses/embedded-linux-arm64-bringup/README.md) | `courses/embedded-linux-arm64-bringup` | Undergrad Core + Hobbyist/Repro + Grad/Honors | [Foundations (00)](./foundations/README.md), basic C & Python 3 | Active |
 
 ### Track B — Networking, Telephony & Distributed Systems
 | Course | Slug / Path | Level | Prerequisites | Status |
