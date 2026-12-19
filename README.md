@@ -57,3 +57,13 @@ Eng_Course_Works/
 ## Contributing & Maintaining Courses
 
 Courses grow incrementally as new engineering projects, principles, and debugging lessons are encountered. See [CURRICULUM_STANDARDS.md](./CURRICULUM_STANDARDS.md) for the quality bar and [scripts/new_course.sh](./scripts/new_course.sh) to scaffold a new course cleanly.
+
+### Multi-Project Branch & Worktree Workflow
+To prevent concurrent projects from overlapping on `master`:
+1. Keep the main `Eng_Course_Works/` checkout on `master`.
+2. Create (or reuse) an isolated git worktree and branch per course:
+   ```bash
+   git fetch origin
+   git worktree add ../Eng_Course_Works-worktrees/<course-slug> -b course/<course-slug> origin/master
+   ```
+3. Author, verify, and commit inside that worktree, then push `course/<course-slug>` and open a Pull Request into `master` (preserving the branch for future milestones, syncing `origin/master` before each new round of updates).

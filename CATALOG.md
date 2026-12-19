@@ -43,6 +43,11 @@ This is the master index of all courses in **Engineering Course Works**. Courses
 
 ## Adding a New Course
 
-1. Run `./scripts/new_course.sh <course-slug> "<Course Title>"` from the repository root.
-2. Fill in `courses/<course-slug>/README.md`, `setup/`, initial `modules/`, and at least one runnable lab under `labs/`.
-3. Register the course in the matching track table above.
+1. Create an isolated worktree and branch from `origin/master` (keeping the main checkout clean on `master`):
+   ```bash
+   git fetch origin
+   git worktree add ../Eng_Course_Works-worktrees/<course-slug> -b course/<course-slug> origin/master
+   ```
+2. Inside the worktree, run `./scripts/new_course.sh <course-slug> "<Course Title>"`.
+3. Fill in `courses/<course-slug>/README.md`, `setup/`, initial `modules/`, `reference/`, and at least one runnable lab under `labs/`.
+4. Register the course in the matching track table above, verify all labs, and open a Pull Request from `course/<course-slug>` into `master` (preserving the branch for future milestones).

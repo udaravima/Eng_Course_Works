@@ -14,4 +14,14 @@ This repository holds university-level and hobbyist-friendly Computer Science an
 5. **Use the Scaffolding:** Create new courses via `./scripts/new_course.sh <slug> "<Title>"` (from `templates/course-template/`), register them in [CATALOG.md](./CATALOG.md), and record incremental additions in the course's `COURSE_LOG.md`.
 6. **Scrub PII, Preserve Public Hardware Facts:** Remove or replace all personal names/handles, PINs, emails, phone numbers, real domains/private LAN IPs, unique device serials/IMEIs/MACs, local usernames/paths, secrets, and proprietary binary blobs with safe RFC/fictional placeholders — while **preserving** public IC part numbers, register maps, bus/GPIO tables, timing math, and open-source reproduction commands.
 7. **Verify Before Finishing:** Test any lab scripts, starter code, or solutions you write so learners never hit broken instructions.
-8. **Git Discipline:** Do not run `git commit` or `git push` without explicit user permission.
+8. **Branching, Worktrees & Pull Requests (Multi-Project Isolation):**
+   - Keep the main checkout (`Eng_Course_Works/`) clean on `master` — **never commit directly to `master`** when updating or creating courses from active projects.
+   - Work in an isolated git worktree on a dedicated branch per course (`course/<course-slug>`, or `standards/<topic>` for shared repo-wide edits) so concurrent projects/agents never overlap:
+     ```bash
+     git -C /path/to/Eng_Course_Works fetch origin
+     git -C /path/to/Eng_Course_Works worktree add \
+       ../Eng_Course_Works-worktrees/<course-slug> \
+       -b course/<course-slug> origin/master
+     ```
+   - Reuse the same `course/<course-slug>` branch & worktree for future milestones of that course (preserve the branch after PR merge; sync/merge `origin/master` into `course/<course-slug>` before starting the next milestone, and prefer standard merge commits on GitHub when keeping long-lived branches).
+   - **Git Discipline:** Do not run `git commit`, `git push`, or open a Pull Request without explicit user permission.
