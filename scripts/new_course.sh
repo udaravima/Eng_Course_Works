@@ -57,6 +57,7 @@ PY
 
 echo "Created course scaffold: courses/$SLUG"
 echo "Next steps:"
-echo "  1. Fill in courses/$SLUG/README.md and courses/$SLUG/setup/README.md"
-echo "  2. Author modules, runnable labs (starter/ + solution/), and case studies"
-echo "  3. Register '$TITLE' in CATALOG.md"
+echo "  1. Fill in courses/$SLUG/README.md, setup/README.md, and reference/ blueprints"
+echo "  2. Author modules, runnable labs (starter/ + solution/ + Tinker & Explore), and case studies"
+echo "  3. Register '$TITLE' in CATALOG.md and verify labs, markdown links, and PII scrubbing"
+echo "  4. Commit on course/$SLUG, push to origin, and open a Pull Request into master (keep branch)"

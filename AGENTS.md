@@ -24,4 +24,5 @@ This repository holds university-level and hobbyist-friendly Computer Science an
        -b course/<course-slug> origin/master
      ```
    - Reuse the same `course/<course-slug>` branch & worktree for future milestones of that course (preserve the branch after PR merge; sync/merge `origin/master` into `course/<course-slug>` before starting the next milestone, and prefer standard merge commits on GitHub when keeping long-lived branches).
-   - **Git Discipline:** Do not run `git commit`, `git push`, or open a Pull Request without explicit user permission.
+   - **Pre-Approved Branch Git Actions:** Once all lab tests, link checks, and PII scrub checks pass inside your isolated worktree branch (`course/<course-slug>` or `standards/<topic>`), you are **pre-authorized** to `git commit`, `git push -u origin <branch>`, and open/update a Pull Request into `master` (e.g., via `gh pr create`), leaving the PR open for human review and keeping the branch preserved.
+   - **Still Requires Explicit Permission:** Never commit or push directly to `master`, never force-push (`--force` / `--mirror`), and never merge a PR or delete a course branch without explicit user approval.

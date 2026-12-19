@@ -80,3 +80,13 @@ This repository is for open educational use. **Scrub all private data and Person
 - IPs: `192.0.2.0/24`, `198.51.100.0/24`, `203.0.113.0/24` (RFC 5737)
 - Hardware IDs / Phones / PINs: `02:00:00:00:00:01`, `SN-000001`, `+1-555-0100`, `123456`
 - Paths: `/path/to/workspace`, `./starter/`
+
+---
+
+## 5. Multi-Project Git Workflow (Worktrees, Preserved Branches & PRs)
+
+Because multiple engineering projects feed coursework into this repository (often concurrently):
+- **Keep `master` clean:** Never commit or push coursework updates directly to `master`.
+- **One isolated worktree & preserved branch per course:** Create or reuse `../Eng_Course_Works-worktrees/<course-slug>` on branch `course/<course-slug>` (or `standards/<topic>` for shared repo-wide edits).
+- **Pre-authorized branch delivery (after verification):** Once all lab tests, markdown link checks, and PII/privacy checks pass inside the worktree branch, contributors and AI agents are pre-authorized to `git commit`, `git push -u origin <branch>`, and open/update a Pull Request into `master` (e.g., via `gh pr create`), leaving the PR open for human review.
+- **Preserve the branch:** Keep `course/<course-slug>` after merging (prefer standard merge commits on GitHub; merge `origin/master` into `course/<course-slug>` before starting the next milestone). Never force-push, merge PRs, or delete branches without explicit user approval.

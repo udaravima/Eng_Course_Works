@@ -50,4 +50,4 @@ This is the master index of all courses in **Engineering Course Works**. Courses
    ```
 2. Inside the worktree, run `./scripts/new_course.sh <course-slug> "<Course Title>"`.
 3. Fill in `courses/<course-slug>/README.md`, `setup/`, initial `modules/`, `reference/`, and at least one runnable lab under `labs/`.
-4. Register the course in the matching track table above, verify all labs, and open a Pull Request from `course/<course-slug>` into `master` (preserving the branch for future milestones).
+4. Register the course in the matching track table above, verify all labs, links, and PII scrubbing, then commit on `course/<course-slug>`, push to `origin`, and open a Pull Request into `master` for review (preserving the branch for future milestones).
