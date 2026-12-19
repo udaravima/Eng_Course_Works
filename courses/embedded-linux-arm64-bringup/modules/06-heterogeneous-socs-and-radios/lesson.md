@@ -3,6 +3,7 @@
 > **Prerequisites:** [Module 05: I2C Buses & Kernel Debugging](../05-i2c-pmic-input-and-debugging/lesson.md)
 > **Estimated Reading Time:** 45 minutes
 > **Paired Lab:** [Lab 02: Reserved Memory Map & MIPI-DSI Timing Validator](../../labs/lab-02-memory-map-and-dsi-validator/README.md)
+> **Reference Blueprint:** [Hardware Blueprint (Sections 1 & 6)](../../reference/hardware-blueprint.md) · [Hardware API Cookbook](../../reference/hardware-api-cookbook.md)
 
 ---
 
@@ -86,6 +87,11 @@ If `venus_mem` stayed in the first pool (or if `adsp_mem` were left at `17 MiB`)
 | **Mounting `modem`/`apnhlos` read-write** | Risk of corrupting signed factory FAT32 firmware partitions | One unclean shutdown can corrupt the FAT table | Always mount factory firmware partitions **read-only (`-o ro`)** and symlink into `/usr/lib/firmware/` |
 | **Copying `modem.mdt` from a different phone model** | TrustZone rejects the firmware with an authentication error | Firmware signatures are bound to the OEM's fused root key in the SoC | Always use the board's own factory firmware from its `modem` and `apnhlos` partitions |
 | **Forgetting `WCNSS_qcom_wlan_nv.bin`** | `wcnss` boots cleanly, yet Wi-Fi fails calibration or refuses to scan | `wcn36xx` needs *both* the signed co-processor binary (`wcnss.mdt/b*`) AND the board RF calibration NV file | Archive `wlan/prima/WCNSS_qcom_wlan_nv.bin` from stock `system/etc/firmware/` before wiping Android |
+
+---
+
+> **[Hardware / Hobbyist Track]**
+> On a running Linux ARM64 board (or your own Linux laptop), you can inspect live firmware and co-processor status read-only with `cat /sys/class/remoteproc/remoteproc*/state`, `cat /proc/asound/cards`, and `iw list`. To test GNSS/GPS (`mmcli -m 0 --location-enable-gps-raw --location-enable-gps-nmea`) or read the full reserved-memory carveout table (`mpss_mem`, `adsp_mem`, `wcnss_mem`, `gps_mem`, `venus_mem`), see **Section 1** of [reference/hardware-blueprint.md](../../reference/hardware-blueprint.md) and **Section 3** of [reference/hardware-api-cookbook.md](../../reference/hardware-api-cookbook.md).
 
 ---
 

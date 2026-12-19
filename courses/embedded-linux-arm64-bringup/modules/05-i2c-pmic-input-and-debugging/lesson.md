@@ -3,6 +3,7 @@
 > **Prerequisites:** [Module 04: Display Pipelines & DRM](../04-display-and-gpu/lesson.md)
 > **Estimated Reading Time:** 55–60 minutes
 > **Paired Lab:** [Lab 03: Simulated I2C Fuel Gauge, Touchscreen & Suspend Bug Hunt](../../labs/lab-03-i2c-and-driver-bug-hunt/README.md)
+> **Reference Blueprint:** [Hardware Blueprint (Sections 2–3)](../../reference/hardware-blueprint.md) · [Hardware API Cookbook](../../reference/hardware-api-cookbook.md)
 
 ---
 

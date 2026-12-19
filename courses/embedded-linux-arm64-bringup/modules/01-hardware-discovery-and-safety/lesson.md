@@ -3,6 +3,7 @@
 > **Prerequisites:** [Environment Setup](../../setup/README.md) · [Foundations (Module 00)](../../../../foundations/README.md)
 > **Estimated Reading Time:** 40–45 minutes
 > **Paired Lab:** [Lab 01: Boot-Chain ELF & Safe GPT Partition Inspector](../../labs/lab-01-elf-and-gpt-inspector/README.md)
+> **Reference Blueprint:** [Hardware Blueprint](../../reference/hardware-blueprint.md) · [Reproduction Cookbook (Phase A)](../../reference/reproduction-cookbook.md)
 
 ---
 
@@ -109,6 +110,11 @@ To build a hardware manifest before writing drivers, engineers combine two sourc
 | **Wiping `system` before saving firmware** | You backed up `modem` and `efs`, wiped Android `system`, then lost GPU/Wi-Fi | Vendors often hide GPU (`a300_*.fw`) and Wi-Fi calibration (`WCNSS_qcom_wlan_nv.bin`) inside `system/etc/firmware/` | Mount `system` read-only and archive `/etc/firmware/` *before* repartitioning |
 | **Assuming partitions are ordered by number** | You assume `p45..p48` are safe because they have the highest numbers | GPT allows partition numbers to sit at *any* sector offset; a critical partition could sit between them | Verify start/end sector numbers explicitly for contiguity and zero overlap |
 | **Committing backups to Git** | Putting raw partition dumps or `efs` in your repo for convenience | Leaks unique device IMEI, MAC addresses, and proprietary vendor binaries publicly | Store backups outside Git and add lint checks blocking binary blobs/IDs |
+
+---
+
+> **[Hardware / Hobbyist Track]**
+> On your own Linux laptop right now, run `readelf -h /bin/ls` to inspect a real `ELF64` header (compare `Class` and `Machine` with our `aboot` vs. `tz` table), and run `lsblk -o NAME,SIZE,PARTLABEL` to see GPT partition labels safely read-only. If you are preparing a spare Qualcomm `MSM89xx` phone, follow the exact read-only `dd`, `sgdisk`, and firmware-archiving commands in **Phase A** of [reference/reproduction-cookbook.md](../../reference/reproduction-cookbook.md) before touching flash.
 
 ---
 

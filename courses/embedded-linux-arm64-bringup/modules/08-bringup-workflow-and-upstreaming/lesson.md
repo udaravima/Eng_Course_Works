@@ -3,6 +3,7 @@
 > **Prerequisites:** [Module 07: Safe GPT Repartitioning & Linux OS Install](../07-storage-and-linux-os/lesson.md)
 > **Estimated Reading Time:** 25–30 minutes
 > **Paired Capstone:** [Capstone Project](../../capstone/README.md)
+> **Reference Blueprint:** [Reproduction Cookbook](../../reference/reproduction-cookbook.md) · [Hardware API Cookbook](../../reference/hardware-api-cookbook.md)
 
 ---
 

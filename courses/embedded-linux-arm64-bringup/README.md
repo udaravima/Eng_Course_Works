@@ -56,7 +56,7 @@ In addition to the core outcomes, graduate/honors students will be able to:
 | 08 | [Module 08: End-to-End Bring-Up Workflow & Engineering Trade-Offs](./modules/08-bringup-workflow-and-upstreaming/lesson.md) | Lesson | Reproducible build/deploy loops, upstreaming fixes, hardware vs software debugging | 30 min |
 | 09 | [Module 09: Camera Subsystems, MIPI-CSI2 & V4L2 Media Pipelines](./modules/09-cameras-mipi-csi2-and-v4l2/lesson.md) | Lesson | Sensor→CSIPHY→CSID→ISPIF→VFE, TPG bisection, RAW10 Bayer, VCM autofocus, SoftISP | 60 min |
 | L4 | [Lab 04: MIPI RAW10 Bayer Unpacker & V4L2 Streaming Bug Hunt](./labs/lab-04-raw10-and-camera-pipeline/README.md) | Hands-On Lab | Unpack/debayer RAW10 color bars to RGB PPM and fix the `pm_runtime` `+1` leak bug | 75–90 min |
-| REF | [Hardware Blueprint](./reference/hardware-blueprint.md) & [Reproduction Cookbook](./reference/reproduction-cookbook.md) | Reference | Full 6-bus I2C/GPIO/PMIC/camera/display maps & Phase A–E hardware cookbook | As needed |
+| REF | [Hardware Blueprint](./reference/hardware-blueprint.md), [Reproduction Cookbook](./reference/reproduction-cookbook.md) & [Hardware API Cookbook](./reference/hardware-api-cookbook.md) | Reference | Full 6-bus I2C/GPIO/PMIC/camera/display maps, Phase A–E hardware cookbook, Bash/Python recipes & weekend builds | As needed |
 | CS | [Real-World Case Studies ("Break & Fix")](./case-studies/README.md) | Break & Fix | 5 sanitized postmortems from real ARM64 kernel and driver bring-up | 60 min |
 | CP | [Capstone Project](./capstone/README.md) | Mini-Project | Build an automated SoC Board Bring-Up & Hardware Health Auditor | 4–6 hrs |
 
@@ -83,7 +83,7 @@ In addition to the core outcomes, graduate/honors students will be able to:
 1. Complete [setup/README.md](./setup/README.md) and confirm the verification command passes.
 2. Read each module's `lesson.md` and answer [check-yourself.md](./modules/01-hardware-discovery-and-safety/check-yourself.md) in your own words before revealing the answers.
 3. Complete each lab inside `labs/<lab-name>/starter/` before looking at `solution/`, then try the **Tinker & Explore** prompts.
-4. Open [reference/hardware-blueprint.md](./reference/hardware-blueprint.md) for exact pinouts/register maps and [reference/reproduction-cookbook.md](./reference/reproduction-cookbook.md) when reproducing on real hardware.
+4. Open [reference/hardware-blueprint.md](./reference/hardware-blueprint.md) for exact pinouts/register maps, [reference/reproduction-cookbook.md](./reference/reproduction-cookbook.md) when reproducing on real hardware, and [reference/hardware-api-cookbook.md](./reference/hardware-api-cookbook.md) for Bash/Python sensor & camera recipes and weekend maker projects.
 5. Study the sanitized postmortems in [case-studies/README.md](./case-studies/README.md) to build real debugging reflexes.
 6. Complete the [capstone/README.md](./capstone/README.md) project and self-grade against the rubric.
 

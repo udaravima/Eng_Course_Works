@@ -3,6 +3,7 @@
 > **Prerequisites:** [Module 06: Heterogeneous SoCs & Radio Subsystems](../06-heterogeneous-socs-and-radios/lesson.md)
 > **Estimated Reading Time:** 30–35 minutes
 > **Paired Lab:** [Lab 01: Boot-Chain ELF & Safe GPT Partition Inspector](../../labs/lab-01-elf-and-gpt-inspector/README.md)
+> **Reference Blueprint:** [Reproduction Cookbook (Phase E)](../../reference/reproduction-cookbook.md)
 
 ---
 
@@ -77,6 +78,11 @@ When you unplug the USB cable and press Power, five cleanly layered pieces hand 
 | **Forgetting `rootwait` in `extlinux.conf`** | Kernel panic: *VFS: Unable to mount root fs on unknown-block(179,46)* | eMMC probe finishes asynchronously ~0.5 s after kernel start; without `rootwait`, Linux tries to mount `/` before `mmcblk0` exists | Always pass `rootwait` on the kernel command line |
 | **Mismatched UUIDs in `/etc/fstab`** | System drops into emergency shell or fails to mount `/boot` | Reformatting `p45`/`p46` generates fresh random UUIDs | Run `blkid` after `mkfs` and update `/etc/fstab` before rebooting |
 | **Overwriting custom `/boot/vmlinuz` via distro package manager** | After an OS upgrade, phone stops booting or loses custom drivers | Generic distro packages (`linux-postmarketos-*` / `mkinitfs`) overwrite `/boot/vmlinuz` with a generic kernel | Pin/exclude generic kernel packages when running a custom bring-up kernel |
+
+---
+
+> **[Hardware / Hobbyist Track]**
+> On any Linux PC or Raspberry Pi, inspect active ZRAM compression live with `zramctl` (or `swapon --show`) and check partition UUIDs safely with `blkid`. When repartitioning real ARM64 eMMC flash to install standalone Linux, follow the exact `sgdisk -v`, `extlinux.conf`, and 30-second Fastboot/TWRP recovery checklist in **Phase E** of [reference/reproduction-cookbook.md](../../reference/reproduction-cookbook.md).
 
 ---
 
