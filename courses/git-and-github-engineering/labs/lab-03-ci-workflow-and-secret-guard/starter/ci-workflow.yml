@@ -1,0 +1,16 @@
+# Starter GitHub Actions workflow (contains 3 intentional flaws to fix!)
+name: Project CI
+
+on:
+  push:
+
+# TODO 1: Trigger on pull_request and push to branches: [main]
+# TODO 2: Add least-privilege permissions (contents: read)
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      # TODO 3: Add actions/checkout@v4 before running tests
+      - name: Run sanity check
+        run: python3 app.py
