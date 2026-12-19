@@ -1,0 +1,11 @@
+{
+  "erase_size": 65536,
+  "partitions": [
+    {"name": "u-boot", "offset": 0, "size": 196608, "is_container": false},
+    {"name": "u-boot-env", "offset": 196608, "size": 65536, "is_container": false},
+    {"name": "factory", "offset": 262144, "size": 65536, "is_container": false},
+    {"name": "firmware", "offset": 327680, "size": 16449536, "is_container": true},
+    {"name": "kernel", "offset": 327680, "size": 3276800, "is_container": false},
+    {"name": "rootfs", "offset": 3604480, "size": 13172736, "is_container": false}
+  ]
+}

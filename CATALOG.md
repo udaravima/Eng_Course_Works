@@ -22,7 +22,7 @@ This is the master index of all courses in **Engineering Course Works**. Courses
 ### Track B — Networking, Telephony & Distributed Systems
 | Course | Slug / Path | Level | Prerequisites | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| *Courses will be added here as networking & distributed systems projects are documented.* | — | — | — | — |
+| [Embedded Linux Routers, Networking & Real-Time Telephony](./courses/embedded-routers-networking-telephony/README.md) | `courses/embedded-routers-networking-telephony` | Undergrad Core + Hobbyist/Repro + Grad/Honors | [Foundations (00)](./foundations/README.md), basic C & Python 3 | Active |
 
 ### Track C — Software Architecture, Web & Security Engineering
 | Course | Slug / Path | Level | Prerequisites | Status |
