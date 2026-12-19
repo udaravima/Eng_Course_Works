@@ -282,15 +282,15 @@ def render_readme_courses(courses: list[Course], style: str) -> str:
         return render_cards_grid(courses)
     if style == "compact":
         return render_compact_table(courses)
-    # "both": show 2-column visual cards directly + collapsible compact table right below
+    # "both": show compact table directly + collapsible detailed card view right below
     return "\n".join(
         [
-            render_cards_grid(courses),
+            render_compact_table(courses),
             "",
             "<details>",
-            "<summary><strong>📋 Compact Table View</strong> (click to expand)</summary>",
+            "<summary><strong>🗂️ Detailed Card View</strong> (click to expand)</summary>",
             "",
-            render_compact_table(courses),
+            render_cards_grid(courses),
             "",
             "</details>",
         ]
