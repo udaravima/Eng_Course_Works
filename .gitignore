@@ -1,0 +1,34 @@
+# OS & Editor
+.DS_Store
+Thumbs.db
+*~
+*.swp
+*.swo
+.vscode/
+.idea/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+
+# C / C++ / Rust / Go builds
+*.o
+*.a
+*.so
+*.out
+build/
+dist/
+target/
+
+# Node / JS
+node_modules/
+npm-debug.log*
+
+# Local environment & secrets (never commit)
+.env
+.env.*
+*.pem
+*.key
