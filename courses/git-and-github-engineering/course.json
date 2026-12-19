@@ -1,0 +1,10 @@
+{
+  "title": "Git, GitHub & Collaborative Software Engineering",
+  "tagline": "Master Git from first principles — object hashes, branching, merge conflicts, worktrees, Pull Requests, GitHub Actions CI/CD, and secret hygiene — with 100% offline-runnable labs.",
+  "track": "C",
+  "icon": "🌿",
+  "status": "Active",
+  "level": "Undergrad Core + Hobbyist/Repro + Grad/Honors",
+  "prerequisites": "[Foundations (00)](./foundations/README.md)",
+  "tags": ["git", "github", "version-control", "ci-cd", "worktrees", "collaboration"]
+}

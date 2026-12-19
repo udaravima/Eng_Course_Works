@@ -1,0 +1,12 @@
+#!/usr/bin/env bash
+# Starter pre-commit hook: block accidental secrets or hardcoded local paths.
+set -euo pipefail
+
+# TODO: Inspect staged added lines with `git diff --cached` and exit 1
+# if any staged line matches:
+#   - API_KEY=
+#   - BEGIN PRIVATE KEY
+#   - /home/
+
+echo "TODO: Implement secret/PII scanning in .git/hooks/pre-commit" >&2
+exit 0

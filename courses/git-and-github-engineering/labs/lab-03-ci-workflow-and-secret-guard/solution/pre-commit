@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# Solution pre-commit hook: block accidental secrets or hardcoded local paths.
+set -euo pipefail
+
+ADDED_LINES="$(git diff --cached -U0 | grep -E '^\+[^+]' || true)"
+
+if printf "%s\n" "$ADDED_LINES" | grep -Eq '(API_KEY=|BEGIN PRIVATE KEY|/home/)'; then
+  echo "BLOCKED: Potential secret or hardcoded local /home/ path detected in staged changes!" >&2
+  echo "Remove it or replace with a safe placeholder before committing." >&2
+  exit 1
+fi
+
+exit 0
