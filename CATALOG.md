@@ -12,33 +12,35 @@ This is the master index of all courses in **Engineering Course Works**. Courses
 
 ## Courses by Track
 
-> **Legend:** `Status`: `Draft` (initial modules/labs) · `Active` (growing with ongoing project work) · `Complete` (full syllabus + labs + capstone)
+> **Legend:** `Status`: `Draft` (initial modules/labs) · `Active` (growing with ongoing project work) · `Complete` (full syllabus + labs + capstone) · `Content`: `M` = Modules, `L` = Labs, `CS` = Case Studies, `Ref` = Hardware/Reference Blueprints
 
-### Track A — Systems, OS & Embedded Engineering
-| Course | Slug / Path | Level | Prerequisites | Status |
+<!-- CATALOG:START -->
+### 🖥️ Track A — Systems, OS & Embedded Engineering
+| Course | Content | Level | Prerequisites | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| [Embedded Linux and ARM64 SoC Bring-Up](./courses/embedded-linux-arm64-bringup/README.md) | `courses/embedded-linux-arm64-bringup` | Undergrad Core + Hobbyist/Repro + Grad/Honors | [Foundations (00)](./foundations/README.md), basic C & Python 3 | Active |
-| [UEFI Boot, Ventoy, and Custom Linux Diagnostic ISOs](./courses/uefi-boot-and-live-diagnostics/README.md) | `courses/uefi-boot-and-live-diagnostics` | Undergrad Core + Hobbyist/Repro + Grad/Honors | [Foundations (00)](./foundations/README.md), basic Linux terminal | Active |
+| 🔧 [Embedded Linux and ARM64 SoC Bring-Up](./courses/embedded-linux-arm64-bringup/README.md)<br><sub>`courses/embedded-linux-arm64-bringup`</sub> | 9M · 4L · 5CS · Ref | Undergrad Core + Hobbyist/Repro + Grad/Honors | [Foundations (00)](./foundations/README.md), basic C & Python 3 | ![Active](https://img.shields.io/badge/Status-Active-1A7F37?style=flat-square) |
+| 💿 [UEFI Boot, Ventoy, and Custom Linux Diagnostic ISOs](./courses/uefi-boot-and-live-diagnostics/README.md)<br><sub>`courses/uefi-boot-and-live-diagnostics`</sub> | 2M · 1L · 1CS · Ref | Undergrad Core + Hobbyist/Repro + Grad/Honors | [Foundations (00)](./foundations/README.md), basic Linux terminal | ![Active](https://img.shields.io/badge/Status-Active-1A7F37?style=flat-square) |
 
-### Track B — Networking, Telephony & Distributed Systems
-| Course | Slug / Path | Level | Prerequisites | Status |
+### 📡 Track B — Networking, Telephony & Distributed Systems
+| Course | Content | Level | Prerequisites | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| [Embedded Linux Routers, Networking & Real-Time Telephony](./courses/embedded-routers-networking-telephony/README.md) | `courses/embedded-routers-networking-telephony` | Undergrad Core + Hobbyist/Repro + Grad/Honors | [Foundations (00)](./foundations/README.md), basic C & Python 3 | Active |
+| 📡 [Embedded Linux Routers, Networking & Real-Time Telephony](./courses/embedded-routers-networking-telephony/README.md)<br><sub>`courses/embedded-routers-networking-telephony`</sub> | 6M · 4L · 5CS · Ref | Undergrad Core + Hobbyist/Repro + Grad/Honors | [Foundations (00)](./foundations/README.md), basic C & Python 3 | ![Active](https://img.shields.io/badge/Status-Active-1A7F37?style=flat-square) |
 
-### Track C — Software Architecture, Web & Security Engineering
-| Course | Slug / Path | Level | Prerequisites | Status |
+### 🛡️ Track C — Software Architecture, Web & Security Engineering
+| Course | Content | Level | Prerequisites | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | *Courses will be added here as software & security projects are documented.* | — | — | — | — |
 
-### Track D — Hardware, Electronics & Cyber-Physical Systems
-| Course | Slug / Path | Level | Prerequisites | Status |
+### ⚡ Track D — Hardware, Electronics & Cyber-Physical Systems
+| Course | Content | Level | Prerequisites | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | *Courses will be added here as hardware & PCB projects are documented.* | — | — | — | — |
 
-### Track E — AI, Machine Learning & Agentic Systems
-| Course | Slug / Path | Level | Prerequisites | Status |
+### 🤖 Track E — AI, Machine Learning & Agentic Systems
+| Course | Content | Level | Prerequisites | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | *Courses will be added here as AI & ML projects are documented.* | — | — | — | — |
+<!-- CATALOG:END -->
 
 ---
 
@@ -50,5 +52,6 @@ This is the master index of all courses in **Engineering Course Works**. Courses
    git worktree add ../Eng_Course_Works-worktrees/<course-slug> -b course/<course-slug> origin/master
    ```
 2. Inside the worktree, run `./scripts/new_course.sh <course-slug> "<Course Title>"`.
-3. Fill in `courses/<course-slug>/README.md`, `setup/`, initial `modules/`, `reference/`, and at least one runnable lab under `labs/`.
-4. Register the course in the matching track table above, verify all labs, links, and PII scrubbing, then commit on `course/<course-slug>`, push to `origin`, and open a Pull Request into `master` for review (preserving the branch for future milestones).
+3. Fill in `courses/<course-slug>/course.json` (track, icon, tagline, status, prerequisites, tags), `README.md`, `setup/`, initial `modules/`, `reference/`, and at least one runnable lab under `labs/`.
+4. Run `python3 scripts/build_index.py --validate-only` and verify all labs, links, and PII scrubbing. **Do not edit root `README.md` or `CATALOG.md` on a course branch** — GitHub Actions automatically regenerates both when your PR is merged into `master`, preventing merge conflicts between parallel courses.
+5. Commit on `course/<course-slug>`, push to `origin`, and open a Pull Request into `master` for review (preserving the branch for future milestones).

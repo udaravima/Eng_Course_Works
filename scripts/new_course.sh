@@ -44,20 +44,23 @@ slug = sys.argv[2]
 title = sys.argv[3]
 today = sys.argv[4]
 
-for path in target_dir.rglob("*.md"):
-    text = path.read_text(encoding="utf-8")
-    updated = (
-        text.replace("{{COURSE_TITLE}}", title)
-        .replace("{{COURSE_SLUG}}", slug)
-        .replace("{{DATE}}", today)
-    )
-    if updated != text:
-        path.write_text(updated, encoding="utf-8")
+for pattern in ("*.md", "*.json"):
+    for path in target_dir.rglob(pattern):
+        text = path.read_text(encoding="utf-8")
+        updated = (
+            text.replace("{{COURSE_TITLE}}", title)
+            .replace("{{COURSE_SLUG}}", slug)
+            .replace("{{DATE}}", today)
+        )
+        if updated != text:
+            path.write_text(updated, encoding="utf-8")
 PY
 
 echo "Created course scaffold: courses/$SLUG"
 echo "Next steps:"
-echo "  1. Fill in courses/$SLUG/README.md, setup/README.md, and reference/ blueprints"
-echo "  2. Author modules, runnable labs (starter/ + solution/ + Tinker & Explore), and case studies"
-echo "  3. Register '$TITLE' in CATALOG.md and verify labs, markdown links, and PII scrubbing"
-echo "  4. Commit on course/$SLUG, push to origin, and open a Pull Request into master (keep branch)"
+echo "  1. Fill in courses/$SLUG/course.json (track, icon, tagline, status, tags)"
+echo "  2. Fill in courses/$SLUG/README.md, setup/README.md, and reference/ blueprints"
+echo "  3. Author modules, runnable labs (starter/ + solution/ + Tinker & Explore), and case studies"
+echo "  4. Validate metadata with: python3 scripts/build_index.py --validate-only"
+echo "     (Do NOT edit root README.md or CATALOG.md on a course branch; GitHub Actions updates them on merge.)"
+echo "  5. Commit on course/$SLUG, push to origin, and open a Pull Request into master (keep branch)"

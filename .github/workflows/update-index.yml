@@ -1,0 +1,58 @@
+name: Update Course Index
+
+on:
+  push:
+    branches:
+      - master
+    paths:
+      - "courses/**"
+      - "scripts/build_index.py"
+  workflow_dispatch:
+    inputs:
+      readme_style:
+        description: "README course layout style (both, cards, or compact)"
+        required: false
+        default: "both"
+        type: choice
+        options:
+          - both
+          - cards
+          - compact
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-course-index
+  cancel-in-progress: false
+
+jobs:
+  update-index:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Regenerate README.md and CATALOG.md
+        env:
+          README_STYLE: ${{ inputs.readme_style || 'both' }}
+        run: python3 scripts/build_index.py --readme-style "$README_STYLE"
+
+      - name: Commit and push updated index
+        run: |
+          if git diff --quiet README.md CATALOG.md; then
+            echo "No changes to README.md or CATALOG.md."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add README.md CATALOG.md
+          git commit -m "chore(index): auto-update README.md and CATALOG.md [skip ci]"
+          git push

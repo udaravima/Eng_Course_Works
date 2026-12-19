@@ -1,0 +1,10 @@
+{
+  "title": "Embedded Linux Routers, Networking & Real-Time Telephony",
+  "tagline": "Build dual-SoC OpenWrt networking, firewall segmentation, single-threaded C event loops, ALSA audio, and Asterisk ARI telephony.",
+  "track": "B",
+  "icon": "📡",
+  "status": "Active",
+  "level": "Undergrad Core + Hobbyist/Repro + Grad/Honors",
+  "prerequisites": "[Foundations (00)](./foundations/README.md), basic C & Python 3",
+  "tags": ["openwrt", "networking", "c-event-loop", "alsa", "telephony"]
+}
