@@ -29,7 +29,7 @@ This is the master index of all courses in **Engineering Course Works**. Courses
 ### 🛡️ Track C — Software Architecture, Web & Security Engineering
 | Course | Content | Level | Prerequisites | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| *Courses will be added here as software & security projects are documented.* | — | — | — | — |
+| 🌿 [Git, GitHub & Collaborative Software Engineering](./courses/git-and-github-engineering/README.md)<br><sub>`courses/git-and-github-engineering`</sub> | 4M · 3L · 2CS · Ref | Undergrad Core + Hobbyist/Repro + Grad/Honors | [Foundations (00)](./foundations/README.md) | ![Active](https://img.shields.io/badge/Status-Active-1A7F37?style=flat-square) |
 
 ### ⚡ Track D — Hardware, Electronics & Cyber-Physical Systems
 | Course | Content | Level | Prerequisites | Status |

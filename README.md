@@ -1,11 +1,11 @@
 # Engineering Course Works
 
 <!-- STATS:START -->
-![Courses](https://img.shields.io/badge/Courses-3-0969DA?style=for-the-badge)
-![Modules](https://img.shields.io/badge/Modules-17-1A7F37?style=for-the-badge)
-![Hands-On Labs](https://img.shields.io/badge/Hands--On%20Labs-9-8250DF?style=for-the-badge)
-![Case Studies](https://img.shields.io/badge/Case%20Studies-11-BF8700?style=for-the-badge)
-![Active Tracks](https://img.shields.io/badge/Active%20Tracks-2%2F5-57606A?style=for-the-badge)
+![Courses](https://img.shields.io/badge/Courses-4-0969DA?style=for-the-badge)
+![Modules](https://img.shields.io/badge/Modules-21-1A7F37?style=for-the-badge)
+![Hands-On Labs](https://img.shields.io/badge/Hands--On%20Labs-12-8250DF?style=for-the-badge)
+![Case Studies](https://img.shields.io/badge/Case%20Studies-13-BF8700?style=for-the-badge)
+![Active Tracks](https://img.shields.io/badge/Active%20Tracks-3%2F5-57606A?style=for-the-badge)
 <!-- STATS:END -->
 
 > **Learn computer science and systems engineering from first principles through real-world engineering problems, guided hands-on labs, hardware reproduction blueprints, and production-inspired debugging challenges.**
@@ -24,6 +24,7 @@ Every course here is distilled from real engineering work — real architectures
 | 🖥️ **Track A** | 🔧 [**Embedded Linux and ARM64 SoC Bring-Up**](./courses/embedded-linux-arm64-bringup/README.md)<br><sub>Boot mainline Linux on ARM64 SoCs from ROM and Device Trees to MIPI displays, I2C drivers, and V4L2 cameras.</sub> | 9 Modules · 4 Labs · 5 Cases · Blueprint | ![Active](https://img.shields.io/badge/Status-Active-1A7F37?style=flat-square) |
 | 🖥️ **Track A** | 💿 [**UEFI Boot, Ventoy, and Custom Linux Diagnostic ISOs**](./courses/uefi-boot-and-live-diagnostics/README.md)<br><sub>Trace x86-64 UEFI firmware, El Torito boot catalogs, and build self-contained RAM-booting Linux ISOs with QEMU.</sub> | 2 Modules · 1 Lab · 1 Case · Blueprint | ![Active](https://img.shields.io/badge/Status-Active-1A7F37?style=flat-square) |
 | 📡 **Track B** | 📡 [**Embedded Linux Routers, Networking & Real-Time Telephony**](./courses/embedded-routers-networking-telephony/README.md)<br><sub>Build dual-SoC OpenWrt networking, firewall segmentation, single-threaded C event loops, ALSA audio, and Asterisk ARI telephony.</sub> | 6 Modules · 4 Labs · 5 Cases · Blueprint | ![Active](https://img.shields.io/badge/Status-Active-1A7F37?style=flat-square) |
+| 🛡️ **Track C** | 🌿 [**Git, GitHub & Collaborative Software Engineering**](./courses/git-and-github-engineering/README.md)<br><sub>Master Git from first principles — object hashes, branching, merge conflicts, worktrees, Pull Requests, GitHub Actions CI/CD, and secret hygiene — with 100% offline-runnable labs.</sub> | 4 Modules · 3 Labs · 2 Cases · Blueprint | ![Active](https://img.shields.io/badge/Status-Active-1A7F37?style=flat-square) |
 
 <details>
 <summary><strong>🗂️ Detailed Card View</strong> (click to expand)</summary>
@@ -56,7 +57,14 @@ Every course here is distilled from real engineering work — real architectures
       <p><code>openwrt</code> <code>networking</code> <code>c-event-loop</code> <code>alsa</code> <code>telephony</code></p>
       <p><sub><a href="./courses/embedded-routers-networking-telephony/README.md">Syllabus</a> · <a href="./courses/embedded-routers-networking-telephony/setup/README.md">Setup</a> · <a href="./courses/embedded-routers-networking-telephony/case-studies/README.md">Case Studies</a> · <a href="./courses/embedded-routers-networking-telephony/reference/hardware-blueprint.md">Hardware Blueprint</a> · <a href="./courses/embedded-routers-networking-telephony/capstone/README.md">Capstone</a></sub></p>
     </td>
-    <td width="50%" valign="top"><sub><em>More courses coming soon — see <a href="./CATALOG.md">CATALOG.md</a> for all 5 tracks.</em></sub></td>
+    <td width="50%" valign="top">
+      <h3>🌿 <a href="./courses/git-and-github-engineering/README.md">Git, GitHub &amp; Collaborative Software Engineering</a></h3>
+      <p><img src="https://img.shields.io/badge/Status-Active-1A7F37?style=flat-square" alt="Status: Active" /> <sub>Track C · Software Architecture, Web &amp; Security Engineering</sub></p>
+      <p>Master Git from first principles — object hashes, branching, merge conflicts, worktrees, Pull Requests, GitHub Actions CI/CD, and secret hygiene — with 100% offline-runnable labs.</p>
+      <p>📚 <strong>4</strong> Modules · <strong>3</strong> Labs · <strong>2</strong> Case Studies</p>
+      <p><code>git</code> <code>github</code> <code>version-control</code> <code>ci-cd</code> <code>worktrees</code></p>
+      <p><sub><a href="./courses/git-and-github-engineering/README.md">Syllabus</a> · <a href="./courses/git-and-github-engineering/setup/README.md">Setup</a> · <a href="./courses/git-and-github-engineering/case-studies/README.md">Case Studies</a> · <a href="./courses/git-and-github-engineering/reference/hardware-blueprint.md">Hardware Blueprint</a> · <a href="./courses/git-and-github-engineering/capstone/README.md">Capstone</a></sub></p>
+    </td>
   </tr>
 </table>
 
