@@ -1,0 +1,8 @@
+{
+  "erase_size": 65536,
+  "partitions": [
+    {"name": "u-boot", "offset": 0, "size": 196608, "is_container": false},
+    {"name": "factory", "offset": 131072, "size": 65536, "is_container": false},
+    {"name": "kernel", "offset": 262144, "size": 3276801, "is_container": false}
+  ]
+}
