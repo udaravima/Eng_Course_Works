@@ -189,7 +189,7 @@ All numbers are little-endian (smallest byte first).
 | :--- | :--- | :--- |
 | `digit` | 0–9, 10 = `*`, 11 = `#` | confirmed with a call in which all twelve keys were pressed; same codes as RFC 4733, Table 3 |
 | `digit` 12–15 | A–D | from RFC 4733; never seen here |
-| `status:0` | first packet of a press | inferred from the pattern |
+| `status:0` | first packet of a press; seen again many times during one long hold, reason unknown | inferred from the pattern |
 | `status:256` | the same press goes on | inferred from the pattern |
 | `playDtmf:1` | the option to play a beep is on | inferred from the name. No beep reaches the call's sound; the reason isn't known. |
 | `coderType`, `duration`, `isStarted` | | unknown. The unit of `duration` is unknown too. |
