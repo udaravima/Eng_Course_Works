@@ -1,6 +1,6 @@
 # Environment Setup — Embedded Linux Routers, Networking & Real-Time Telephony
 
-All four hands-on labs and the capstone project run cleanly on a standard **Linux, macOS, or Windows (WSL2)** laptop—no router or SIM card is required for the core track.
+All five hands-on labs and the capstone project run cleanly on a standard **Linux, macOS, or Windows (WSL2)** laptop—no router or SIM card is required for the core track.
 
 ---
 
@@ -8,7 +8,7 @@ All four hands-on labs and the capstone project run cleanly on a standard **Linu
 
 | Tool | Minimum Version | Why We Need It |
 | :--- | :--- | :--- |
-| **Python 3** | `3.9+` | Labs 01, 02, 04 test harnesses, binary fixture generation, and mock protocols |
+| **Python 3** | `3.9+` | Labs 01 and 05, binary fixture generation, and mock protocols. **Lab 05 needs nothing else.** |
 | **GCC or Clang** | GCC `11+` / Clang `14+` | Compiling C labs (`-std=gnu11 -Wall -Wextra -Werror`) with AddressSanitizer & UBSan |
 | **GNU Make** | `4.0+` | Running automated build and sanitizer test targets |
 
@@ -59,6 +59,7 @@ If `cc` complains about `libasan` missing on Linux, install `libasan8` (or `gcc`
 | `OpenWrt SDK` | Build `.apk` / `.ipk` packages for `ramips/mt7621` routers | Download matching `openwrt-sdk-*` from `downloads.openwrt.org` |
 | `adb` (`android-tools-adb`) | USB shell and TCP port forwarding to Linux/Android modems | `sudo apt install -y adb` |
 | `asterisk` + `sngrep` | Run a local SIP/ARI PBX on your laptop to test telephony live | `sudo apt install -y asterisk sngrep` |
+| `wireshark` | See real key-press packets in a public sample recording ([Reading Plan](../READING_PLAN.md), Session 7) | `sudo apt install -y wireshark` |
 | `snd-aloop` (Linux kernel module) | Virtual loopback ALSA sound card on a Linux laptop | `sudo modprobe snd-aloop` |
 
 ---

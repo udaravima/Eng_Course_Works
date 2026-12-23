@@ -1,6 +1,6 @@
 # Real-World Case Studies ("Break & Fix")
 
-Each case study below comes from a real bug uncovered while building and testing the dual-SoC OpenWrt router and cellular voice trunk. Every story follows the same engineering postmortem structure:
+Each case study below comes from a real bug uncovered while building and testing the dual-SoC OpenWrt router and cellular voice trunk. New here? Start with **CS-06**, which needs no other module. Every story follows the same engineering postmortem structure:
 1. **Context & Setup**
 2. **The Symptom**
 3. **The Misleading Clue** (what *looked* like the cause)
@@ -15,3 +15,4 @@ Each case study below comes from a real bug uncovered while building and testing
 | **CS-03** | [The Cancelled Prompt That Turned Into Endless Ringing](./cs-03-ari-multi-uri-playback-trap.md) | Wait for lifecycle readiness and isolate cancellable streams | [Lab 03](../labs/lab-03-pure-fsm-and-event-loop/README.md) |
 | **CS-04** | [The Keypad Tones That Disappeared Over Cellular](./cs-04-audiosocket-dtmf-and-amr-twist.md) | Tune DSP for lossy codecs and respect protocol directionality | [Lab 04](../labs/lab-04-audiosocket-and-goertzel-dtmf/README.md) |
 | **CS-05** | [The Modern Compiler That Broke an Old Kernel's `ioctl`](./cs-05-64bit-time-t-ioctl-abi-clash.md) | Probe target kernel ABI (`32-bit` vs. `64-bit` `time_t`) first | [Lab 01](../labs/lab-01-abi-and-storage-inspector/README.md) |
+| **CS-06** | [The Keys That Came Through Another Door](./cs-06-keys-through-another-door.md) | Silence in one log proves nothing if that program couldn't have seen the event | [Lab 05](../labs/lab-05-chip-log-detective/README.md) |

@@ -133,3 +133,72 @@ Key rings for cellular voice:
 | `DOMINANCE` ratio | `4.0` (6 dB within row/col group) | Rejects broadband noise and chords |
 | Release debounce | `quiet >= 4` blocks (`51 ms`) | Prevents double-triggers on AMR frame dropouts |
 | Tail squelch | Zero PCM frame whenever `nk > 0 \|\| det.held` | Stops leaked DTMF audio tails from double-triggering downstream IVRs |
+
+---
+
+## 7. The Radio Chip's Log
+
+The modem's radio chip offers its own log at `/dev/slog_lte` on the modem's Linux side. There's no public description of the format that we know of. Everything below was worked out by reading it: 5,153 records from two reads while no call was running, with no parse error, plus the key lines of one call. A lesson for beginners is [Module 07](../modules/07-voice-over-4g-and-reading-logs/lesson.md), and [Lab 05](../labs/lab-05-chip-log-detective/README.md) practises on it.
+
+### 7.1 Record Layout
+All numbers are little-endian (smallest byte first).
+
+| Offset | Size (bytes) | Content |
+| ---: | ---: | :--- |
+| 0 | 4 | `7e 7e 7e 7e`, the start mark (`~~~~` as text) |
+| 4 | 2 | length of everything after the 4 mark bytes, this field included. **Next record = start + 4 + length.** |
+| 6 | 1 | `01` |
+| 7 | 1 | kind: `9c` = program log, `9d` = signal processor (binary, length 2016) |
+| 8 | 2 | `5a 5a` |
+| 10 | 2 | unknown (`c4 00` in kind `9d`) |
+| 12 | 4 | record counter, +1 per record, separate for each kind |
+| 16 | 2 | only `9c`: payload length = length − 8 |
+| 18 | 2 | only `9c`: `98 01` = holds text, `f8 01` = binary |
+| 20 | 2 | only `9c` with text: `00 00` |
+| 22 | … | only `9c` with text: one or more items |
+
+**Item:** tag (2 bytes, the high byte is `91`), item length (2 bytes, this 4-byte header included), text.
+*Inferred, not seen directly:* items are filled up with zero bytes to a multiple of 4. The distances between the key lines in the real call fit that.
+
+### 7.2 Counters, Losses, Old Records
+- **Gaps in the `9c` counter are lost records.** The `9d` counter never shows a gap, not even from one recording to the next, so it says nothing about losses.
+- **Speed:** about 2 MB/s during a call.
+- **Buffer size:** not known exactly. 100 to 400 kB of old data came first in four reads. So a reader that falls more than about 0.05 to 0.2 s behind can lose records.
+- **Old records come first.** Four reads while no call was running:
+
+| Read | Counter jumps at byte | Records skipped | When the last jump came |
+| ---: | :--- | :--- | :--- |
+| 1 | 257,237 and 403,545 | 1,820,194 and 3,852 | not timed |
+| 2 | 240,413 | 5,440 | not timed |
+| 3 | 216,062 | 104,483 | 1.7 s after the first byte |
+| 4 | 104,481 | 411 | 2.1 s after the first byte |
+
+  Most of the old data comes in the first 0.2 s. Then nothing comes for a while, then one more block that starts old and turns new inside. It looks as if the chip hands over full blocks only, so when little is logged, the last old block waits. Neither "fresh after the first jump" nor "fresh after half a second" is a safe rule. Skipping by amount (768 kB, or 4 s if the log is slow) is a design choice that hasn't been tested on the modem yet.
+
+### 7.3 Key Lines (Incoming DTMF Events on VoLTE)
+
+```text
+[IMS]ve: [DTMF] Decode digit=1, coderType=8 status:0 playDtmf:1
+[IMS]ve: [DTMF]Start Play: dtmf_key:1,duration:1000,isStarted:0
+[IMS]ve: [DTMF] Decode digit=1, coderType=8 status:256 playDtmf:1
+[IMS]ve: [DTMF]: Stop DTMF playing, status=256
+[IMS]ve: [DTMF]Stop Play: isStarted=1
+```
+
+| Field | Meaning | Status |
+| :--- | :--- | :--- |
+| `digit` | 0–9, 10 = `*`, 11 = `#` | confirmed with a call in which all twelve keys were pressed; same codes as RFC 4733, Table 3 |
+| `digit` 12–15 | A–D | from RFC 4733; never seen here |
+| `status:0` | first packet of a press | inferred from the pattern |
+| `status:256` | the same press goes on | inferred from the pattern |
+| `playDtmf:1` | the option to play a beep is on | inferred from the name. No beep reaches the call's sound; the reason isn't known. |
+| `coderType`, `duration`, `isStarted` | | unknown. The unit of `duration` is unknown too. |
+
+**Numbers from that call** (15 presses, read over two connections):
+
+| Key | 1 | 0 | 0 | 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | * | 0 | # |
+| :--- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `Decode` lines | 9 | 9 | 9 | 4 | 4 | 5 | 1 | 3 | 7 | 3 | 7 | 3 | 5 | 5 | 8 |
+| `status:0` line seen | yes | yes | yes | – | – | – | – | – | – | – | yes | – | – | – | – |
+
+The longest silence inside one press was 247,754 bytes. The two `0` presses at the start were 511,904 bytes apart. Those are bytes *received*, so lost records make them smaller than they really were. The record counter is the better clock.

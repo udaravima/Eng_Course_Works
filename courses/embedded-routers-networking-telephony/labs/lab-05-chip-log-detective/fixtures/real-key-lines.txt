@@ -1,0 +1,105 @@
+6861982	[IMS]ve: [DTMF] Decode digit=1, coderType=8 status:0 playDtmf:1
+6862055	[IMS]ve: [DTMF]Start Play: dtmf_key:1,duration:1000,isStarted:0
+6921861	[IMS]ve: [DTMF] Decode digit=1, coderType=8 status:256 playDtmf:1
+6961873	[IMS]ve: [DTMF] Decode digit=1, coderType=8 status:256 playDtmf:1
+7000010	[IMS]ve: [DTMF] Decode digit=1, coderType=8 status:256 playDtmf:1
+7061267	[IMS]ve: [DTMF] Decode digit=1, coderType=8 status:256 playDtmf:1
+7083874	[IMS]ve: [DTMF] Decode digit=1, coderType=8 status:256 playDtmf:1
+7132751	[IMS]ve: [DTMF] Decode digit=1, coderType=8 status:256 playDtmf:1
+7154228	[IMS]ve: [DTMF] Decode digit=1, coderType=8 status:256 playDtmf:1
+7180130	[IMS]ve: [DTMF] Decode digit=1, coderType=8 status:256 playDtmf:1
+7180203	[IMS]ve: [DTMF]: Stop DTMF playing, status=256
+7180255	[IMS]ve: [DTMF]Stop Play: isStarted=1
+8390003	[IMS]ve: [DTMF] Decode digit=0, coderType=8 status:0 playDtmf:1
+8390076	[IMS]ve: [DTMF]Start Play: dtmf_key:0,duration:1000,isStarted:0
+8451344	[IMS]ve: [DTMF] Decode digit=0, coderType=8 status:256 playDtmf:1
+8488187	[IMS]ve: [DTMF] Decode digit=0, coderType=8 status:256 playDtmf:1
+8528056	[IMS]ve: [DTMF] Decode digit=0, coderType=8 status:256 playDtmf:1
+8568104	[IMS]ve: [DTMF] Decode digit=0, coderType=8 status:256 playDtmf:1
+8598372	[IMS]ve: [DTMF] Decode digit=0, coderType=8 status:256 playDtmf:1
+8674718	[IMS]ve: [DTMF] Decode digit=0, coderType=8 status:256 playDtmf:1
+8762914	[IMS]ve: [DTMF] Decode digit=0, coderType=8 status:256 playDtmf:1
+8785405	[IMS]ve: [DTMF] Decode digit=0, coderType=8 status:256 playDtmf:1
+8785478	[IMS]ve: [DTMF]: Stop DTMF playing, status=256
+8785530	[IMS]ve: [DTMF]Stop Play: isStarted=1
+9297309	[IMS]ve: [DTMF] Decode digit=0, coderType=8 status:0 playDtmf:1
+9297382	[IMS]ve: [DTMF]Start Play: dtmf_key:0,duration:1000,isStarted:0
+9351336	[IMS]ve: [DTMF] Decode digit=0, coderType=8 status:256 playDtmf:1
+9393751	[IMS]ve: [DTMF] Decode digit=0, coderType=8 status:256 playDtmf:1
+9449811	[IMS]ve: [DTMF] Decode digit=0, coderType=8 status:256 playDtmf:1
+9509320	[IMS]ve: [DTMF] Decode digit=0, coderType=8 status:256 playDtmf:1
+9583849	[IMS]ve: [DTMF] Decode digit=0, coderType=8 status:256 playDtmf:1
+9670081	[IMS]ve: [DTMF] Decode digit=0, coderType=8 status:256 playDtmf:1
+9686496	[IMS]ve: [DTMF] Decode digit=0, coderType=8 status:256 playDtmf:1
+9729860	[IMS]ve: [DTMF] Decode digit=0, coderType=8 status:256 playDtmf:1
+9729933	[IMS]ve: [DTMF]: Stop DTMF playing, status=256
+9729985	[IMS]ve: [DTMF]Stop Play: isStarted=1
+50835452	[IMS]ve: [DTMF] Decode digit=1, coderType=8 status:256 playDtmf:1
+50939255	[IMS]ve: [DTMF] Decode digit=1, coderType=8 status:256 playDtmf:1
+51093254	[IMS]ve: [DTMF] Decode digit=1, coderType=8 status:256 playDtmf:1
+51104709	[IMS]ve: [DTMF] Decode digit=1, coderType=8 status:256 playDtmf:1
+52628573	[IMS]ve: [DTMF] Decode digit=2, coderType=8 status:256 playDtmf:1
+52846713	[IMS]ve: [DTMF] Decode digit=2, coderType=8 status:256 playDtmf:1
+53094467	[IMS]ve: [DTMF] Decode digit=2, coderType=8 status:256 playDtmf:1
+53143427	[IMS]ve: [DTMF] Decode digit=2, coderType=8 status:256 playDtmf:1
+53143500	[IMS]ve: [DTMF]: Stop DTMF playing, status=256
+53143552	[IMS]ve: [DTMF]Stop Play: isStarted=1
+54538749	[IMS]ve: [DTMF] Decode digit=3, coderType=8 status:256 playDtmf:1
+54564797	[IMS]ve: [DTMF] Decode digit=3, coderType=8 status:256 playDtmf:1
+54576080	[IMS]ve: [DTMF] Decode digit=3, coderType=8 status:256 playDtmf:1
+54595106	[IMS]ve: [DTMF] Decode digit=3, coderType=8 status:256 playDtmf:1
+54598129	[IMS]ve: [DTMF] Decode digit=3, coderType=8 status:256 playDtmf:1
+54598202	[IMS]ve: [DTMF]: Stop DTMF playing, status=256
+54598254	[IMS]ve: [DTMF]Stop Play: isStarted=1
+56065479	[IMS]ve: [DTMF] Decode digit=4, coderType=8 status:256 playDtmf:1
+57279917	[IMS]ve: [DTMF] Decode digit=5, coderType=8 status:256 playDtmf:1
+57286849	[IMS]ve: [DTMF] Decode digit=5, coderType=8 status:256 playDtmf:1
+57291612	[IMS]ve: [DTMF] Decode digit=5, coderType=8 status:256 playDtmf:1
+57334174	[IMS]ve: [DTMF]: Stop DTMF playing, status=256
+59185477	[IMS]ve: [DTMF] Decode digit=6, coderType=8 status:256 playDtmf:1
+59208485	[IMS]ve: [DTMF] Decode digit=6, coderType=8 status:256 playDtmf:1
+59210969	[IMS]ve: [DTMF] Decode digit=6, coderType=8 status:256 playDtmf:1
+59214017	[IMS]ve: [DTMF] Decode digit=6, coderType=8 status:256 playDtmf:1
+59236696	[IMS]ve: [DTMF] Decode digit=6, coderType=8 status:256 playDtmf:1
+59247351	[IMS]ve: [DTMF] Decode digit=6, coderType=8 status:256 playDtmf:1
+59257814	[IMS]ve: [DTMF] Decode digit=6, coderType=8 status:256 playDtmf:1
+61215147	[IMS]ve: [DTMF] Decode digit=7, coderType=8 status:256 playDtmf:1
+61223780	[IMS]ve: [DTMF] Decode digit=7, coderType=8 status:256 playDtmf:1
+61229589	[IMS]ve: [DTMF] Decode digit=7, coderType=8 status:256 playDtmf:1
+62417019	[IMS]ve: [DTMF] Decode digit=8, coderType=8 status:0 playDtmf:1
+62417092	[IMS]ve: [DTMF]Start Play: dtmf_key:8,duration:1000,isStarted:0
+62452897	[IMS]ve: [DTMF] Decode digit=8, coderType=8 status:256 playDtmf:1
+62461250	[IMS]ve: [DTMF] Decode digit=8, coderType=8 status:256 playDtmf:1
+62507621	[IMS]ve: [DTMF] Decode digit=8, coderType=8 status:256 playDtmf:1
+62513895	[IMS]ve: [DTMF] Decode digit=8, coderType=8 status:256 playDtmf:1
+62533006	[IMS]ve: [DTMF] Decode digit=8, coderType=8 status:256 playDtmf:1
+62628644	[IMS]ve: [DTMF] Decode digit=8, coderType=8 status:256 playDtmf:1
+67152101	[IMS]ve: [DTMF] Decode digit=9, coderType=8 status:256 playDtmf:1
+67227086	[IMS]ve: [DTMF] Decode digit=9, coderType=8 status:256 playDtmf:1
+67232111	[IMS]ve: [DTMF] Decode digit=9, coderType=8 status:256 playDtmf:1
+67232184	[IMS]ve: [DTMF]: Stop DTMF playing, status=256
+67232236	[IMS]ve: [DTMF]Stop Play: isStarted=1
+69554367	[IMS]ve: [DTMF] Decode digit=10, coderType=8 status:256 playDtmf:1
+69561220	[IMS]ve: [DTMF] Decode digit=10, coderType=8 status:256 playDtmf:1
+69684340	[IMS]ve: [DTMF] Decode digit=10, coderType=8 status:256 playDtmf:1
+69807491	[IMS]ve: [DTMF] Decode digit=10, coderType=8 status:256 playDtmf:1
+69810367	[IMS]ve: [DTMF] Decode digit=10, coderType=8 status:256 playDtmf:1
+69810440	[IMS]ve: [DTMF]: Stop DTMF playing, status=256
+69810492	[IMS]ve: [DTMF]Stop Play: isStarted=1
+71012785	[IMS]ve: [DTMF] Decode digit=0, coderType=8 status:256 playDtmf:1
+71018206	[IMS]ve: [DTMF] Decode digit=0, coderType=8 status:256 playDtmf:1
+71033931	[IMS]ve: [DTMF] Decode digit=0, coderType=8 status:256 playDtmf:1
+71038878	[IMS]ve: [DTMF] Decode digit=0, coderType=8 status:256 playDtmf:1
+71045965	[IMS]ve: [DTMF] Decode digit=0, coderType=8 status:256 playDtmf:1
+71046038	[IMS]ve: [DTMF]: Stop DTMF playing, status=256
+71046090	[IMS]ve: [DTMF]Stop Play: isStarted=1
+72197286	[IMS]ve: [DTMF] Decode digit=11, coderType=8 status:256 playDtmf:1
+72201541	[IMS]ve: [DTMF] Decode digit=11, coderType=8 status:256 playDtmf:1
+72243529	[IMS]ve: [DTMF] Decode digit=11, coderType=8 status:256 playDtmf:1
+72266039	[IMS]ve: [DTMF] Decode digit=11, coderType=8 status:256 playDtmf:1
+72282952	[IMS]ve: [DTMF] Decode digit=11, coderType=8 status:256 playDtmf:1
+72330622	[IMS]ve: [DTMF] Decode digit=11, coderType=8 status:256 playDtmf:1
+72349650	[IMS]ve: [DTMF] Decode digit=11, coderType=8 status:256 playDtmf:1
+72398750	[IMS]ve: [DTMF] Decode digit=11, coderType=8 status:256 playDtmf:1
+72398823	[IMS]ve: [DTMF]: Stop DTMF playing, status=256
+72398875	[IMS]ve: [DTMF]Stop Play: isStarted=1

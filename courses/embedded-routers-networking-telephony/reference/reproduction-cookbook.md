@@ -115,7 +115,8 @@ asterisk -rx "module show like pjsip"
 touch /tmp/mobiletrunk-dryrun
 
 # Watch sanitized daemon logs
-logread -f -e mobiled -e trunkd
+# (logread keeps only the last -e filter, so filter with grep instead)
+logread -f | grep -E 'mobiled|trunkd'
 ```
 
 ---
@@ -129,3 +130,39 @@ logread -f -e mobiled -e trunkd
 | `ENOTTY` / `EINVAL` on ALSA `ioctl` | `arm-linux-gnueabihf-readelf -A modemaudio` | Recompile with `-U_TIME_BITS -U_FILE_OFFSET_BITS` |
 | SIP phones vanish after LuCI edit | `ls -l /etc/asterisk/pjsip_accounts.conf` | Fix `umask 077` fallout: `chgrp asterisk && chmod 0640` |
 | `smsd` stops working after modem reboot | Check `/proc/<pid>/fd/*` for `(deleted)` `ttyUSB4` | Restart `smsd` after USB re-enumeration settles |
+
+---
+
+## Phase F — Reading Logs (Read-Only)
+
+Nothing here changes a setting. **Logs hold private data** (phone numbers, and the keys that callers press, which may be PINs): keep recordings out of Git and delete them afterwards.
+
+### 1. The Router's System Log
+```sh
+# The last lines, and only the two phone programs (-e keeps just one filter, so use grep)
+logread | tail -n 20
+logread | grep -E 'mobiled|trunkd' | tail -n 40
+
+# One minute only: put the time of your call here
+logread | grep ' 10:11:'
+```
+`logread` shows a buffer in memory. It's empty after a restart, and old lines drop out. If `uci get system.@system[0].log_file` prints a path, the log is kept in that file as well (and the previous one in the same name with `.old`).
+
+### 2. The Radio Chip's Log During a Call (Your Own Modem Only)
+```sh
+# On the router: read for 10 seconds while a test call is running.
+# This modem's old BusyBox wants "timeout -t 10". Newer ones want "timeout 10".
+adb shell "timeout -t 10 cat /dev/slog_lte" > /tmp/chip.raw
+```
+At about 2 MB/s that makes a 20 MB file. Check first that `/tmp` has room (`df -h /tmp`), because it's in the router's memory.
+
+`adb shell` turns each `\n` into `\r\n`. Undo that before you read the records:
+```bash
+python3 -c "import sys; d=open(sys.argv[1],'rb').read(); open(sys.argv[2],'wb').write(d.replace(b'\r\n', b'\n'))" chip.raw chip.bin
+```
+Then try your [Lab 05](../labs/lab-05-chip-log-detective/README.md) program on `chip.bin`. Two things to know:
+- The lab's program has been tested on synthetic logs and on real key *lines*, not on a complete real recording.
+- `QUIET_TICKS = 200` fits the made-up speed of the synthetic log. Measure how fast your chip's counter runs, and change it.
+
+### 3. Does a Counter Show Losses?
+Before you trust a counter, make it fail: pause the reader for a second during a call, and see whether a gap appears. In this chip's log, the counter of kind `9c` shows gaps and the counter of kind `9d` never does.
