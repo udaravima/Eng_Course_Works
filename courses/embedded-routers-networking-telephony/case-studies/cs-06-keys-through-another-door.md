@@ -1,0 +1,57 @@
+# CS-06: The Keys That Came Through Another Door
+
+## 1. Context & Setup
+A home phone system answers calls on its SIM card. The caller hears *"Extension… beep"* and types the number of the phone they want, for example `1 0 0`. A small program on the modem (`modemaudio`) listens to the caller's sound and finds the keys by their beeps. (Those beeps are called **DTMF**: each key is two tones at once.)
+
+This worked on 2G. Then the line moved to 4G, and calls became *voice over LTE*: the sound travels as data packets.
+
+## 2. The Symptom
+Callers could no longer choose a phone. Whatever they pressed, they waited 10 seconds, and then the default phone rang.
+
+In four test calls, our log had no line about a key at all. The calls themselves went through as always.
+
+## 3. The Misleading Clues
+1. **"The beep detector is bad."** It had been before ([CS-04](./cs-04-audiosocket-dtmf-and-amr-twist.md)), so it was the first suspect. But the log also notes how loud the caller's sound is (*peak*, on a scale to 32,767). In the last call, while keys were being pressed, one 5-second stretch had a peak of 6. That's silence. (The peak is measured before our program filters anything, so a beep would show.) Nobody can detect a beep that isn't there.
+2. **"Nothing in the modem passes the keys on."** We searched all the Linux programs on the modem and found nothing that handles incoming keys. The search was right. The conclusion was too big: the radio chip runs *its own* software, and we hadn't looked there.
+3. **"The chip could make a beep, but that's switched off."** The chip's software contains such an option, and we heard no beep, so it seemed to be off. Later we saw the chip's own log line: `playDtmf:1`. It was on. Why the beep never gets into our sound is still not known.
+
+All three have the same shape. **A true observation in one place was turned into a statement about everything.**
+
+## 4. Telemetry & Ground Truth
+**First, theory.** On 4G, a key press isn't a beep. The phone sends small packets that say "key 5" (RFC 4733). The phone that receives them may turn them into a beep, but no standard forces it to (3GPP TS 26.114, Annex G). So the question changed from *"why don't we hear the beep?"* to *"who opens those packets?"* Only the radio chip can.
+
+**Then, a sign.** The chip's software contains the text `[DTMF] Decode digit=%d`. A program that has such a sentence can write it somewhere. The chip has a log of its own.
+
+**Then, the test.** We read the chip's log *during* a call, and pressed `1 0 0` and then all twelve keys:
+
+```text
+[IMS]ve: [DTMF] Decode digit=1, coderType=8 status:0 playDtmf:1
+[IMS]ve: [DTMF] Decode digit=1, coderType=8 status:256 playDtmf:1
+…
+[IMS]ve: [DTMF] Decode digit=11, coderType=8 status:256 playDtmf:1
+```
+
+All 15 keys were there, in the right order (10 is `*`, 11 is `#`).
+
+**What made this test good:** we knew the answer beforehand. Twelve different keys in a fixed order can't appear by chance.
+
+## 5. Root Cause & Fix
+**Cause:** on 4G, keys arrive as packets. The radio chip reads them and doesn't pass them on, neither as a beep nor as a message on the command port that we checked. Our software only listened for beeps.
+
+**Fix (tested on a laptop and installed on the modem, but not yet proven in a live call when this was written):** a reader on the modem that takes the keys from the chip's log. The log makes that harder than it sounds:
+
+| Trap | What a simple reader would do | What the design does |
+| :--- | :--- | :--- |
+| One press makes many lines | report nine keys for one | groups lines into presses |
+| Lines go missing. Over two connections, 11 of 15 presses lost their first line. | wait for `status:0` and miss 11 keys | reads on the modem itself, and doesn't depend on the first line |
+| The start of the log is old, with one *or two* jumps in the numbers | report a key from an earlier call | skips the first 768 kB, or 4 s if the log is slow (a design choice, not tested on the modem yet) |
+
+**Principles:**
+- **Silence in a log is evidence only if that program would have seen the event and would have written it down.**
+- **When the technology below you changes, ask again which path your data takes.** A call on 4G looks just like a call on 2G from the outside. But the keys had moved.
+- **Test with an input whose answer you know.**
+
+## 6. Try It Yourself
+In [Lab 05](../labs/lab-05-chip-log-detective/README.md) you write that reader for a synthetic log, and then run your grouping on the 105 real key lines of this call. The section *Break It on Purpose* lets you make the traps above yourself.
+
+The background is in [Module 07](../modules/07-voice-over-4g-and-reading-logs/lesson.md).

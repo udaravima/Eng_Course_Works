@@ -14,8 +14,13 @@ Most courses teach operating systems, computer networks, cybersecurity, and digi
 - Two audio drivers race at boot and swap card numbers (`card2` vs. `card3`), muting every phone call.
 - A tiny 4-slot shared-memory ring between a CPU and a cellular radio wedges permanently if you close the mixer before stopping the audio stream.
 - Cancelling a multi-part voice prompt in a phone server accidentally jumps straight into an endless ringtone and blocks two-way audio.
+- A phone line moves from 2G to 4G, and from that day on nobody hears the keys that callers press, although every key arrives.
 
 By the end of this course, you will understand how a **dual-chip embedded Linux cellular router and home phone system (PBX)** works from raw flash storage to real-time voice packets. Every hands-on lab runs on a standard laptop (Linux, macOS, or WSL2) using C and Python simulations, automated tests, and sanitizer checks—with an optional **Hardware / Hobbyist Track** and full `reference/` blueprints if you want to explore real OpenWrt routers and cellular modems.
+
+---
+
+> **New to all of this?** Start with the [Reading Plan](./READING_PLAN.md): 18 short sessions, beginning with a real puzzle instead of theory. [Module 07](./modules/07-voice-over-4g-and-reading-logs/lesson.md) needs no other module first.
 
 ---
 
@@ -29,6 +34,8 @@ By the end of this course, you will be able to:
 4. Build a single-threaded, zero-polling C event loop (`poll()`, `signalfd()`, `CLOCK_MONOTONIC`) using the **Pure Functional Core / Imperative I/O Shell** pattern, verified under AddressSanitizer (`ASan`) and UndefinedBehaviorSanitizer (`UBSan`).
 5. Calculate narrowband PCM audio frame math (8 kHz, 16-bit, 20 ms vs. 40 ms), manage clock-domain drift with a bounded ring buffer, and detect keypad tones (DTMF) using the **Goertzel algorithm**.
 6. Diagnose real-world telephony failures—including ALSA card-number swaps, shared-memory ring exhaustion, asynchronous API lifecycle races (`StasisStart`), and multi-URI playback cancellation traps.
+7. Explain in plain words how a phone call and its key presses travel on 2G and on 4G, read a program's log line by line, compare two logs of the same call, and tell "it isn't in this log" from "it didn't happen".
+8. Write a program that reads a binary log: walk through its records, count the lost ones, skip the old ones, and turn many lines into single events.
 
 ### Hardware / Hobbyist & Reproduction Track
 Makers and tinkerers following the `[Hardware / Hobbyist Track]` callouts and `reference/` blueprints will also be able to:
@@ -57,8 +64,10 @@ In addition to the core outcomes, graduate/honors students will be able to:
 | 05 | [Module 05: Real-Time Audio, ALSA & Shared-Memory DSP IPC](./modules/05-realtime-audio-alsa-and-dsp-ipc/lesson.md) | Lesson | 8 kHz `S16_LE` PCM, two-clock drift, `/proc/asound/card*/id`, TinyALSA XRUNs, SIPC `sblock` teardown | 55 min |
 | 06 | [Module 06: Telephony, Asterisk ARI, AudioSocket & Goertzel DTMF](./modules/06-telephony-ari-audiosocket-and-dtmf/lesson.md) | Lesson | FXS/SLIC, SIP/PJSIP, ARI WebSockets, AudioSocket 3-byte TLV, Goertzel AMR DTMF, ARI `/dtmf` | 60 min |
 | L4 | [Lab 04: AudioSocket Ring Buffer, Goertzel DTMF & `sblock` Bug Hunt](./labs/lab-04-audiosocket-and-goertzel-dtmf/README.md) | Hands-On Lab | Build aligned TLV parsing, Goertzel AMR DTMF detection + tail squelch, and fix `sblock` teardown | 75–90 min |
-| REF | [Hardware Blueprint](./reference/hardware-blueprint.md) & [Reproduction Cookbook](./reference/reproduction-cookbook.md) | Reference | Full dual-SoC bus maps, USB/ALSA/SIPC tables, AudioSocket wire format, and OpenWrt build steps | As needed |
-| CS | [Real-World Case Studies ("Break & Fix")](./case-studies/README.md) | Break & Fix | 5 sanitized postmortems from real embedded router and cellular telephony debugging | 60 min |
+| 07 | [Module 07: Voice over 4G, and How to Read Logs](./modules/07-voice-over-4g-and-reading-logs/lesson.md) | Lesson (no prerequisites) | 2G vs. 4G calls, key presses as packets (RFC 4733), log lines, two logs side by side, lost and old records | 80 min |
+| L5 | [Lab 05: Chip Log Detective](./labs/lab-05-chip-log-detective/README.md) | Hands-On Lab (Python) | Walk binary records, count losses, skip old data, group lines into key presses, then run it on a real call | 90–120 min |
+| REF | [Hardware Blueprint](./reference/hardware-blueprint.md) & [Reproduction Cookbook](./reference/reproduction-cookbook.md) | Reference | Full dual-SoC bus maps, USB/ALSA/SIPC tables, AudioSocket wire format, chip log record format, and OpenWrt build steps | As needed |
+| CS | [Real-World Case Studies ("Break & Fix")](./case-studies/README.md) | Break & Fix | 6 sanitized postmortems from real embedded router and cellular telephony debugging | 70 min |
 | CP | [Capstone Project](./capstone/README.md) | Mini-Project | Build an end-to-end simulated Mobile-Trunk Gateway (FSM + AudioSocket + Goertzel + Safety) | 4–6 hrs |
 
 ---
@@ -78,17 +87,25 @@ In addition to the core outcomes, graduate/honors students will be able to:
 - **ALSA / TinyALSA:** Linux's audio subsystem (`ALSA`) and its lightweight embedded C library (`TinyALSA`) used on Android and modem Linux systems.
 - **SIPC `sblock`:** A fixed-size shared-memory ring buffer used by an ARM CPU and a cellular baseband DSP to pass audio frames and control commands back and forth.
 - **CGNAT (Carrier-Grade NAT):** A shared IPv4 network (`100.64.0.0/10`) used by ISPs to place many customers behind one public IP address.
+- **LTE / VoLTE:** `LTE` is the technical name for 4G. `VoLTE` ("voice over LTE") is a phone call carried as data packets on 4G.
+- **IMS:** The mobile network's voice service on 4G. A phone has to sign in to it before it can make VoLTE calls.
+- **Telephone-event (RFC 4733):** A small packet that says "key 5 is pressed", sent between the sound packets instead of a beep.
+- **Log:** A program's diary: one line for each thing its author found worth writing down.
+- **Ring buffer / log buffer:** A piece of memory of fixed size that holds the newest data. When it's full, data is lost.
+- **Record counter:** A number that goes up by one with each record. A gap in it shows how many records were lost.
+- **Peak:** The loudest moment in a stretch of sound, on a scale from 0 to 32,767.
 - **Toll Fraud:** An attack where someone hijacks a phone system to place expensive international or premium-rate calls at the owner's expense.
 
 ---
 
 ## How to Work Through This Course
 
+0. New to phones and mobile networks? Follow the [Reading Plan](./READING_PLAN.md) instead of the order below.
 1. Complete [setup/README.md](./setup/README.md) and confirm the one-line verification command passes.
 2. Read each module's `lesson.md` and answer its `check-yourself.md` questions in your own words before revealing the answers.
 3. Complete each lab inside `labs/<lab-name>/starter/` before looking at `solution/`, then try the **Tinker & Explore** prompts.
 4. Keep [reference/hardware-blueprint.md](./reference/hardware-blueprint.md) handy for exact hardware/protocol tables, and use [reference/reproduction-cookbook.md](./reference/reproduction-cookbook.md) if you have a real OpenWrt router or Linux SBC.
-5. Study the five sanitized postmortems in [case-studies/README.md](./case-studies/README.md) to build real systems-debugging instincts.
+5. Study the six sanitized postmortems in [case-studies/README.md](./case-studies/README.md) to build real systems-debugging instincts.
 6. Build and verify the [capstone/README.md](./capstone/README.md) project against the grading rubric.
 
 See [COURSE_LOG.md](./COURSE_LOG.md) for how this course evolved from real-world engineering sessions.
