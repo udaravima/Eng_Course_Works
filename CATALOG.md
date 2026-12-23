@@ -24,7 +24,7 @@ This is the master index of all courses in **Engineering Course Works**. Courses
 ### 📡 Track B — Networking, Telephony & Distributed Systems
 | Course | Content | Level | Prerequisites | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| 📡 [Embedded Linux Routers, Networking & Real-Time Telephony](./courses/embedded-routers-networking-telephony/README.md)<br><sub>`courses/embedded-routers-networking-telephony`</sub> | 6M · 4L · 5CS · Ref | Undergrad Core + Hobbyist/Repro + Grad/Honors | [Foundations (00)](./foundations/README.md), basic C & Python 3 | ![Active](https://img.shields.io/badge/Status-Active-1A7F37?style=flat-square) |
+| 📡 [Embedded Linux Routers, Networking & Real-Time Telephony](./courses/embedded-routers-networking-telephony/README.md)<br><sub>`courses/embedded-routers-networking-telephony`</sub> | 7M · 5L · 6CS · Ref | Undergrad Core + Hobbyist/Repro + Grad/Honors | [Foundations (00)](./foundations/README.md), basic C & Python 3 | ![Active](https://img.shields.io/badge/Status-Active-1A7F37?style=flat-square) |
 
 ### 🛡️ Track C — Software Architecture, Web & Security Engineering
 | Course | Content | Level | Prerequisites | Status |
