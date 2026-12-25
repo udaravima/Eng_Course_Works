@@ -189,7 +189,8 @@ All numbers are little-endian (smallest byte first).
 | :--- | :--- | :--- |
 | `digit` | 0–9, 10 = `*`, 11 = `#` | confirmed with a call in which all twelve keys were pressed; same codes as RFC 4733, Table 3 |
 | `digit` 12–15 | A–D | from RFC 4733; never seen here |
-| `status:0` | first packet of a press | inferred from the pattern |
+| `status:0` | first packet of a press. It probably comes again when packets go missing during a long hold. That was never recorded: six recorded holds had exactly one each. | inferred from the pattern, and from two calls in which one hold counted as several keys |
+| `Stop DTMF playing` | in the same moment as the last line: the key was released. About 240 ms after it: the chip gave up waiting for packets. | seen in 18 recorded presses (17 at once, 1 late); the meaning is inferred |
 | `status:256` | the same press goes on | inferred from the pattern |
 | `playDtmf:1` | the option to play a beep is on | inferred from the name. No beep reaches the call's sound; the reason isn't known. |
 | `coderType`, `duration`, `isStarted` | | unknown. The unit of `duration` is unknown too. |

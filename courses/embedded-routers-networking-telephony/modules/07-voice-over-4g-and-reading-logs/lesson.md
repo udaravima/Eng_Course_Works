@@ -244,7 +244,7 @@ What the parts mean:
 | :--- | :--- | :--- |
 | `[IMS]ve:` | the part of the chip's software that wrote the line. IMS is the 4G voice service from Section 3. | `IMS`: likely. What `ve` stands for: we don't know. |
 | `digit=1` | the key. 10 is `*` and 11 is `#`. | sure: RFC 4733 has the same numbers, and the test call fits |
-| `status:0` | the first packet of a press | our conclusion from the pattern |
+| `status:0` | the first packet of a press. In a long hold it probably can come again ([CS-06](../../case-studies/cs-06-keys-through-another-door.md)) | our conclusion from the pattern |
 | `status:256` | the same press goes on | our conclusion from the pattern |
 | `playDtmf:1` | "make a beep" is switched on | likely, from the name |
 | `coderType=8`, `duration:1000` | | we don't know |

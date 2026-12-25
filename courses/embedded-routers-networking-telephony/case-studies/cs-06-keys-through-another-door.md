@@ -38,15 +38,39 @@ All 15 keys were there, in the right order (10 is `*`, 11 is `#`).
 ## 5. Root Cause & Fix
 **Cause:** on 4G, keys arrive as packets. The radio chip reads them and doesn't pass them on, neither as a beep nor as a message on the command port that we checked. Our software only listened for beeps.
 
-**Fix (tested on a laptop and installed on the modem, but not yet proven in a live call when this was written):** a reader on the modem that takes the keys from the chip's log. The log makes that harder than it sounds:
+**Fix (short presses work in live calls; for long ones, see below):** a reader on the modem that takes the keys from the chip's log. The log makes that harder than it sounds:
 
 | Trap | What a simple reader would do | What the design does |
 | :--- | :--- | :--- |
 | One press makes many lines | report nine keys for one | groups lines into presses |
 | Lines go missing. Over two connections, 11 of 15 presses lost their first line. | wait for `status:0` and miss 11 keys | reads on the modem itself, and doesn't depend on the first line |
-| The start of the log is old, with one *or two* jumps in the numbers | report a key from an earlier call | skips the first 768 kB, or 4 s if the log is slow (a design choice, not tested on the modem yet) |
+| The start of the log is old, with one *or two* jumps in the numbers | report a key from an earlier call | skips the first 768 kB, or 4 s if the log is slow (a design choice) |
+
+**Then a live test found what the laptop tests hadn't.** The caller pressed `1 0 0` and held the `1` for about 2.5 seconds. The reader reported `1` seventeen times. In another call with a similar hold, it reported it once.
+
+Our rule said: *another `status:0` for the same key is a new press.* That came from a call with short presses only. So the chip must have written that line again and again during the hold. We say "must have" because we had only the final count. Nobody had recorded the lines.
+
+**The first fix was a guess, and it failed.** We said: no finger is faster than 50 ms, so the same key counts again only after a pause of about 50 ms. It sounded safe, because it needed no explanation from the chip. In the next bad call a held `1` still counted six times. We had also built in a counter for how often the new rule stepped in, and it said **zero**. That one number showed that the guess was wrong, and not just the limit a little too small.
+
+**Then we stopped guessing and recorded.** A small recorder wrote down every key line during six more calls with a long hold. All six went well, so we still have no recording of a bad call. But they showed two things:
+
+- **Our fix was nearly harmful.** The pause in a quick `0 0` was 84 ms, and in the unit we measure (bytes of log) it was only 10 % above our limit. A slightly faster finger would have turned `100` into `10`.
+- **There are two kinds of `Stop` line.** In 17 of 18 presses, `Stop` came in the same moment as the last key line: the finger was lifted. Once it came 238 ms later: the last packets were lost, and the chip gave up waiting.
+
+The rule we use now is built on the second point:
+
+| What the log shows | What it means | The same key again is |
+| :--- | :--- | :--- |
+| `Stop` at once | the finger was lifted | a new press |
+| `Stop` late, after a press of 0.4 s or more | packets are missing, the finger is still down | the same press |
+| `Stop` late, after a short tap | the end of the tap was lost | a new press |
+
+**Where this stands: open.** The rule passes all recordings, also when we cut half a second out of a hold. But no live call has tested it with packets that really went missing. That missing packets caused the two bad calls is a theory: it fits one of them well and the other only partly. Seven of nine long holds came through right with the *old* rules, so one more good call proves nothing. A call counts as proof only if the number of keys is right **and** the counter shows that the new rule stepped in.
 
 **Principles:**
+- **A rule learned from one kind of input holds for that kind.** Test the other kinds too: long, short, fast, slow.
+- **Record before you repair.** We changed a number without having seen the lines that caused the error.
+- **Let a fix report whether it did anything.** "It works now" and "it wasn't needed this time" look the same from outside.
 - **Silence in a log is evidence only if that program would have seen the event and would have written it down.**
 - **When the technology below you changes, ask again which path your data takes.** A call on 4G looks just like a call on 2G from the outside. But the keys had moved.
 - **Test with an input whose answer you know.**
