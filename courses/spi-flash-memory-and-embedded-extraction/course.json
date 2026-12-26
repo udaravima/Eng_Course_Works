@@ -6,5 +6,5 @@
   "status": "Active",
   "level": "Undergrad Core + Hobbyist/Repro + Grad/Honors",
   "prerequisites": "[Foundations (00)](./foundations/README.md), basic C & Python 3",
-  "tags": ["spi-nand", "spi-nor", "eeprom", "esp32", "embedded-c"]
+  "tags": ["spi-nand", "spi-nor", "eeprom", "esp32", "embedded-c", "kicad", "pcb-design"]
 }
