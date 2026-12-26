@@ -25,6 +25,24 @@ pio run -e esp32dev -t upload
 
 # ESP32-S3 (FSPI / SPI2, GPIO 9/10/11/12/13/14)
 pio run -e esp32-s3-devkitc-1 -t upload
+
+# ESP32-S3 Super Mini Carrier v2.1 (FH4R2: 4 MB flash, 2 MB PSRAM)
+pio run -e esp32-s3-supermini -t upload
+```
+
+### Regenerate & Verify the Carrier PCB (KiCad 10)
+
+```bash
+python3 hardware/esp32-s3-supermini-carrier/gen_schematic.py
+HOME=/tmp kicad-cli sch erc --severity-error --exit-code-violations \
+  --output /tmp/s3-v21-erc.rpt hardware/esp32-s3-supermini-carrier/esp32-s3-supermini-carrier.kicad_sch
+HOME=/tmp kicad-cli sch export netlist --format kicadsexpr \
+  -o /tmp/s3-v21.net hardware/esp32-s3-supermini-carrier/esp32-s3-supermini-carrier.kicad_sch
+python3 hardware/esp32-s3-supermini-carrier/gen_pcb.py /tmp/s3-v21.net
+HOME=/tmp kicad-cli pcb upgrade hardware/esp32-s3-supermini-carrier/esp32-s3-supermini-carrier.kicad_pcb
+HOME=/tmp kicad-cli pcb drc --schematic-parity --refill-zones --save-board \
+  --severity-error --exit-code-violations --output /tmp/s3-v21-drc.rpt \
+  hardware/esp32-s3-supermini-carrier/esp32-s3-supermini-carrier.kicad_pcb
 ```
 
 PlatformIO automatically runs `pre:tools/gen_profiles.py` to compile `db/` YAML definitions into `src/nand_profiles_generated.h`. Any malformed chip YAML fails the build immediately.
