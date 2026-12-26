@@ -34,7 +34,7 @@ This is the master index of all courses in **Engineering Course Works**. Courses
 ### ⚡ Track D — Hardware, Electronics & Cyber-Physical Systems
 | Course | Content | Level | Prerequisites | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| *Courses will be added here as hardware & PCB projects are documented.* | — | — | — | — |
+| 💾 [SPI Flash Memory, Non-Volatile Storage & Embedded Firmware Extraction](./courses/spi-flash-memory-and-embedded-extraction/README.md)<br><sub>`courses/spi-flash-memory-and-embedded-extraction`</sub> | 4M · 3L · 3CS · Ref | Undergrad Core + Hobbyist/Repro + Grad/Honors | [Foundations (00)](./foundations/README.md), basic C & Python 3 | ![Active](https://img.shields.io/badge/Status-Active-1A7F37?style=flat-square) |
 
 ### 🤖 Track E — AI, Machine Learning & Agentic Systems
 | Course | Content | Level | Prerequisites | Status |
