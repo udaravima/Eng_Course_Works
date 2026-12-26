@@ -128,3 +128,21 @@ Response frame for `I`/`P`/`A` and refused `G`:
 ```text
 4e414e444d5002008008800040000008000002002c2406000000001103ace564
 ```
+
+---
+
+## 5. Session v4/v5 Extensions, Serial Knocks & Chip Hat Controls
+
+| Command / Knock | Direction / Payload | Meaning |
+| :--- | :--- | :--- |
+| `'R'` | `<start u32 LE> <count u32 LE>` | Range dump slice (returns `NANDMP` stream or `E_BAD_RANGE`) |
+| `'X'` | `<count u16 LE> <page u32 LE>...` (max 64) | Selective page re-read for surgical `.badpages.json` healing |
+| `'C'` | `<clock u32> <flags u8> <retries u8> <batch u8> <rsv u8> <mask u32>` | Query (`mask=0`) or update runtime config |
+| `"NBIN"` → `"NOK!"` | USB-CDC / UART knock | Enters silent binary session mode |
+| `"SERP"` → `"SOK!"` | USB-CDC / UART knock | Enters read-only `flashrom` `serprog` bridge |
+
+### Optional ESP32-S3 Chip Hat Pins (`hardware/esp32-chip-hat/`)
+| Signal | ESP32-S3 GPIO | ESP32-classic GPIO | Function |
+| :--- | :--- | :--- | :--- |
+| `HAT_PIN_VCC_EN` (`TGT_VCC_EN#`) | `GPIO 15` | `GPIO 25` | Active-LOW P-FET (`AO3401A`) target power switch |
+| `HAT_PIN_RW_SENSE` | `GPIO 16` | `GPIO 26` | Physical `RO/RW` slide switch (`LOW`=RO, pulled down to `GND`) |
