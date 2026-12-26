@@ -1,0 +1,10 @@
+{
+  "title": "SPI Flash Memory, Non-Volatile Storage & Embedded Firmware Extraction",
+  "tagline": "Understand SPI NAND, SPI NOR, and EEPROM internals, multi-plane addressing, on-die ECC, fail-closed wire protocols, and host-testable firmware extraction.",
+  "track": "D",
+  "icon": "💾",
+  "status": "Active",
+  "level": "Undergrad Core + Hobbyist/Repro + Grad/Honors",
+  "prerequisites": "[Foundations (00)](./foundations/README.md), basic C & Python 3",
+  "tags": ["spi-nand", "spi-nor", "eeprom", "esp32", "embedded-c"]
+}
