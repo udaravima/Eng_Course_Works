@@ -146,3 +146,27 @@ Response frame for `I`/`P`/`A` and refused `G`:
 | :--- | :--- | :--- | :--- |
 | `HAT_PIN_VCC_EN` (`TGT_VCC_EN#`) | `GPIO 15` | `GPIO 25` | Active-LOW P-FET (`AO3401A`) target power switch |
 | `HAT_PIN_RW_SENSE` | `GPIO 16` | `GPIO 26` | Physical `RO/RW` slide switch (`LOW`=RO, pulled down to `GND`) |
+
+### ESP32-S3 Super Mini Carrier v2.1 (`hardware/esp32-s3-supermini-carrier/`, `82 × 48 mm`)
+All signals sit on the `ESP32-S3 FH4R2` Super Mini's **2×9 castellated edges** (`15.24 mm` row spacing; USB-C bottom, `C3` ceramic antenna top under an `F.Cu` + `B.Cu` `ANTENNA_KEEPOUT` rule area at `x=9.3..21.9, y=0..7.2 mm`).
+
+| Left Edge (`J1L`, 1→9) | Net | Function | Right Edge (`J1R`, 1→9) | Net | Function |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| 1 | `5V` | USB VBUS → `D3` (`B5819W`) → `V_SYS` | 1 (`GPIO43`) | `UART_TX` | Target UART TX (`J5.1`, via `R20`/`D6`) |
+| 2 | `GND` | Common ground | 2 (`GPIO44`) | `UART_RX` | Target UART RX (`J5.2`, via `R21`/`D6`) |
+| 3 | `3V3` | Host logic supply | 3 (`GPIO1`) | `OLED_SDA` | `Wire1` (`I2C1`) OLED SDA (`J4.4`) |
+| 4 (`GPIO13`) | `SPI_D1` | `FSPIQ` (MISO / IO1) | 4 (`GPIO2`) | `OLED_SCL` | `Wire1` (`I2C1`) OLED SCL (`J4.3`) |
+| 5 (`GPIO12`) | `SPI_CLK` | `FSPICLK` | 5 (`GPIO3`) | `BUZZ_EN` | Piezo buzzer PWM (`Q3` `BSS138` gate) |
+| 6 (`GPIO11`) | `SPI_D0` | `FSPID` (MOSI / IO0) | 6 (`GPIO4`) | `VTGT_ADC` | `V_TGT / 2` ADC (`10k/10k` + `100nF`) |
+| 7 (`GPIO10`) | `SPI_CS` | `FSPICS0` | 7 (`GPIO5`) | `TGT_VCC_EN` | Active-HIGH power switch (`Q2→Q1`) |
+| 8 (`GPIO9`) | `SPI_D3` | `FSPIHD` (IO3) | 8 (`GPIO6`) | `RW_SENSE` | `SW2` interlock (`LOW=RO`, `HIGH=RW`) |
+| 9 (`GPIO8`) | `SPI_D2` | IO2 (GPIO matrix) | 9 (`GPIO7`) | `VBAT_ADC` | `VBAT / 2` ADC (`100k/100k` + `100nF`) |
+
+| Auxiliary Header | Pinout | Safety / Compatibility Note |
+| :--- | :--- | :--- |
+| `J4` (OLED `I2C1`) | `1=GND, 2=3V3, 3=SCL, 4=SDA` | Relies on module `4.7–10 kΩ` pull-ups at `400 kHz`; verify pin order! |
+| `J5` (Target UART) | `1=TX, 2=RX, 3=GND` | `3.3 V` logic only (`USBLC6-2SC6` ESD + `1 kΩ`); ROM emits boot logs on `GPIO43` at reset. |
+| `J6` (`BAT_LINK`) | `1=B+/VBAT, 2=-/GND` | Placed clear of the USB-C plug lane; jumpers to Super Mini `B+/B-` pads. |
+| `J7` (`JST-PH` 2P) | `1=+ (VBAT_CELL), 2=- (GND)` | Verify pack polarity before plugging in; `SW3` disconnects `J7.1` for `0 µA` OFF drain. |
+
+> **Battery dropout note:** `D4` (`B5819W`, `~0.35–0.45 V`) + `U1` (`AP2112K-3.3`) means regulated `3.3 V` target power requires **`VBAT ≳ 3.8 V`** on battery-only operation (`1.8 V` mode holds regulation down to `~2.3 V`). Use USB-C for depleted cells on `3.3 V` targets.
