@@ -35,7 +35,7 @@ Implement the core safety and reliability helpers behind the **ESP32-S3 Super Mi
 
 1. Remove the `max_target_burst` cap in `uart_bridge_tick()` so it drains all of `target_rx` before checking `host_rx`. Observe how `test_uart_bridge_escape_not_starved` fails because the `10,000`-byte flood delays `Ctrl+]`.
 2. Remove the `power_on = False` safety shutoff in `power_cycle_step()`. Observe how `test_power_cycle_fails_closed_on_fault` catches the unsafe energized fault state!
-3. Change `OledDisplay` to ignore `write_ok=False` and watch `test_oled_fail_fast_on_disconnect` fail with wasted I2C transactions.
+3. Change `OledDisplay` to ignore `write_fn(...)` returning `False` and watch `test_oled_ok_and_fail_fast_on_disconnect` fail with wasted I2C transactions.
 
 ---
 
