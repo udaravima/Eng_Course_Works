@@ -211,3 +211,4 @@ Look at that line: **`1  UEFI  y  none  ...  24576  34`** (`24576 × 512-byte vi
 ## Next Step
 - Test your understanding with [Check Yourself](./check-yourself.md).
 - Then get hands-on in [Lab 01 — Inspect, Break, and Build a Bootable UEFI ISO](../../labs/lab-01-starter/README.md).
+- After that, continue with [Module 03 — What Runs Before Your Disk Is Unlocked](../03-before-the-disk-is-unlocked/lesson.md).

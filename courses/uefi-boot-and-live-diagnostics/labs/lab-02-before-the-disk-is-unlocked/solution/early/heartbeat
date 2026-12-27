@@ -1,0 +1,9 @@
+#!/bin/sh
+# Prints a rising number once a second until it is told to stop.
+number=0
+trap 'echo "HEARTBEAT stopped after $number"; exit 0' TERM
+while true; do
+    number=$((number + 1))
+    echo "HEARTBEAT $number from process $$"
+    sleep 1
+done

@@ -55,3 +55,48 @@ All ISO 9660 Logical Block Addresses (LBAs) use **2048-byte sectors** (`offset =
 | `-drive if=pflash,format=raw,file=test-vars.fd` | Per-run writable NVRAM copy | Prevents polluting shared firmware state |
 | `-serial file:boot.log` | Virtual `ttyS0` log file | Captures every GRUB and kernel panic line reliably |
 | `-nic none -no-reboot` | Offline + halt on panic | Keeps early tests isolated and preserves crash traces |
+
+---
+
+## 5. The Early System: Names, Order and Sizes
+
+### The order of events, and what each distribution calls it
+
+| Moment | Lab 02 | Debian / Ubuntu (`initramfs-tools`) | `dracut` | Arch (`mkinitcpio`) |
+| :--- | :--- | :--- | :--- | :--- |
+| Files are chosen while building | `tools/build.sh` | `hooks/` | `module-setup.sh` of a module | `build()` in `install/<hook>` |
+| Runs before the question | `start.d/` | `scripts/init-premount/` | the hooks `pre-udev` to `initqueue` | a hook that stands before `encrypt` in `HOOKS` |
+| The question | `tools/early-init`, step 3 | `scripts/local-top/cryptroot` | hook `initqueue`, or `systemd-cryptsetup` | the hook `encrypt` or `sd-encrypt` |
+| Runs after the unlocking, before the real system | `stop.d/` | `scripts/init-bottom/` | the hooks `pre-pivot` and `cleanup` | `run_cleanuphook()` |
+| List of disks inside the early system | `etc/crypttab` | `cryptroot/crypttab` | `etc/crypttab` | none for `encrypt` |
+| The disk as a kernel option | `cryptopts=` | `cryptopts=target=…,source=…,luks` | `rd.luks.uuid=`, `rd.luks.name=` | `cryptdevice=…:…` |
+
+The Debian / Ubuntu column was read and tested with version 0.151 of the tool. The last two columns were written from general knowledge and weren't tested or checked for this course. Compare them with `man dracut.modules` and `man mkinitcpio` before you rely on them.
+
+### Which lines of `/etc/crypttab` does Ubuntu's tool keep?
+
+1. Lines that are marked `initramfs` in the fourth column.
+2. Disks behind `/` of the **building** computer.
+3. Disks behind its sleep storage (`resume`).
+4. Disks behind its `/usr`.
+
+All other lines are left out, and the exit code stays `0`.
+
+### Sizes and memory, measured with kernel 7.0 on x86-64
+
+| Early system | Packed | Unpacked | Starts with | Crashes with |
+| :--- | :--- | :--- | :--- | :--- |
+| Lab 02 | 7 MB | 16 MB | 128 MB | 96 MB |
+| Lab 02 with 100 MB of ballast | 112 MB | 121 MB | 384 MB | 256 MB |
+| Lab 02 with 200 MB of ballast | 217 MB | 226 MB | 1024 MB | 512 MB |
+| Built with Ubuntu's tool, few drivers | 87 MB | 190 MB | 384 MB | 320 MB |
+
+Only these sizes were tried, once to four times each. The true limit lies somewhere between the two columns.
+
+### Messages and what they mean
+
+| Message | Meaning |
+| :--- | :--- |
+| `ALERT!  /dev/mapper/<name> does not exist.  Dropping to a shell!` | The *unlocked* disk is missing. Was the question asked at all? |
+| `No key available with this passphrase.` | A wrong passphrase. Nothing else has changed |
+| `invoked oom-killer` … `System is deadlocked on memory` | Too little memory while the early system was being unpacked |

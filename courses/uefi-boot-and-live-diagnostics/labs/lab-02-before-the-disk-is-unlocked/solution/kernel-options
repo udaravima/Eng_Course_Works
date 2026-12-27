@@ -1,0 +1,2 @@
+# Extra words for the kernel. Lines that start with # are left out.
+cryptopts=target=testdisk,source=/dev/vda,luks

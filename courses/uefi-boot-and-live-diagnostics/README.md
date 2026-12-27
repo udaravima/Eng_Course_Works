@@ -35,6 +35,7 @@ By the end of this course, you will be able to:
 3. **Inspect any ISO image statically** with `xorriso` to verify its boot catalog, system area, and boot image pointers before ever rebooting a machine.
 4. **Build a minimal UEFI-bootable Linux ISO from scratch** using `grub-mkstandalone`, `mkfs.fat` + `mtools`, `cpio` (`newc` initramfs), and `xorriso`.
 5. **Diagnose early-boot kernel panics** (such as a missing initramfs decompressor) using QEMU serial console logs before touching physical hardware.
+6. **Explain what already runs while an encrypted disk waits for its passphrase**, add a small program to that early system and end it cleanly, and say what Secure Boot does and doesn't check there.
 
 ---
 
@@ -48,18 +49,21 @@ By the end of this course, you will be able to:
 | :--- | :--- | :--- |
 | [Module 01 — How UEFI and Ventoy Boot](./modules/01-fundamentals/lesson.md) | Firmware, GPT, ESP, Ventoy two-partition layout, ISO 9660, and El Torito | *What actually happens from the moment you press Power until an ISO starts running?* |
 | [Module 02 — Why the Donor ISO Failed & How to Rebuild It](./modules/02-bootable-iso-rebuilding/lesson.md) | Data-only ISOs vs. El Torito UEFI images, standalone GRUB2, FAT `efi.img`, and `initramfs` | *Why did the original diagnostic ISO fail in Ventoy, and how do we repackage its kernel/tools into a clean bootable ISO?* |
+| [Module 03 — What Runs Before Your Disk Is Unlocked](./modules/03-before-the-disk-is-unlocked/lesson.md) | The early system (initramfs), the passphrase question, `switch_root`, an unencrypted `/boot`, and the limits of Secure Boot | *Who is already running while the computer waits for the disk passphrase, and who checks them?* |
 
 ### Hands-On Labs (Laptop-Runnable)
 | Lab | Focus | Verification |
 | :--- | :--- | :--- |
 | [Lab 01 — Inspect, Break, and Build a Bootable UEFI ISO](./labs/lab-01-starter/README.md) | Build a data-only (broken) ISO, inspect it with `xorriso` and a Python ISO 9660/El Torito inspector, then fix it with an El Torito UEFI boot image and boot-test it. | Automated check script passes; `xorriso` reports a valid UEFI El Torito boot image; optional QEMU+OVMF boot reaches the GRUB/shell checkpoint. |
+| [Lab 02 — Before the Disk Is Unlocked](./labs/lab-02-before-the-disk-is-unlocked/README.md) | Build a tiny early system for a virtual machine with an encrypted test disk, add a background program that runs before the passphrase, and end it cleanly. | `check.py` starts the machine, types a wrong and a right passphrase, and passes seven checks. |
 
 ### Real-World Case Studies
 - [Case Study 01 — "RAMDISK: gzip decompressor not configured!"](./case-studies/01-gzip-ramdisk-kernel-panic.md) — Why our first rebuilt ISO booted GRUB cleanly and then panicked inside Linux 5.9.1, and how reading the serial trace led to a one-line fix.
+- [Case Study 02 — The Passphrase Question That Never Came](./case-studies/02-the-passphrase-question-that-never-came.md) — How a build tool left the encrypted disk out and still reported success, and what to check first when a kernel panic says "deadlocked on memory".
 
 ### Reference & Reproduction Guides (Hobbyist / Maker Track)
-- [Hardware & Boot Architecture Blueprint](./reference/hardware-blueprint.md) — Partition tables, ISO 9660 / El Torito byte offsets, `xorriso` flags, and QEMU+OVMF test parameters.
-- [End-to-End Reproduction Cookbook](./reference/reproduction-cookbook.md) — Copy-pasteable commands to inspect any ISO, build a RAM-booting UEFI diagnostic ISO, and test it in QEMU before copying to Ventoy.
+- [Hardware & Boot Architecture Blueprint](./reference/hardware-blueprint.md) — Partition tables, ISO 9660 / El Torito byte offsets, `xorriso` flags, QEMU+OVMF test parameters, and the names and sizes of early systems.
+- [End-to-End Reproduction Cookbook](./reference/reproduction-cookbook.md) — Copy-pasteable commands to inspect any ISO, build a RAM-booting UEFI diagnostic ISO, test it in QEMU before copying to Ventoy, and make an encrypted test disk without root.
 
 ### Capstone & History
 - [Capstone Project](./capstone/README.md) — Build a self-verifying minimal diagnostic ISO with an automated QEMU serial-console test harness.

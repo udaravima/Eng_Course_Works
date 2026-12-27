@@ -1,0 +1,6 @@
+#!/bin/sh
+# The early system runs this file before it asks for the passphrase.
+#
+# TODO 2: start /heartbeat in the background and write its process number into
+#         /run/heartbeat.pid. "&" starts a program without waiting for its end,
+#         and $! is then its process number.

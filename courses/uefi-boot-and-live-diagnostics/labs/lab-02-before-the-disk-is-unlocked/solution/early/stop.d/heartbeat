@@ -1,0 +1,11 @@
+#!/bin/sh
+pid=$(cat /run/heartbeat.pid)
+kill -TERM "$pid"
+# The signal only asks. Wait until the process is really gone, for 3 seconds at most.
+tries=0
+while [ -e "/proc/$pid" ] && [ $tries -lt 30 ]; do
+    tries=$((tries + 1))
+    sleep 0.1
+done
+if [ -e "/proc/$pid" ]; then kill -KILL "$pid"; fi
+exit 0
