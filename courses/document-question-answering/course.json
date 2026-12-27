@@ -1,0 +1,10 @@
+{
+  "title": "Document Question Answering",
+  "tagline": "Follow a fact from a document to an answer: cut pages into pieces, find the right one by words and by meaning, and measure with a question list whether a change helped. Every lab runs offline.",
+  "track": "E",
+  "icon": "🔎",
+  "status": "Draft",
+  "level": "Undergrad Core + Hobbyist/Repro + Grad/Honors",
+  "prerequisites": "[Foundations (00)](./foundations/README.md)",
+  "tags": ["retrieval", "search", "question-answering", "evaluation", "python"]
+}

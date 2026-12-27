@@ -1,0 +1,1 @@
+Reproduce the three inputs in the lab. Add a third page and a case where the right word appears on the wrong page. Submit a diagram (2 points), four predicted and measured rows (4 points), and a reason a name match can mislead (4 points).

@@ -1,0 +1,12 @@
+[
+  {"kind": "same words",      "ask": "Which seed sprouted?",                    "page": 2, "clue": "Bean sprouted"},
+  {"kind": "same words",      "ask": "Who measured the bean?",                  "page": 6, "clue": "Team Blue measured"},
+  {"kind": "exact label",     "ask": "What is in tray B-7?",                    "page": 3, "clue": "B-7 holds mint"},
+  {"kind": "exact label",     "ask": "What does key K-3 open?",                 "page": 8, "clue": "K-3 opens the tool shed"},
+  {"kind": "different words", "ask": "Which creatures ate our salad?",          "page": 5, "clue": "Slugs were chewing"},
+  {"kind": "late on a page",  "ask": "When was it freezing?",                   "page": 4, "clue": "12 October there was ice"},
+  {"kind": "different words", "ask": "How much water does mint need?",          "page": 3, "clue": "two cups"},
+  {"kind": "split in two",    "ask": "What must stay off the compost?",         "page": 7, "clue": "cooked food"},
+  {"kind": "different words", "ask": "What size was the bean?",                 "page": 6, "clue": "14 centimetres"},
+  {"kind": "two steps",       "ask": "What is in the tray by the window?",      "page": 5, "clue": "C-2 holds chives"}
+]
