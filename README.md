@@ -1,10 +1,10 @@
 # Engineering Course Works
 
 <!-- STATS:START -->
-![Courses](https://img.shields.io/badge/Courses-5-0969DA?style=for-the-badge)
-![Modules](https://img.shields.io/badge/Modules-30-1A7F37?style=for-the-badge)
-![Hands-On Labs](https://img.shields.io/badge/Hands--On%20Labs-20-8250DF?style=for-the-badge)
-![Case Studies](https://img.shields.io/badge/Case%20Studies-21-BF8700?style=for-the-badge)
+![Courses](https://img.shields.io/badge/Courses-6-0969DA?style=for-the-badge)
+![Modules](https://img.shields.io/badge/Modules-31-1A7F37?style=for-the-badge)
+![Hands-On Labs](https://img.shields.io/badge/Hands--On%20Labs-21-8250DF?style=for-the-badge)
+![Case Studies](https://img.shields.io/badge/Case%20Studies-22-BF8700?style=for-the-badge)
 ![Active Tracks](https://img.shields.io/badge/Active%20Tracks-4%2F5-57606A?style=for-the-badge)
 <!-- STATS:END -->
 
@@ -25,6 +25,7 @@ Every course here is distilled from real engineering work — real architectures
 | 🖥️ **Track A** | 💿 [**UEFI Boot, Ventoy, and Custom Linux Diagnostic ISOs**](./courses/uefi-boot-and-live-diagnostics/README.md)<br><sub>Trace x86-64 UEFI firmware, El Torito boot catalogs, and build self-contained RAM-booting Linux ISOs with QEMU.</sub> | 3 Modules · 2 Labs · 2 Cases · Blueprint | ![Active](https://img.shields.io/badge/Status-Active-1A7F37?style=flat-square) |
 | 📡 **Track B** | 📡 [**Embedded Linux Routers, Networking & Real-Time Telephony**](./courses/embedded-routers-networking-telephony/README.md)<br><sub>Build dual-SoC OpenWrt networking, firewall segmentation, single-threaded C event loops, ALSA audio, and Asterisk ARI telephony, and learn to read logs like a detective.</sub> | 8 Modules · 6 Labs · 7 Cases · Blueprint | ![Active](https://img.shields.io/badge/Status-Active-1A7F37?style=flat-square) |
 | 🛡️ **Track C** | 🌿 [**Git, GitHub & Collaborative Software Engineering**](./courses/git-and-github-engineering/README.md)<br><sub>Master Git from first principles — object hashes, branching, merge conflicts, worktrees, Pull Requests, GitHub Actions CI/CD, and secret hygiene — with 100% offline-runnable labs.</sub> | 4 Modules · 3 Labs · 2 Cases · Blueprint | ![Active](https://img.shields.io/badge/Status-Active-1A7F37?style=flat-square) |
+| 🛡️ **Track C** | ⏱️ [**Reliable Subprocesses and Event Loops**](./courses/reliable-subprocesses-and-event-loops/README.md)<br><sub>Ask another program for an answer without ever freezing your own: time limits that hold, helpers that keep a pipe open, clean cancelling, and never showing an unknown value as zero.</sub> | 1 Module · 1 Lab · 1 Case · Blueprint | ![Draft](https://img.shields.io/badge/Status-Draft-BF8700?style=flat-square) |
 | ⚡ **Track D** | 💾 [**SPI Flash Memory, Non-Volatile Storage & Embedded Firmware Extraction**](./courses/spi-flash-memory-and-embedded-extraction/README.md)<br><sub>Understand SPI NAND, SPI NOR, and EEPROM internals, multi-plane addressing, on-die ECC, fail-closed wire protocols, and host-testable firmware extraction.</sub> | 6 Modules · 5 Labs · 5 Cases · Blueprint | ![Active](https://img.shields.io/badge/Status-Active-1A7F37?style=flat-square) |
 
 <details>
@@ -69,6 +70,14 @@ Every course here is distilled from real engineering work — real architectures
   </tr>
   <tr>
     <td width="50%" valign="top">
+      <h3>⏱️ <a href="./courses/reliable-subprocesses-and-event-loops/README.md">Reliable Subprocesses and Event Loops</a></h3>
+      <p><img src="https://img.shields.io/badge/Status-Draft-BF8700?style=flat-square" alt="Status: Draft" /> <sub>Track C · Software Architecture, Web &amp; Security Engineering</sub></p>
+      <p>Ask another program for an answer without ever freezing your own: time limits that hold, helpers that keep a pipe open, clean cancelling, and never showing an unknown value as zero.</p>
+      <p>📚 <strong>1</strong> Module · <strong>1</strong> Lab · <strong>1</strong> Case Study</p>
+      <p><code>subprocess</code> <code>event-loop</code> <code>asyncio</code> <code>timeouts</code> <code>pipes</code></p>
+      <p><sub><a href="./courses/reliable-subprocesses-and-event-loops/README.md">Syllabus</a> · <a href="./courses/reliable-subprocesses-and-event-loops/setup/README.md">Setup</a> · <a href="./courses/reliable-subprocesses-and-event-loops/case-studies/README.md">Case Studies</a> · <a href="./courses/reliable-subprocesses-and-event-loops/reference/hardware-blueprint.md">Hardware Blueprint</a></sub></p>
+    </td>
+    <td width="50%" valign="top">
       <h3>💾 <a href="./courses/spi-flash-memory-and-embedded-extraction/README.md">SPI Flash Memory, Non-Volatile Storage &amp; Embedded Firmware Extraction</a></h3>
       <p><img src="https://img.shields.io/badge/Status-Active-1A7F37?style=flat-square" alt="Status: Active" /> <sub>Track D · Hardware, Electronics &amp; Cyber-Physical Systems</sub></p>
       <p>Understand SPI NAND, SPI NOR, and EEPROM internals, multi-plane addressing, on-die ECC, fail-closed wire protocols, and host-testable firmware extraction.</p>
@@ -76,7 +85,6 @@ Every course here is distilled from real engineering work — real architectures
       <p><code>spi-nand</code> <code>spi-nor</code> <code>eeprom</code> <code>esp32</code> <code>embedded-c</code></p>
       <p><sub><a href="./courses/spi-flash-memory-and-embedded-extraction/README.md">Syllabus</a> · <a href="./courses/spi-flash-memory-and-embedded-extraction/setup/README.md">Setup</a> · <a href="./courses/spi-flash-memory-and-embedded-extraction/case-studies/README.md">Case Studies</a> · <a href="./courses/spi-flash-memory-and-embedded-extraction/reference/hardware-blueprint.md">Hardware Blueprint</a> · <a href="./courses/spi-flash-memory-and-embedded-extraction/capstone/README.md">Capstone</a></sub></p>
     </td>
-    <td width="50%" valign="top"><sub><em>More courses coming soon — see <a href="./CATALOG.md">CATALOG.md</a> for all 5 tracks.</em></sub></td>
   </tr>
 </table>
 
