@@ -40,7 +40,7 @@ This is the master index of all courses in **Engineering Course Works**. Courses
 ### 🤖 Track E — AI, Machine Learning & Agentic Systems
 | Course | Content | Level | Prerequisites | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| *Courses will be added here as AI & ML projects are documented.* | — | — | — | — |
+| 🔎 [Document Question Answering](./courses/document-question-answering/README.md)<br><sub>`courses/document-question-answering`</sub> | 2M · 2L · 1CS · Ref | Undergrad Core + Hobbyist/Repro + Grad/Honors | [Foundations (00)](./foundations/README.md) | ![Draft](https://img.shields.io/badge/Status-Draft-BF8700?style=flat-square) |
 <!-- CATALOG:END -->
 
 ---

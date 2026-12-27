@@ -1,11 +1,11 @@
 # Engineering Course Works
 
 <!-- STATS:START -->
-![Courses](https://img.shields.io/badge/Courses-6-0969DA?style=for-the-badge)
-![Modules](https://img.shields.io/badge/Modules-31-1A7F37?style=for-the-badge)
-![Hands-On Labs](https://img.shields.io/badge/Hands--On%20Labs-21-8250DF?style=for-the-badge)
-![Case Studies](https://img.shields.io/badge/Case%20Studies-22-BF8700?style=for-the-badge)
-![Active Tracks](https://img.shields.io/badge/Active%20Tracks-4%2F5-57606A?style=for-the-badge)
+![Courses](https://img.shields.io/badge/Courses-7-0969DA?style=for-the-badge)
+![Modules](https://img.shields.io/badge/Modules-33-1A7F37?style=for-the-badge)
+![Hands-On Labs](https://img.shields.io/badge/Hands--On%20Labs-23-8250DF?style=for-the-badge)
+![Case Studies](https://img.shields.io/badge/Case%20Studies-23-BF8700?style=for-the-badge)
+![Active Tracks](https://img.shields.io/badge/Active%20Tracks-5%2F5-57606A?style=for-the-badge)
 <!-- STATS:END -->
 
 > **Learn computer science and systems engineering from first principles through real-world engineering problems, guided hands-on labs, hardware reproduction blueprints, and production-inspired debugging challenges.**
@@ -27,6 +27,7 @@ Every course here is distilled from real engineering work — real architectures
 | 🛡️ **Track C** | 🌿 [**Git, GitHub & Collaborative Software Engineering**](./courses/git-and-github-engineering/README.md)<br><sub>Master Git from first principles — object hashes, branching, merge conflicts, worktrees, Pull Requests, GitHub Actions CI/CD, and secret hygiene — with 100% offline-runnable labs.</sub> | 4 Modules · 3 Labs · 2 Cases · Blueprint | ![Active](https://img.shields.io/badge/Status-Active-1A7F37?style=flat-square) |
 | 🛡️ **Track C** | ⏱️ [**Reliable Subprocesses and Event Loops**](./courses/reliable-subprocesses-and-event-loops/README.md)<br><sub>Ask another program for an answer without ever freezing your own: time limits that hold, helpers that keep a pipe open, clean cancelling, and never showing an unknown value as zero.</sub> | 1 Module · 1 Lab · 1 Case · Blueprint | ![Draft](https://img.shields.io/badge/Status-Draft-BF8700?style=flat-square) |
 | ⚡ **Track D** | 💾 [**SPI Flash Memory, Non-Volatile Storage & Embedded Firmware Extraction**](./courses/spi-flash-memory-and-embedded-extraction/README.md)<br><sub>Understand SPI NAND, SPI NOR, and EEPROM internals, multi-plane addressing, on-die ECC, fail-closed wire protocols, and host-testable firmware extraction.</sub> | 6 Modules · 5 Labs · 5 Cases · Blueprint | ![Active](https://img.shields.io/badge/Status-Active-1A7F37?style=flat-square) |
+| 🤖 **Track E** | 🔎 [**Document Question Answering**](./courses/document-question-answering/README.md)<br><sub>Follow a fact from a document to an answer: cut pages into pieces, find the right one by words and by meaning, and measure with a question list whether a change helped. Every lab runs offline.</sub> | 2 Modules · 2 Labs · 1 Case · Blueprint | ![Draft](https://img.shields.io/badge/Status-Draft-BF8700?style=flat-square) |
 
 <details>
 <summary><strong>🗂️ Detailed Card View</strong> (click to expand)</summary>
@@ -85,6 +86,17 @@ Every course here is distilled from real engineering work — real architectures
       <p><code>spi-nand</code> <code>spi-nor</code> <code>eeprom</code> <code>esp32</code> <code>embedded-c</code></p>
       <p><sub><a href="./courses/spi-flash-memory-and-embedded-extraction/README.md">Syllabus</a> · <a href="./courses/spi-flash-memory-and-embedded-extraction/setup/README.md">Setup</a> · <a href="./courses/spi-flash-memory-and-embedded-extraction/case-studies/README.md">Case Studies</a> · <a href="./courses/spi-flash-memory-and-embedded-extraction/reference/hardware-blueprint.md">Hardware Blueprint</a> · <a href="./courses/spi-flash-memory-and-embedded-extraction/capstone/README.md">Capstone</a></sub></p>
     </td>
+  </tr>
+  <tr>
+    <td width="50%" valign="top">
+      <h3>🔎 <a href="./courses/document-question-answering/README.md">Document Question Answering</a></h3>
+      <p><img src="https://img.shields.io/badge/Status-Draft-BF8700?style=flat-square" alt="Status: Draft" /> <sub>Track E · AI, Machine Learning &amp; Agentic Systems</sub></p>
+      <p>Follow a fact from a document to an answer: cut pages into pieces, find the right one by words and by meaning, and measure with a question list whether a change helped. Every lab runs offline.</p>
+      <p>📚 <strong>2</strong> Modules · <strong>2</strong> Labs · <strong>1</strong> Case Study</p>
+      <p><code>retrieval</code> <code>search</code> <code>question-answering</code> <code>evaluation</code> <code>python</code></p>
+      <p><sub><a href="./courses/document-question-answering/README.md">Syllabus</a> · <a href="./courses/document-question-answering/setup/README.md">Setup</a> · <a href="./courses/document-question-answering/case-studies/README.md">Case Studies</a> · <a href="./courses/document-question-answering/reference/hardware-blueprint.md">Hardware Blueprint</a> · <a href="./courses/document-question-answering/capstone/README.md">Capstone</a></sub></p>
+    </td>
+    <td width="50%" valign="top"><sub><em>More courses coming soon — see <a href="./CATALOG.md">CATALOG.md</a> for all 5 tracks.</em></sub></td>
   </tr>
 </table>
 
