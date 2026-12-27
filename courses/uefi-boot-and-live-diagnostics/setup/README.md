@@ -77,3 +77,35 @@ qemu-system-x86_64   /usr/bin/qemu-system-x86_64
 > - **Never flash BIOS/VBIOS** or run destructive disk tools from an unverified image.
 > - **Disconnect unrelated USB drives** when testing auto-export scripts so you cannot accidentally write to the wrong volume.
 > - **Keep Secure Boot in mind:** Unsigned custom `BOOTX64.EFI` binaries require Secure Boot to be disabled (or a MokManager-enrolled key) on physical hardware.
+
+---
+
+## 4. Extra Tools for Lab 02
+
+[Lab 02](../labs/lab-02-before-the-disk-is-unlocked/README.md) starts a virtual machine with an encrypted test disk. It needs Ubuntu, because it fetches a kernel with `apt-get download`. On another Linux, on Windows or on a Mac, use a virtual machine with Ubuntu, or WSL2.
+
+```bash
+sudo apt-get install -y qemu-system-x86 qemu-utils cryptsetup-bin cpio zstd
+```
+
+| Package | What the lab uses it for |
+| :--- | :--- |
+| `qemu-system-x86`, `qemu-utils` | The virtual machine; `qemu-img` also encrypts the test disk |
+| `cryptsetup-bin` | The program that unlocks an encrypted disk. The lab copies it into its early system |
+| `cpio`, `zstd` | Pack the early system, unpack the driver |
+| `e2fsprogs`, `kmod` (already part of Ubuntu) | Make the file system of the test disk from a folder; find the driver |
+
+Two things to know:
+
+- **This command is the only step that needs administrator rights**, because it writes programs into `/usr`. The lab itself never does. If you have no such rights, use a virtual machine or a cloud computer of your own, where you are the administrator, or ask whoever looks after your computer room for these packages.
+- **Install `cryptsetup-bin`, not `cryptsetup` or `cryptsetup-initramfs`.** The larger packages also connect themselves to the start-up of *your own* computer. This lab must not touch that.
+
+Check:
+
+```bash
+PATH=$PATH:/usr/sbin; for t in qemu-system-x86_64 qemu-img cryptsetup mke2fs modprobe cpio zstd; do printf "%-20s %s\n" "$t" "$(command -v "$t" || echo MISSING)"; done; [ -w /dev/kvm ] && echo "fast start" || echo "slow start, that is all right"
+```
+
+No line should say `MISSING`. "Slow start" means that the virtual machine can't use the processor directly; each start then takes about ten seconds longer.
+
+Tested with Ubuntu 26.04, QEMU 10.2 and cryptsetup 2.8.

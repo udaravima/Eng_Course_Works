@@ -1,0 +1,21 @@
+#!/bin/sh
+# /sbin/init on the encrypted disk: a stand-in for the real operating system.
+export PATH=/bin
+echo "REAL system started from the encrypted disk"
+[ -e /etc/lab-secret ] && echo "REAL secret was found on the encrypted disk"
+
+# Every program that runs now and wasn't started by this file is a leftover.
+# Kernel threads have an empty cmdline and are left out.
+left=0
+for folder in /proc/[0-9]*; do
+    pid=${folder#/proc/}
+    words=$(tr '\0' ' ' < "$folder/cmdline" 2> /dev/null)
+    [ -z "$words" ] || [ "$pid" = 1 ] && continue
+    [ "$(cut -d ' ' -f 4 "$folder/stat" 2> /dev/null)" = 1 ] || continue
+    echo "REAL leftover from the early system: process $pid, $words"
+    left=$((left + 1))
+done
+[ $left = 0 ] && echo "REAL no program from the early system is left"
+sleep 3
+echo "REAL system ends"
+poweroff -f

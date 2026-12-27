@@ -1,0 +1,6 @@
+#!/bin/sh
+# The early system runs this file after the disk is unlocked, just before the real
+# system starts.
+#
+# TODO 4: send TERM to the process in /run/heartbeat.pid. Then wait until the folder
+#         /proc/<number> has gone, for 3 seconds at most.

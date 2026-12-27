@@ -1,0 +1,65 @@
+#!/bin/sh
+# /init of the early system. The kernel unpacks the early system into memory and
+# starts this file as process 1. Nothing on the disk can be read yet.
+export PATH=/bin:/sbin
+mount -t proc proc /proc
+mount -t sysfs sys /sys
+mount -t devtmpfs dev /dev
+exec < /dev/console > /dev/console 2>&1
+mkdir -p /run
+stop_machine() { sleep 1; poweroff -f; }
+
+echo "EARLY system is running. The disk is still locked."
+for module in $(cat /modules/order); do insmod "/modules/$module"; done
+
+# 1. Every program in /start.d runs now, before anybody has typed a passphrase.
+for script in /start.d/*; do [ -x "$script" ] && "$script"; done
+
+# 2. Which disks must be unlocked? The list is in /etc/crypttab. The kernel option
+#    cryptopts=target=NAME,source=DEVICE,luks replaces the list.
+list=/etc/crypttab
+root=
+for word in $(cat /proc/cmdline); do
+    case "$word" in
+        root=*) root=${word#root=} ;;
+        cryptopts=*)
+            name=; source=
+            for part in $(echo "${word#cryptopts=}" | tr , ' '); do
+                case "$part" in target=*) name=${part#target=} ;; source=*) source=${part#source=} ;; esac
+            done
+            list=/run/crypttab
+            echo "$name $source none luks" > $list ;;
+    esac
+done
+
+# 3. Ask for each disk on the list, again and again, until the passphrase is right.
+while read -r name source rest <&3; do
+    until [ -e "/dev/mapper/$name" ]; do
+        printf 'Passphrase for %s: ' "$name"
+        read -rs passphrase
+        echo
+        printf %s "$passphrase" | cryptsetup open --type luks "$source" "$name" - || echo "EARLY wrong passphrase"
+    done
+    passphrase=
+    echo "EARLY $name is unlocked"
+done 3< $list
+
+# 4. The real root file system should be here now.
+tries=0
+until [ -e "$root" ]; do
+    tries=$((tries + 1))
+    if [ $tries -gt 5 ]; then
+        echo "EARLY gave up waiting for the root file system: $root does not exist"
+        stop_machine
+    fi
+    sleep 1
+done
+mkdir -p /root
+mount -o ro "$root" /root
+
+# 5. Every program in /stop.d runs now: the last chance to clean up.
+for script in /stop.d/*; do [ -x "$script" ] && "$script"; done
+
+# 6. Empty the early system, make the disk the new "/", and become the real init.
+for place in proc sys dev; do mount --move /$place /root/$place; done
+exec switch_root /root /sbin/init

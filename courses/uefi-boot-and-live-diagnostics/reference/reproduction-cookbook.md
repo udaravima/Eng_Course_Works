@@ -91,3 +91,27 @@ Confirm `boot.log` shows OVMF loading the DVD-ROM, GRUB printing `"Starting diag
 2. Verify checksum on the USB stick (`sha256sum diag-uefi.iso`).
 3. Unmount cleanly (`sync` and eject).
 4. Boot target machine -> UEFI boot menu -> select Ventoy USB -> choose `diag-uefi.iso` -> **Boot in normal mode**.
+
+---
+
+## 5. An Encrypted Test Disk and a Look Into an Early System (Rootless)
+
+All commands work on plain files. **Don't point them at a real disk.** The full, commented version is `tools/build.sh` of [Lab 02](../labs/lab-02-before-the-disk-is-unlocked/README.md).
+
+```bash
+# 1. A file system made from a folder, without mounting anything
+truncate -s 16M plain.img
+mke2fs -q -t ext4 -E root_owner=0:0 -d my-folder plain.img
+
+# 2. The same, encrypted in the LUKS format (version 1). The passphrase is "test".
+#    iter-time=10 makes guessing easy and testing fast: for test disks only!
+qemu-img convert -f raw -O luks --object secret,id=key,data=test \
+  -o key-secret=key,iter-time=10 plain.img disk.img
+
+# 3. Does the passphrase fit?
+printf test | cryptsetup open --test-passphrase disk.img - && echo "it fits"
+
+# 4. What is inside an early system? (For one packed with gzip, as in the lab)
+gzip -dc work/initrd-starter | cpio -t --quiet | less
+gzip -dc work/initrd-starter | cpio -i --to-stdout --quiet etc/crypttab
+```

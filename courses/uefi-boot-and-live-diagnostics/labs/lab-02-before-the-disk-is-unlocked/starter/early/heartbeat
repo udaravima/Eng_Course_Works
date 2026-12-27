@@ -1,0 +1,10 @@
+#!/bin/sh
+# Runs in the early system, while the disk is still locked.
+#
+# TODO 2: count up from 1 for ever. Once a second, print one line like this:
+#             HEARTBEAT 7 from process 83
+#         $$ is the number of this process. "sleep 1" waits for a second.
+#
+# TODO 4: when the signal TERM comes, print "HEARTBEAT stopped after 7" and exit.
+#         The shell word for this is: trap 'commands' TERM
+echo "TODO: the heartbeat isn't written yet"
