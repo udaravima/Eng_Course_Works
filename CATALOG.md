@@ -19,7 +19,7 @@ This is the master index of all courses in **Engineering Course Works**. Courses
 | Course | Content | Level | Prerequisites | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | 🔧 [Embedded Linux and ARM64 SoC Bring-Up](./courses/embedded-linux-arm64-bringup/README.md)<br><sub>`courses/embedded-linux-arm64-bringup`</sub> | 9M · 4L · 5CS · Ref | Undergrad Core + Hobbyist/Repro + Grad/Honors | [Foundations (00)](./foundations/README.md), basic C & Python 3 | ![Active](https://img.shields.io/badge/Status-Active-1A7F37?style=flat-square) |
-| 💿 [UEFI Boot, Ventoy, and Custom Linux Diagnostic ISOs](./courses/uefi-boot-and-live-diagnostics/README.md)<br><sub>`courses/uefi-boot-and-live-diagnostics`</sub> | 2M · 1L · 1CS · Ref | Undergrad Core + Hobbyist/Repro + Grad/Honors | [Foundations (00)](./foundations/README.md), basic Linux terminal | ![Active](https://img.shields.io/badge/Status-Active-1A7F37?style=flat-square) |
+| 💿 [UEFI Boot, Ventoy, and Custom Linux Diagnostic ISOs](./courses/uefi-boot-and-live-diagnostics/README.md)<br><sub>`courses/uefi-boot-and-live-diagnostics`</sub> | 3M · 2L · 2CS · Ref | Undergrad Core + Hobbyist/Repro + Grad/Honors | [Foundations (00)](./foundations/README.md), basic Linux terminal | ![Active](https://img.shields.io/badge/Status-Active-1A7F37?style=flat-square) |
 
 ### 📡 Track B — Networking, Telephony & Distributed Systems
 | Course | Content | Level | Prerequisites | Status |

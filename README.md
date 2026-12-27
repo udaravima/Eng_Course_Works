@@ -2,9 +2,9 @@
 
 <!-- STATS:START -->
 ![Courses](https://img.shields.io/badge/Courses-5-0969DA?style=for-the-badge)
-![Modules](https://img.shields.io/badge/Modules-28-1A7F37?style=for-the-badge)
-![Hands-On Labs](https://img.shields.io/badge/Hands--On%20Labs-18-8250DF?style=for-the-badge)
-![Case Studies](https://img.shields.io/badge/Case%20Studies-19-BF8700?style=for-the-badge)
+![Modules](https://img.shields.io/badge/Modules-29-1A7F37?style=for-the-badge)
+![Hands-On Labs](https://img.shields.io/badge/Hands--On%20Labs-19-8250DF?style=for-the-badge)
+![Case Studies](https://img.shields.io/badge/Case%20Studies-20-BF8700?style=for-the-badge)
 ![Active Tracks](https://img.shields.io/badge/Active%20Tracks-4%2F5-57606A?style=for-the-badge)
 <!-- STATS:END -->
 
@@ -22,7 +22,7 @@ Every course here is distilled from real engineering work — real architectures
 | Track | Course | Content | Status |
 | :--- | :--- | :--- | :--- |
 | 🖥️ **Track A** | 🔧 [**Embedded Linux and ARM64 SoC Bring-Up**](./courses/embedded-linux-arm64-bringup/README.md)<br><sub>Boot mainline Linux on ARM64 SoCs from ROM and Device Trees to MIPI displays, I2C drivers, and V4L2 cameras.</sub> | 9 Modules · 4 Labs · 5 Cases · Blueprint | ![Active](https://img.shields.io/badge/Status-Active-1A7F37?style=flat-square) |
-| 🖥️ **Track A** | 💿 [**UEFI Boot, Ventoy, and Custom Linux Diagnostic ISOs**](./courses/uefi-boot-and-live-diagnostics/README.md)<br><sub>Trace x86-64 UEFI firmware, El Torito boot catalogs, and build self-contained RAM-booting Linux ISOs with QEMU.</sub> | 2 Modules · 1 Lab · 1 Case · Blueprint | ![Active](https://img.shields.io/badge/Status-Active-1A7F37?style=flat-square) |
+| 🖥️ **Track A** | 💿 [**UEFI Boot, Ventoy, and Custom Linux Diagnostic ISOs**](./courses/uefi-boot-and-live-diagnostics/README.md)<br><sub>Trace x86-64 UEFI firmware, El Torito boot catalogs, and build self-contained RAM-booting Linux ISOs with QEMU.</sub> | 3 Modules · 2 Labs · 2 Cases · Blueprint | ![Active](https://img.shields.io/badge/Status-Active-1A7F37?style=flat-square) |
 | 📡 **Track B** | 📡 [**Embedded Linux Routers, Networking & Real-Time Telephony**](./courses/embedded-routers-networking-telephony/README.md)<br><sub>Build dual-SoC OpenWrt networking, firewall segmentation, single-threaded C event loops, ALSA audio, and Asterisk ARI telephony, and learn to read logs like a detective.</sub> | 7 Modules · 5 Labs · 6 Cases · Blueprint | ![Active](https://img.shields.io/badge/Status-Active-1A7F37?style=flat-square) |
 | 🛡️ **Track C** | 🌿 [**Git, GitHub & Collaborative Software Engineering**](./courses/git-and-github-engineering/README.md)<br><sub>Master Git from first principles — object hashes, branching, merge conflicts, worktrees, Pull Requests, GitHub Actions CI/CD, and secret hygiene — with 100% offline-runnable labs.</sub> | 4 Modules · 3 Labs · 2 Cases · Blueprint | ![Active](https://img.shields.io/badge/Status-Active-1A7F37?style=flat-square) |
 | ⚡ **Track D** | 💾 [**SPI Flash Memory, Non-Volatile Storage & Embedded Firmware Extraction**](./courses/spi-flash-memory-and-embedded-extraction/README.md)<br><sub>Understand SPI NAND, SPI NOR, and EEPROM internals, multi-plane addressing, on-die ECC, fail-closed wire protocols, and host-testable firmware extraction.</sub> | 6 Modules · 5 Labs · 5 Cases · Blueprint | ![Active](https://img.shields.io/badge/Status-Active-1A7F37?style=flat-square) |
@@ -44,7 +44,7 @@ Every course here is distilled from real engineering work — real architectures
       <h3>💿 <a href="./courses/uefi-boot-and-live-diagnostics/README.md">UEFI Boot, Ventoy, and Custom Linux Diagnostic ISOs</a></h3>
       <p><img src="https://img.shields.io/badge/Status-Active-1A7F37?style=flat-square" alt="Status: Active" /> <sub>Track A · Systems, OS &amp; Embedded Engineering</sub></p>
       <p>Trace x86-64 UEFI firmware, El Torito boot catalogs, and build self-contained RAM-booting Linux ISOs with QEMU.</p>
-      <p>📚 <strong>2</strong> Modules · <strong>1</strong> Lab · <strong>1</strong> Case Study</p>
+      <p>📚 <strong>3</strong> Modules · <strong>2</strong> Labs · <strong>2</strong> Case Studies</p>
       <p><code>uefi</code> <code>ventoy</code> <code>iso9660</code> <code>grub2</code> <code>qemu</code></p>
       <p><sub><a href="./courses/uefi-boot-and-live-diagnostics/README.md">Syllabus</a> · <a href="./courses/uefi-boot-and-live-diagnostics/setup/README.md">Setup</a> · <a href="./courses/uefi-boot-and-live-diagnostics/case-studies/README.md">Case Studies</a> · <a href="./courses/uefi-boot-and-live-diagnostics/reference/hardware-blueprint.md">Hardware Blueprint</a> · <a href="./courses/uefi-boot-and-live-diagnostics/capstone/README.md">Capstone</a></sub></p>
     </td>
