@@ -195,6 +195,7 @@ Choose by what you enjoyed most:
 | You liked … | Go to |
 | :--- | :--- |
 | the puzzle | The Grad questions at the end of [Lab 05](./labs/lab-05-chip-log-detective/README.md), then the other [case studies](./case-studies/README.md) |
+| the calls | [Module 08](./modules/08-phone-menus-that-fail-safe/lesson.md) and [Lab 06](./labs/lab-06-phone-menu-that-fails-safe/README.md): a phone menu that people ring from outside (Python only, no other module needed), then [CS-07](./case-studies/cs-07-the-rule-that-ate-the-last-digit.md) |
 | the sound | The rest of [Module 05](./modules/05-realtime-audio-alsa-and-dsp-ipc/lesson.md), then [Lab 04](./labs/lab-04-audiosocket-and-goertzel-dtmf/README.md) (needs C) |
 | programs that never get stuck | The rest of Module 04, then [Lab 03](./labs/lab-03-pure-fsm-and-event-loop/README.md) (needs C) |
 | networks | [Module 02](./modules/02-network-segmentation-and-multi-wan/lesson.md), then the rest of Beej's guide |
