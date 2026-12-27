@@ -1,0 +1,2 @@
+2026-12-19 — Module 1 and offline lab separate page delivery, clue coverage and answer citations.
+2026-12-27 — Module 2, Lab 02 and a case study: cutting pages into pieces, word search against meaning search, combining two rankings, and measuring with a question list. The case comes from the public history of a reading app that silently indexed only the first part of long pages. Added course.json for the generated index.
