@@ -345,4 +345,5 @@ Number 7 is what separates an engineer from a guesser.
 1. Answer [check-yourself.md](./check-yourself.md) in your own words.
 2. Do [Lab 05: Chip Log Detective](../../labs/lab-05-chip-log-detective/README.md). You'll write the program that finds the 15 keys.
 3. Read [CS-06: The Keys That Came Through Another Door](../../case-studies/cs-06-keys-through-another-door.md), the same story told as an investigation.
-4. New here? [READING_PLAN.md](../../READING_PLAN.md) tells you what to read next, in small steps.
+4. Now that the keys arrive, what do you do with them? [Module 08](../08-phone-menus-that-fail-safe/lesson.md) builds a phone menu on top.
+5. New here? [READING_PLAN.md](../../READING_PLAN.md) tells you what to read next, in small steps.

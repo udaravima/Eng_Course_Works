@@ -1,6 +1,6 @@
 # Environment Setup — Embedded Linux Routers, Networking & Real-Time Telephony
 
-All five hands-on labs and the capstone project run cleanly on a standard **Linux, macOS, or Windows (WSL2)** laptop—no router or SIM card is required for the core track.
+All six hands-on labs and the capstone project run cleanly on a standard **Linux, macOS, or Windows (WSL2)** laptop—no router or SIM card is required for the core track.
 
 ---
 
@@ -8,7 +8,7 @@ All five hands-on labs and the capstone project run cleanly on a standard **Linu
 
 | Tool | Minimum Version | Why We Need It |
 | :--- | :--- | :--- |
-| **Python 3** | `3.9+` | Labs 01 and 05, binary fixture generation, and mock protocols. **Lab 05 needs nothing else.** |
+| **Python 3** | `3.9+` | Labs 01, 05 and 06, binary fixture generation, and mock protocols. **Labs 05 and 06 need nothing else.** |
 | **GCC or Clang** | GCC `11+` / Clang `14+` | Compiling C labs (`-std=gnu11 -Wall -Wextra -Werror`) with AddressSanitizer & UBSan |
 | **GNU Make** | `4.0+` | Running automated build and sanitizer test targets |
 

@@ -15,12 +15,13 @@ Most courses teach operating systems, computer networks, cybersecurity, and digi
 - A tiny 4-slot shared-memory ring between a CPU and a cellular radio wedges permanently if you close the mixer before stopping the audio stream.
 - Cancelling a multi-part voice prompt in a phone server accidentally jumps straight into an endless ringtone and blocks two-way audio.
 - A phone line moves from 2G to 4G, and from that day on nobody hears the keys that callers press, although every key arrives.
+- A phone menu locks out people who guess PINs. But if the table behind the lock were full, it would count nothing for anyone new, and nobody would notice. (A reviewer found this one in time.)
 
 By the end of this course, you will understand how a **dual-chip embedded Linux cellular router and home phone system (PBX)** works from raw flash storage to real-time voice packets. Every hands-on lab runs on a standard laptop (Linux, macOS, or WSL2) using C and Python simulations, automated tests, and sanitizer checks—with an optional **Hardware / Hobbyist Track** and full `reference/` blueprints if you want to explore real OpenWrt routers and cellular modems.
 
 ---
 
-> **New to all of this?** Start with the [Reading Plan](./READING_PLAN.md): 18 short sessions, beginning with a real puzzle instead of theory. [Module 07](./modules/07-voice-over-4g-and-reading-logs/lesson.md) needs no other module first.
+> **New to all of this?** Start with the [Reading Plan](./READING_PLAN.md): 18 short sessions, beginning with a real puzzle instead of theory. [Module 07](./modules/07-voice-over-4g-and-reading-logs/lesson.md) and [Module 08](./modules/08-phone-menus-that-fail-safe/lesson.md) need no other module first.
 
 ---
 
@@ -36,6 +37,7 @@ By the end of this course, you will be able to:
 6. Diagnose real-world telephony failures—including ALSA card-number swaps, shared-memory ring exhaustion, asynchronous API lifecycle races (`StasisStart`), and multi-URI playback cancellation traps.
 7. Explain in plain words how a phone call and its key presses travel on 2G and on 4G, read a program's log line by line, compare two logs of the same call, and tell "it isn't in this log" from "it didn't happen".
 8. Write a program that reads a binary log: walk through its records, count the lost ones, skip the old ones, and turn many lines into single events.
+9. Design a phone menu as a state machine that fails safe: two weak checks together (caller number and PIN), a lock that hanging up can't reset, a risky step that needs a second yes, and tests with thousands of simulated calls.
 
 ### Hardware / Hobbyist & Reproduction Track
 Makers and tinkerers following the `[Hardware / Hobbyist Track]` callouts and `reference/` blueprints will also be able to:
@@ -66,8 +68,10 @@ In addition to the core outcomes, graduate/honors students will be able to:
 | L4 | [Lab 04: AudioSocket Ring Buffer, Goertzel DTMF & `sblock` Bug Hunt](./labs/lab-04-audiosocket-and-goertzel-dtmf/README.md) | Hands-On Lab | Build aligned TLV parsing, Goertzel AMR DTMF detection + tail squelch, and fix `sblock` teardown | 75–90 min |
 | 07 | [Module 07: Voice over 4G, and How to Read Logs](./modules/07-voice-over-4g-and-reading-logs/lesson.md) | Lesson (no prerequisites) | 2G vs. 4G calls, key presses as packets (RFC 4733), log lines, two logs side by side, lost and old records | 80 min |
 | L5 | [Lab 05: Chip Log Detective](./labs/lab-05-chip-log-detective/README.md) | Hands-On Lab (Python) | Walk binary records, count losses, skip old data, group lines into key presses, then run it on a real call | 90–120 min |
+| 08 | [Module 08: A Phone Menu You Can Trust](./modules/08-phone-menus-that-fail-safe/lesson.md) | Lesson (no prerequisites) | States and events, silence and time limits, faked and hidden numbers, PIN and lock arithmetic, fail closed vs. fall back, heartbeat, testing without ringing | 80 min |
+| L6 | [Lab 06: A Phone Menu That Fails Safe](./labs/lab-06-phone-menu-that-fails-safe/README.md) | Hands-On Lab (Python) | Write the menu's pure brain, count first and then compare, play 5,000 random calls and one day of guessing | 80–110 min |
 | REF | [Hardware Blueprint](./reference/hardware-blueprint.md) & [Reproduction Cookbook](./reference/reproduction-cookbook.md) | Reference | Full dual-SoC bus maps, USB/ALSA/SIPC tables, AudioSocket wire format, chip log record format, and OpenWrt build steps | As needed |
-| CS | [Real-World Case Studies ("Break & Fix")](./case-studies/README.md) | Break & Fix | 6 sanitized postmortems from real embedded router and cellular telephony debugging | 70 min |
+| CS | [Real-World Case Studies ("Break & Fix")](./case-studies/README.md) | Break & Fix | 7 sanitized postmortems from real embedded router and cellular telephony debugging | 80 min |
 | CP | [Capstone Project](./capstone/README.md) | Mini-Project | Build an end-to-end simulated Mobile-Trunk Gateway (FSM + AudioSocket + Goertzel + Safety) | 4–6 hrs |
 
 ---
@@ -94,6 +98,11 @@ In addition to the core outcomes, graduate/honors students will be able to:
 - **Ring buffer / log buffer:** A piece of memory of fixed size that holds the newest data. When it's full, data is lost.
 - **Record counter:** A number that goes up by one with each record. A gap in it shows how many records were lost.
 - **Peak:** The loudest moment in a stretch of sound, on a scale from 0 to 32,767.
+- **State machine:** A program written as one rule: in this state, when this event comes, do these actions and go to that state.
+- **Spoofing:** Making a call show a caller number that isn't one's own.
+- **Fail closed:** If something is broken or unclear, nobody gets in.
+- **Heartbeat:** A sign of life that a program gives every few seconds. If it's too old, the program counts as stuck, even if it's still running.
+- **Invariant:** A rule that must hold in every situation, for example "never a restart without two right PINs".
 - **Toll Fraud:** An attack where someone hijacks a phone system to place expensive international or premium-rate calls at the owner's expense.
 
 ---
@@ -105,7 +114,7 @@ In addition to the core outcomes, graduate/honors students will be able to:
 2. Read each module's `lesson.md` and answer its `check-yourself.md` questions in your own words before revealing the answers.
 3. Complete each lab inside `labs/<lab-name>/starter/` before looking at `solution/`, then try the **Tinker & Explore** prompts.
 4. Keep [reference/hardware-blueprint.md](./reference/hardware-blueprint.md) handy for exact hardware/protocol tables, and use [reference/reproduction-cookbook.md](./reference/reproduction-cookbook.md) if you have a real OpenWrt router or Linux SBC.
-5. Study the six sanitized postmortems in [case-studies/README.md](./case-studies/README.md) to build real systems-debugging instincts.
+5. Study the seven sanitized postmortems in [case-studies/README.md](./case-studies/README.md) to build real systems-debugging instincts.
 6. Build and verify the [capstone/README.md](./capstone/README.md) project against the grading rubric.
 
 See [COURSE_LOG.md](./COURSE_LOG.md) for how this course evolved from real-world engineering sessions.
