@@ -84,6 +84,27 @@ Two subtle firmware bugs passed every unit test and build check:
 
 ---
 
+## Incident 5 — `5V` Hugging `J1L`, `12.5 mm` Clock Crosstalk & `42.2 mm` `B.Cu` Slot
+
+### 1. Symptom & Evidence
+KiCad DRC passed with **0 errors**, yet a dedicated signal-integrity measurement script exposed three real layout weaknesses in the first v2.1 auto-route:
+- **`5V` trace** ran `0.220 mm` beside all `J1L.2–9` SPI pins and parallel to `SPI_D2` for **`20.2 mm` at `0.210 mm`** (hand-solder bridge risk next to `3.3 V` GPIOs).
+- **`TGT_CLK` ↔ `TGT_D1`** ran parallel for **`12.5 mm` at `0.280 mm`** (`~1.3W`, violating the `3W` clock-spacing rule).
+- **`SPI_D0`** cut **`42.2 mm`** across the `B.Cu` ground plane, forcing long return-current detours.
+
+### 2. Root Cause & Fix
+Auto-routers optimize only for shortest legal path, not crosstalk or ground-plane continuity. Routing an explicit **`0.45 mm` `F.Cu` `5V` trunk** down the open center corridor (`0` vias, `90°` `B.Cu` crossings), enforcing **`3W` (`0.66 mm`)** clock spacing outside `2.2 mm` pad fanouts, preferring `F.Cu` for the SPI bus, and rotating `C10` `180°` with a pre-stitched GND via produced dramatic gains with zero schematic changes:
+
+| Metric | Before | After |
+| :--- | :--- | :--- |
+| `5V` gap to `J1L.2–9` | `0.220 mm` | **`1.465 – 16.425 mm`** |
+| `5V` parallel `< 0.60 mm` w/ SPI | `20.2 mm` | **`0.0 mm`** |
+| `TGT_CLK` ↔ `TGT_D1` parallel `< 0.66 mm` | `12.5 mm` | **`0.0 mm`** |
+| `SPI_D0` `B.Cu` ground slot | `42.2 mm` | **`16.2 mm`** |
+| Total vias (`642` segments) | `138` | **`135`** |
+
+---
+
 ## Reproducible Mini-Drill
 
 Run [Lab 05 — Carrier Power, Telemetry & UART Bridge](../labs/lab-05-carrier-power-telemetry-and-bridge/README.md) and intentionally break each guardrail:

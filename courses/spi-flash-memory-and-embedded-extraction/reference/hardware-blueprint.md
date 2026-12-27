@@ -170,3 +170,4 @@ All signals sit on the `ESP32-S3 FH4R2` Super Mini's **2×9 castellated edges** 
 | `J7` (`JST-PH` 2P) | `1=+ (VBAT_CELL), 2=- (GND)` | Verify pack polarity before plugging in; `SW3` disconnects `J7.1` for `0 µA` OFF drain. |
 
 > **Battery dropout note:** `D4` (`B5819W`, `~0.35–0.45 V`) + `U1` (`AP2112K-3.3`) means regulated `3.3 V` target power requires **`VBAT ≳ 3.8 V`** on battery-only operation (`1.8 V` mode holds regulation down to `~2.3 V`). Use USB-C for depleted cells on `3.3 V` targets.
+> **SI / IPC routing specs (v2.1 polished):** Explicit `0.45 mm` `F.Cu` `5V` trunk (`0` vias, `≥ 1.185 mm` from `J1R` and `≥ 1.465 mm` from `J1L.2–9`, `90°` `B.Cu` crossings), `3W` (`0.66 mm`) clock spacing on `SPI_CLK`/`TGT_CLK` outside `2.2 mm` pad fanouts, `F.Cu`-preferred SPI bus (`642` segments, `135` vias, `SPI_D0` `B.Cu` cut `16.2 mm`), rated **1–20 MHz** Quad-SPI (`3.3 V` with short clip leads).

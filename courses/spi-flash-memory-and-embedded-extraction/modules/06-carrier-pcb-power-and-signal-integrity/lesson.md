@@ -139,5 +139,11 @@ export gerbers + drill + pos.csv --> BOM <-> CPL 1:1 parity check (56/56)
 kicad-cli pcb render (top & bottom PNG) --> human visual inspection
 ```
 
+### IPC-2221/2152 & Signal-Integrity Routing Rules
+Even when DRC reports zero errors, a clean 2-layer SPI layout follows three extra rules:
+- **Keep DC power trunks off data pin rows:** The carrier routes `5V` as an explicit **`0.45 mm` `F.Cu` trunk** (`0` vias, `~1.34 A` IPC-2221 — `5.4×` the `250 mA` PTC fuse) down the open center corridor (`≥ 1.465 mm` from `J1L.2–9`, `≥ 1.185 mm` from `J1R.1–9`), eliminating hand-solder bridge risk next to `3.3 V` GPIOs and crossing `B.Cu` signals at `90°`.
+- **Apply 3W spacing on clocks:** Keeping **`0.66 mm` (`3 × 0.22 mm`)** edge-to-edge clearance around `SPI_CLK` and `TGT_CLK` outside dense `2.2 mm` pad fanouts eliminates long parallel clock-to-data crosstalk runs.
+- **Prefer `F.Cu` for high-speed SPI:** Routing `SPI_*` / `TGT_*` mainly on `F.Cu` keeps the `B.Cu` ground plane continuous so fast return currents stay directly under their traces (`642` segments, `135` vias, `SPI_D0` `B.Cu` cut reduced from `42.2 mm` to `16.2 mm`).
+
 > **[Grad / Honors Extension]**  
 > Notice that ERC and DRC check *electrical rules*, not *mechanical interference*! A human (or automated 3D-bounding-box check) still needs to verify connector plug clearance (such as USB-C overmold depth), silkscreen polarity markings, and real-world thermal/dropout budgets.
