@@ -1,0 +1,10 @@
+{
+  "title": "Reliable Subprocesses and Event Loops",
+  "tagline": "Ask another program for an answer without ever freezing your own: time limits that hold, helpers that keep a pipe open, clean cancelling, and never showing an unknown value as zero.",
+  "track": "C",
+  "icon": "⏱️",
+  "status": "Draft",
+  "level": "Undergrad Core + Hobbyist/Repro + Grad/Honors",
+  "prerequisites": "[Foundations (00)](./foundations/README.md), basic Python 3",
+  "tags": ["subprocess", "event-loop", "asyncio", "timeouts", "pipes", "reliability"]
+}
