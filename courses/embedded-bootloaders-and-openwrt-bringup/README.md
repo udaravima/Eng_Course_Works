@@ -13,7 +13,7 @@ Millions of ISP fiber gateways and home routers get thrown away when an internet
 
 - **Silent calibration loss:** Overwrite or miss a tiny 64 KB radio or optical calibration region (or trust a backup slot that turns out to be all `0xFF` erased bytes), and the new OS boots with deaf Wi-Fi or illegal transmit power.
 - **Hidden hardware and software gates on UART:** You solder three wires to a serial port (`TX`, `RX`, `GND`), watch boot text scroll cleanly on your screen, press `'x'` at `"Press 'x' in 1 secs to enter bootloader upgrade"`, and nothing happens — first because a tiny `1 kΩ` series resistor trace on `RX` is open, and second because the bootloader secretly drops every byte unless it is preceded by `0x5a` (`'Z'`).
-- **State-machine & timing traps in bare-metal loaders:** Even after the bootloader prints `'C'` to start an XMODEM download into RAM, spamming trigger keys too early poisons the 16-byte hardware UART FIFO, and sending byte pairs faster than `20 ms` hangs an unguarded polling loop in total silence.
+- **State-machine, hardware FIFO & CPU cache traps in bare-metal loaders:** Even after the bootloader prints `'C'` to start an XMODEM download into RAM, spamming trigger keys too early poisons the UART FIFO, hitting **wire byte 8** wraps an 8-byte circular hardware RX FIFO back onto a stale `0x5a` byte, and even after all 128 bytes land cleanly in RAM, a **write-back L1 Data Cache** hides your new code from the **L1 Instruction Cache** and bounces `jalr 0x80080000` into a MIPS `0x80000180` exception sled!
 
 ```text
 +------------------+   Read-Only Carve   +-----------------------+   Disassemble    +------------------------+
@@ -41,12 +41,13 @@ By the end of this course, you will be able to:
 2. Build a read-only partition carver and calibration auditor that checks primary-vs-backup mirrors, verifies inverted IEEE CRC32 checksums, detects blank (`0xFF`) calibration slots, and exports redacted SHA-256 manifests without leaking secrets.
 3. Read mixed-ISA bootloader control flow at a conceptual and instruction level — distinguishing flash secure-boot verification (eFUSE/RSA/AES/HMAC) from unsigned UART-to-RAM recovery paths.
 4. Trace bare-metal UART polling (`LSR` vs. `RBR`), hardware down-counter timeouts, and XMODEM-CRC (`0x1021`) packet handshakes, and use progressive 1-byte bisection (`idle → EOT → 1B → 2B → full packet`) to isolate silent protocol hangs.
-5. Design a safe, zero-flash-write **two-stage RAM-boot workflow** (a tiny Stage-1 RAM bootstrapper plus a Stage-2 Linux `initramfs` with SSH and `kexec`) so new kernels can be tested remotely from RAM without risking the bootloader.
+5. Explain **computer architecture in action**: circular hardware UART FIFOs (`D = 8` stale-slot aliasing), Harvard split L1 Instruction vs. write-back Data Caches (`32 KiB` 4-way, `32 B` lines) backed by unified L2 (`256 KiB`), MIPS `BEV=0` exception vectors (`0x80000180`), and order-swap A/B control experiments.
+6. Design a safe, zero-flash-write **two-stage RAM-boot workflow** (a tiny Stage-1 RAM bootstrapper plus a Stage-2 Linux `initramfs` with SSH and `kexec`) so new kernels can be tested remotely from RAM without risking the bootloader.
 
 ### Hardware / Hobbyist & Reproduction Track
 Builders following the `[Hardware / Hobbyist Track]` sections and `reference/` blueprints will also be able to:
 1. Probe 3.3 V UART headers safely with a multimeter, diagnose open series-resistor RX paths, and map an unknown board's subsystems (`EN7528`, `MT29F2G01` SPI-NAND, `MT7530` DSA switch, `MT7603E`/`MT7663` PCIe Wi-Fi) to mainline OpenWrt drivers.
-2. Reproduce the exact passive-trigger, `0x5a`-prefixed, `20 ms`-paced XMODEM-CRC RAM upload to `0x80080000` and capture live PCIe/eFuse/GPIO data for authoring a board Device Tree (`.dts`).
+2. Reproduce the exact passive-trigger, `FifoShadowEncoder` (`depth=8`), `64 KiB` cache-evicting XMODEM-1K upload at full `115200` baud (`0.00 ms` delay) to execute unsigned MIPS32 code at `0x80080000` and capture live PCIe/eFuse/GPIO data for authoring a board Device Tree (`.dts`).
 
 ### Graduate / Honors Track
 In addition to the core outcomes, graduate/honors students will be able to:
@@ -64,9 +65,11 @@ In addition to the core outcomes, graduate/honors students will be able to:
 | 01 | [Module 01: Boot Chains, A/B Flash Layouts & Factory Calibration Preservation](./modules/01-flash-partitions-and-identity-preservation/lesson.md) | Lesson | Multi-stage boot, 13-partition NAND layout, A/B banks, `extfs` mirrors, CRC32, `0xFF` cal trap, OpenWrt driver matrix | 50 min |
 | L1 | [Lab 01: Flash Partition Carver & Calibration Vault Auditor](./labs/lab-01-partition-carver-and-cal-auditor/README.md) | Hands-On Lab | Carve MTD partitions, audit primary/backup mirrors & `0xFF` Wi-Fi slots, parse `KV` keys without leaking secrets | 60–75 min |
 | 02 | [Module 02: Mixed-ISA Bootloader Disassembly, Gated UART Protocols & Safe RAM-Boot](./modules/02-bootloader-disassembly-and-uart-ram-boot/lesson.md) | Lesson | MIPS32/MIPS16e `jalx`, unsigned `'x'` path vs. eFUSE crypto, `0x5a` `RBR` gate, timer math, XMODEM traps, `kexec` RAM-boot | 60 min |
-| L2 | [Lab 02: Gated UART + XMODEM-CRC Bootloader Simulator & RAM Uploader](./labs/lab-02-gated-xmodem-and-bootloader-sim/README.md) | Hands-On Lab | Fix FIFO flooding & `0 ms` burst deadlocks, bisect a simulated `0x5a`-gated bootloader, and execute a RAM stub | 75–90 min |
-| REF | [Hardware & Register Blueprint](./reference/hardware-blueprint.md) & [Reproduction Cookbook](./reference/reproduction-cookbook.md) | Reference | Full `EN7528`/`TC3162` register map, 13-partition table, `extfs` binary schema, Block B disassembly & bench commands | As needed |
-| CS | [Real-World Case Studies ("Break & Fix")](./case-studies/README.md) | Break & Fix | 3 sanitized postmortems: broken `1 kΩ` RX + `0x5a` gate, XMODEM FIFO flooding + `20 ms` pacing, and `0xFF` cal + `KV` leak | 50 min |
+| L2 | [Lab 02: Gated UART + XMODEM-CRC Bootloader Simulator & RAM Uploader](./labs/lab-02-gated-xmodem-and-bootloader-sim/README.md) | Hands-On Lab | Fix FIFO flooding & framing deadlocks, bisect a simulated `0x5a`-gated bootloader, and execute a RAM stub | 75–90 min |
+| 03 | [Module 03: Computer Architecture in Action — Hardware FIFOs, Harvard Split Caches & Exception Vectors](./modules/03-computer-architecture-fifos-caches-and-exceptions/lesson.md) | Lesson | Circular 8B RX FIFO wrap, order-swap A/B debugging, 32 KiB 4-way write-back L1 D/I-cache math, unified L2 eviction, `0x80000180` exception sled | 60–75 min |
+| L3 | [Lab 03: Circular RX FIFO Shadow Tracker & Harvard L1/L2 Cache Coherency Simulator](./labs/lab-03-fifo-shadow-and-cache-coherency/README.md) | Hands-On Lab | Build `FifoShadowEncoder` (64 XMODEM-1K pkts @ 0ms), slice cache tag/index/offset, fix L1 incoherency via 64 KiB eviction & `CACHE`/`SYNCI` | 60–75 min |
+| REF | [Hardware & Register Blueprint](./reference/hardware-blueprint.md) & [Reproduction Cookbook](./reference/reproduction-cookbook.md) | Reference | Full `EN7528`/`TC3162` register map, 13-partition table, `extfs` binary schema, Block B disassembly & live-verified bench commands | As needed |
+| CS | [Real-World Case Studies ("Break & Fix")](./case-studies/README.md) | Break & Fix | 4 sanitized postmortems: open `1 kΩ` RX + `0x5a` gate, FIFO flooding, `0xFF` cal + `KV` leak, and false RC theory + 8B FIFO wrap + L1 cache exception | 65 min |
 | CP | [Capstone Project](./capstone/README.md) | Mini-Project | Build a Two-Stage Bootstrapping & Board-Port Verification Suite (Stage-1 -> Fast Loader -> Manifest Gate) | 3–5 hrs |
 
 ---

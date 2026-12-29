@@ -44,7 +44,7 @@ Even with the clean trigger, the full 133-byte packet at `0 ms` delay still went
 ## 5. Root Cause & Fix
 
 1. **Fix 1 (Passive Trigger):** Never transmit before `"bootloader upgrade"` arrives, then send **one** `2`-byte `Zx` trigger so the 16-byte RX FIFO is empty when `'C'` prints.
-2. **Fix 2 (`20 ms` Pacing + Stage-1 Bootstrap):** Linux `cp210x` USB frame coalescing + Block B's tight unguarded `RBR` polling (`0x80001e30`) dropped/glitched back-to-back pairs under `<10–15 ms`, leaving `serial_getc()` (`0x80001c44`) spinning forever after `0x5a`. Pacing wire bytes/pairs at `15–20 ms` uploads a 128-byte Stage-1 raw-UART bootstrapper cleanly in ~3 seconds, escaping `0x5a` XMODEM permanently.
+2. **Update (See [CS-04](./cs-04-fifo-wrap-false-rc-hypothesis-and-l1-cache-incoherency.md)):** Later single-byte testing proved that `20 ms` vs. `5 ms` was actually a **stateful confounder** — `test1` (`Zx` + 2 logical bytes = 6 wire bytes) always stayed below the **8-byte circular RX FIFO wrap**, whereas `test2` immediately hit wire byte 8 (wrapping onto stale `0x5a` in slot 0)! Once we tracked the 8-byte FIFO in `FifoShadowEncoder` ([Module 03](../modules/03-computer-architecture-fifos-caches-and-exceptions/lesson.md)), **no pacing delay was needed at all** — `64/64` XMODEM-1K packets (`65,536 B`) transferred at `0.00 ms` delay (full `115200` baud) with zero retries!
 
 ## 6. Try It Yourself
 

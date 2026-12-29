@@ -1,10 +1,10 @@
 {
   "title": "Embedded Bootloaders, Firmware Reverse Engineering & OpenWrt Bring-Up",
-  "tagline": "Preserve factory calibration, disassemble mixed-ISA bootloaders, unlock gated UART/XMODEM RAM-boot paths, and port mainline OpenWrt without bricking flash.",
+  "tagline": "Preserve factory calibration, disassemble mixed-ISA bootloaders, solve real hardware FIFO & Harvard cache-coherency bugs, and port mainline OpenWrt without bricking flash.",
   "track": "A",
   "icon": "🔌",
   "status": "Active",
   "level": "Undergrad Core + Hobbyist/Repro + Grad/Honors",
   "prerequisites": "[Foundations (00)](./foundations/README.md), basic Python 3 & binary/hex fundamentals",
-  "tags": ["bootloaders", "reverse-engineering", "mips", "openwrt", "uart-xmodem"]
+  "tags": ["bootloaders", "computer-architecture", "caches", "reverse-engineering", "mips", "openwrt", "uart-xmodem"]
 }

@@ -94,12 +94,13 @@ $$\text{timer\_freq} = \frac{\text{hbus\_MHz}}{2}\text{ ticks}/\mu\text{s}, \qqu
 
 | Virtual Address | ISA Mode | Function / Role | Verified Behavior |
 | :--- | :---: | :--- | :--- |
+| `0x80000000` | `MIPS32` | Exception `nop` sled (`0x80000000..0x8000027c`) | All `0x00000000` (`nop`): any `BEV=0` exception (`0x80000180`) slides down 64 `nop`s directly into `0x80000280` (`_start`) |
 | `0x80000280` | `MIPS32` | `_start` | Sets `$gp = 0x80036f50`, `$sp = 0x80038f20`, zeroes `.bss`, jumps to init |
 | `0x80000360` | `MIPS32` | `boot_upgrade_prompt` | Prints `'x'`/`'b'` prompt; on `'x'`, calls `0x80005f10(0x80080000, 0)`, checks **only `bgtz $s0`**, masks IRQs/timers, executes **`jalr 0x80080000`** |
 | `0x80001c18` | `MIPS16e` | `serial_putc(a0)` | Spins on `LSR & 0x20` (`THRE`), writes `THR` (`0xbfbf0000`) if `!(SCU_284 & 0x10000000)` |
 | `0x80001c44` | `MIPS16e` | `serial_getc()` | **Infinite spin** on `LSR & 0x01` (`DR`), then reads & sign-extends `RBR` (`0xbfbf0000`) |
 | `0x80001c74` | `MIPS16e` | `serial_init()` | Writes `FCR = 0x0f` (16-byte FIFO + reset), configures `115200 8N1` (`LCR = 0x03`) |
-| `0x80001e30` | `MIPS16e` | `serial_tstc()` | Reads `LSR` (discarded), reads `RBR` (**no `DR` check!**), returns **`(RBR & 0xff) == 0x5a`** |
+| `0x80001e30` | `MIPS16e` | `serial_tstc()` | Reads `LSR` (discarded), reads `RBR` (**no `DR` check!** — returns stale `fifo[tail]` from `8` wire bytes earlier when empty), returns **`(RBR & 0xff) == 0x5a`** |
 | `0x80005bd0` | `MIPS16e` | `ram_copy_cb(buf, n)` | Copies `n` (`128` or `1024`) bytes into `*0x8000e1e0` (starts at `0x80080000`) and advances pointer |
 | `0x80005c38` | `MIPS16e` | `crc16_byte(crc, b)` | Standard XMODEM-CRC16 bit loop (polynomial `0x1021`, big-endian) |
 | `0x80005cbc` | `MIPS16e` | `uart_getc_timeout(a0)` | Polls `TIMER1_CVR` + `serial_tstc()` for `10 ms × a0`; when `tstc()==1`, calls `serial_getc()` |

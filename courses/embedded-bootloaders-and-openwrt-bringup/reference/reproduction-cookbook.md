@@ -43,26 +43,26 @@ python3 en7528_xmodem.py --port /dev/ttyUSB0 --probe-idle
 # Step 2: Send 1 clean EOT (0x5a 0x04) -> verify 0x06 ACK + "received len=0x00000000" at +1.01s
 python3 en7528_xmodem.py --port /dev/ttyUSB0 --probe-eot
 
-# Step 3: Verify 20ms pair pacing returns clean NAK (0x15) at +1.98s on a 2-byte partial packet
-python3 en7528_xmodem.py --port /dev/ttyUSB0 --probe-step
-
-# Step 4: Upload 121-byte 0x5a-free MIPS32 LE UART hello stub (2.7s) & execute @ 0x80080000!
-python3 en7528_xmodem.py --port /dev/ttyUSB0 --byte-delay 0.020 --test-hello
+# Step 3: Upload 64 KiB padded MIPS32 LE UART hello stub via XMODEM-1K + 8-byte FIFO shadow tracker (~10 s @ 0ms delay!)
+#         (64 KiB padding evicts the 32 KiB 4-way write-back L1 D-Cache into unified 256 KiB L2 so L1 I-Cache fetches our code!)
+python3 en7528_xmodem.py --port /dev/ttyUSB0 --test-hello --1k --pad 65536 --byte-delay 0
 ```
 
-**Expected Milestone Output (Step 4):**
+**Expected Milestone Output (Live-Verified on EN7528 Silicon):**
 ```text
 [+] Bootloader entered XMODEM-CRC receive mode ('C' received after 1 trigger)!
-[*] Sending 121 bytes in 1 packet(s) (128B, prefix=0x5a, byte_delay=20.00ms)...
-    [rx @+0.02s] 0x06 ('.')
+[*] Sending 65536 bytes in 64 packet(s) (1024B, prefix=0x5a, fifo_shadow=8, byte_delay=0.00ms)...
+    [pkt1] 1029 logical B -> 1852 wire B (skipped 206 stale-0x5a prefixes)
+    ...
+    sent 64/64 packets
 [*] Sending EOT (Block B calls flushinput() for 1.0s before ACK)...
-    [eot rx @+1.01s] 0x06 ('.')
+    [eot rx @+1.00s] 0x06 ('.')
 [+] EOT ACKed! Transfer complete.
-received len=0x00000080
+received len=0x00010000
 
 *** HELLO FROM UNSIGNED RAM @0x80080000 (EN7528) ***
 ```
-*(If `received len=0x00000080` prints without the banner on a write-back cached board revision, re-run with a Stage-1 cache-flushing or `64 KiB`-padded payload to evict the `32 KiB` L1 D-cache into L2/DRAM.)*
+*(Why `--pad 65536`? Without padding, a `128 B` stub stays dirty in the `32 KiB` L1 D-Cache while L1 I-Cache fetches uninitialized DRAM at `0x00080000`, triggers a `BEV=0` exception to `0x80000180`, slides down 64 `nop`s, and restarts Block B at `0x80000280`. See [Module 03](../modules/03-computer-architecture-fifos-caches-and-exceptions/lesson.md) and [CS-04](../case-studies/cs-04-fifo-wrap-false-rc-hypothesis-and-l1-cache-incoherency.md).)*
 
 ---
 
