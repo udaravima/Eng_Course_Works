@@ -69,7 +69,7 @@ In addition to the core outcomes, graduate/honors students will be able to:
 | 03 | [Module 03: Computer Architecture in Action — Hardware FIFOs, Harvard Split Caches & Exception Vectors](./modules/03-computer-architecture-fifos-caches-and-exceptions/lesson.md) | Lesson | Circular 8B RX FIFO wrap, order-swap A/B debugging, 32 KiB 4-way write-back L1 D/I-cache math, unified L2 eviction, `0x80000180` exception sled | 60–75 min |
 | L3 | [Lab 03: Circular RX FIFO Shadow Tracker & Harvard L1/L2 Cache Coherency Simulator](./labs/lab-03-fifo-shadow-and-cache-coherency/README.md) | Hands-On Lab | Build `FifoShadowEncoder` (64 XMODEM-1K pkts @ 0ms), slice cache tag/index/offset, fix L1 incoherency via 64 KiB eviction & `CACHE`/`SYNCI` | 60–75 min |
 | REF | [Hardware & Register Blueprint](./reference/hardware-blueprint.md) & [Reproduction Cookbook](./reference/reproduction-cookbook.md) | Reference | Full `EN7528`/`TC3162` register map, 13-partition table, `extfs` binary schema, Block B disassembly & live-verified bench commands | As needed |
-| CS | [Real-World Case Studies ("Break & Fix")](./case-studies/README.md) | Break & Fix | 4 sanitized postmortems: open `1 kΩ` RX + `0x5a` gate, FIFO flooding, `0xFF` cal + `KV` leak, and false RC theory + 8B FIFO wrap + L1 cache exception | 65 min |
+| CS | [Real-World Case Studies ("Break & Fix")](./case-studies/README.md) | Break & Fix | 5 sanitized postmortems: open `1 kΩ` RX + `0x5a` gate, FIFO flooding, `0xFF` cal + `KV` leak, 8B FIFO wrap + L1 cache exception, and GIC EIC shadow-register first-IRQ crash | 80 min |
 | CP | [Capstone Project](./capstone/README.md) | Mini-Project | Build a Two-Stage Bootstrapping & Board-Port Verification Suite (Stage-1 -> Fast Loader -> Manifest Gate) | 3–5 hrs |
 
 ---

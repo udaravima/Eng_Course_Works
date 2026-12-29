@@ -75,12 +75,18 @@
 | `0xbfbf0008` | `CR_UART_IIR` / `FCR` | Written `0x0f` at `0x80001c76` → enables **16-byte RX/TX FIFOs** and resets both FIFOs |
 | `0xbfbf000c` | `CR_UART_LCR` | `0x80` (`DLAB=1`) during baud setup; `0x03` (`8N1`) during normal operation |
 | `0xbfbf0014` | `CR_UART_LSR` | Bit `0` (`0x01`) = `DR` (Data Ready); Bit `5` (`0x20`) = `THRE` (TX Holding Register Empty) |
-| `0xbfbf0024` | `CR_UART_XYD` | Fractional baud-rate multiplier/divider register |
+| `0xbfbf0024` | `CR_UART_MISC` | Live value `0x00000000` at `115200` baud |
+| `0xbfbf0028` | `CR_UART_XINCLKDR` | Clock divider: `4` (`div = 10`, `115,200` baud) → write **`1`** (`div = 2`) for exact **`5×` (`576,000` baud, `0.000%` error)**; write `4` to restore `115,200` |
+| `0xbfbf002c` | `CR_UART_XYD` | Fractional baud-rate multiplier/divider (`0xea00fde8` = `59904 / 65000` at `hbus = 225 MHz`) |
 | `0xbfbf0100` | `CR_TIMER_CTL` | Written `0x00000000` at `0x80000468` right before `jalr 0x80080000` to stop timers |
 | `0xbfbf010c` | `CR_TIMER1_LDV` | Timer 1 reload value (`500 × hbus_MHz × 10` = `10 ms` period, set at `0x800071b4`) |
 | `0xbfbf0110` | `CR_TIMER1_CVR` | Timer 1 current down-counter value (`read_timer1()` @ `0x80007240`), ticks at `hbus_MHz / 2` MHz |
-| `0xbfb00284` | `CR_CHIP_SCU_CLK` | Bits `[19:10]` (`(reg << 12) >> 22` @ `0x80001c60`) = `hbus_MHz`; Bit `28` (`0x10000000`) = TX mute flag |
-| `0xbf8c0300` | `CR_INTC_MASK0/1` | `0xbf8c0300` & `0xbf8c0304` written `0xffffffff` at `0x8000045c` before `jalr 0x80080000` |
+| `0xbfb00284` | `CR_CHIP_SCU_CLK` | Live value `0x02038400` → Bits `[19:10]` = `225 MHz` (`hbus_MHz`); Bit `28` (`0x10000000`) = TX mute flag |
+| `0xbf8e0080` | `GCR_GIC_BASE` | MIPS Coherence Manager GIC base register (live value `0x1f8c0001`: GIC enabled at `0x1f8c0000`) |
+| `0xbf8c0300` | `GIC_SH_RMASK0/1` | Shared GIC interrupt mask-clear registers (`0xbf8c0300` & `0xbf8c0304`, write `0xffffffff` to mask all shared IRQs) |
+| `0xbf8c8000` | `GIC_VL_CTL` | VPE-Local Control: Bit `0` = `GIC_VX_CTL_EIC`. Block A (`0xbfc00f44`) sets `EIC = 1` (`0x0000001f`) on all 4 VPEs — **must clear bit 0 before booting Linux!** |
+| `0xbf8c8080` | `GIC_VL_OTHER` | VPE-Other selector (`0..3`): selects which VPE appears in the `0xbf8cc000` (`GIC_VO_*`) window |
+| `0xbf8c8100` | `GIC_VL_EIC_SHADOW_SET[n]` | Per-vector EIC shadow register set (`0xbf8c8100 + 4*n`, `n = 0..63`; mirrored at `0xbf8cc100` for VPE-Other). Zero all 64 entries across VPEs `0..3` before Linux handoff |
 
 ### Exact Timeout Equations (`0x80005cbc`)
 $$\text{timer\_freq} = \frac{\text{hbus\_MHz}}{2}\text{ ticks}/\mu\text{s}, \qquad \text{target\_ticks}(a_0) = \left(\frac{\text{hbus\_MHz}}{2}\right) \times a_0 \times 10{,}000 \implies T(a_0) = 10\text{ ms} \times a_0$$
