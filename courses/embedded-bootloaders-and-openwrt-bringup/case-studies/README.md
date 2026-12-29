@@ -1,0 +1,11 @@
+# Real-World Case Studies ("Break & Fix")
+
+Each case study in this folder is distilled from real embedded router reverse-engineering and board bring-up sessions (strictly sanitized for open educational use). Studying how hardware faults, binary format quirks, and bare-metal firmware assumptions masquerade as one another builds debugging instincts that pure theory never teaches.
+
+## Case Study Index
+
+| # | Case Study | Core Lesson |
+| :-: | :--- | :--- |
+| **CS-01** | [Two Silent Gates on One Pin: The Open `1 kΩ` RX Trace and the Hidden `0x5a` (`'Z'`) Bootloader Lock](./cs-01-broken-uart-rx-and-hidden-0x5a-gate.md) | Why clean UART `TX` output never proves `RX` continuity, and why you must disassemble `serial_tstc()` before assuming a serial console is disabled. |
+| **CS-02** | [Why Every Packet Hung in Silence: Pre-Prompt FIFO Flooding, Missing Header Rejection & `20 ms` Pair Pacing](./cs-02-xmodem-fifo-flooding-and-usb-coalescing.md) | How spamming boot keys poisons a 16-byte UART FIFO, and how a 4-step `idle → EOT → 1B → 2B` bisection solved a 75-second silent deadlock in 4 seconds. |
+| **CS-03** | [The All-`0xFF` Calibration Trap and the Off-By-Two `KV` Parser Leak](./cs-03-erased-wifi-cal-and-kv-parser-leak.md) | Why non-zero file size does not mean calibration exists on flash, and how misreading a 2-digit vs. 4-digit length header leaked secret values into a key-only manifest. |

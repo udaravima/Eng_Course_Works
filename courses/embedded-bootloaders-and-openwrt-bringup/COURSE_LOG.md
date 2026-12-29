@@ -1,0 +1,7 @@
+# Course Evolution Log — Embedded Bootloaders, Firmware Reverse Engineering & OpenWrt Bring-Up
+
+This log tracks how modules, hands-on labs, reference blueprints, and case studies in `embedded-bootloaders-and-openwrt-bringup` were added or refined from real-world engineering work. All entries are strictly sanitized (no personal PII, unique unit serials/MACs, private LAN IPs, local paths, or proprietary firmware blobs).
+
+| Date | Area Updated | Engineering Principle / Lesson Distilled |
+| :--- | :--- | :--- |
+| 2026-12-29 | Initial course creation (`course.json`, `README.md`, `setup/`, Modules 01–02, Labs 01–02, Case Studies 01–03, `reference/`, `capstone/`) | Distilled complete non-destructive board bring-up & bootloader reverse-engineering workflow on an EcoNet/Airoha `EN7528` (4-core `MIPS 1004Kc` LE, 256 MiB `MT29F2G01` SPI-NAND) gateway: read-only partition carving & primary/backup mirror verification, detecting blank `0xFF` Wi-Fi calibration slots vs. live eFuse, `KV<2-type><2-klen><4-vlen>` parsing without leaking secrets, mixed MIPS32/MIPS16e disassembly separating eFUSE/RSA flash secure boot from an unsigned `'x'` XMODEM-to-RAM (`0x80080000`) path, uncovering a hidden `0x5a` (`'Z'`) `RBR`-polling gate in `serial_tstc()` (`0x80001e30`) + infinite-spin `serial_getc()`, hardware down-counter timer math (`1.00 s` timeout + `flushinput()`), diagnosing `1 kΩ` series-resistor RX opens, pre-prompt FIFO flooding & `20 ms` wire-pair pacing via 1-byte bisection, and designing a two-stage Stage-1 raw-UART + Stage-2 SSH/`kexec` RAM-boot architecture. |
