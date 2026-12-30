@@ -1,10 +1,10 @@
 # Engineering Course Works
 
 <!-- STATS:START -->
-![Courses](https://img.shields.io/badge/Courses-7-0969DA?style=for-the-badge)
-![Modules](https://img.shields.io/badge/Modules-33-1A7F37?style=for-the-badge)
-![Hands-On Labs](https://img.shields.io/badge/Hands--On%20Labs-23-8250DF?style=for-the-badge)
-![Case Studies](https://img.shields.io/badge/Case%20Studies-23-BF8700?style=for-the-badge)
+![Courses](https://img.shields.io/badge/Courses-8-0969DA?style=for-the-badge)
+![Modules](https://img.shields.io/badge/Modules-36-1A7F37?style=for-the-badge)
+![Hands-On Labs](https://img.shields.io/badge/Hands--On%20Labs-26-8250DF?style=for-the-badge)
+![Case Studies](https://img.shields.io/badge/Case%20Studies-27-BF8700?style=for-the-badge)
 ![Active Tracks](https://img.shields.io/badge/Active%20Tracks-5%2F5-57606A?style=for-the-badge)
 <!-- STATS:END -->
 
@@ -21,6 +21,7 @@ Every course here is distilled from real engineering work — real architectures
 <!-- COURSES:START -->
 | Track | Course | Content | Status |
 | :--- | :--- | :--- | :--- |
+| 🖥️ **Track A** | 🔌 [**Embedded Bootloaders, Firmware Reverse Engineering & OpenWrt Bring-Up**](./courses/embedded-bootloaders-and-openwrt-bringup/README.md)<br><sub>Preserve factory calibration, disassemble mixed-ISA bootloaders, solve real hardware FIFO & Harvard cache-coherency bugs, and port mainline OpenWrt without bricking flash.</sub> | 3 Modules · 3 Labs · 4 Cases · Blueprint | ![Active](https://img.shields.io/badge/Status-Active-1A7F37?style=flat-square) |
 | 🖥️ **Track A** | 🔧 [**Embedded Linux and ARM64 SoC Bring-Up**](./courses/embedded-linux-arm64-bringup/README.md)<br><sub>Boot mainline Linux on ARM64 SoCs from ROM and Device Trees to MIPI displays, I2C drivers, and V4L2 cameras.</sub> | 9 Modules · 4 Labs · 5 Cases · Blueprint | ![Active](https://img.shields.io/badge/Status-Active-1A7F37?style=flat-square) |
 | 🖥️ **Track A** | 💿 [**UEFI Boot, Ventoy, and Custom Linux Diagnostic ISOs**](./courses/uefi-boot-and-live-diagnostics/README.md)<br><sub>Trace x86-64 UEFI firmware, El Torito boot catalogs, and build self-contained RAM-booting Linux ISOs with QEMU.</sub> | 3 Modules · 2 Labs · 2 Cases · Blueprint | ![Active](https://img.shields.io/badge/Status-Active-1A7F37?style=flat-square) |
 | 📡 **Track B** | 📡 [**Embedded Linux Routers, Networking & Real-Time Telephony**](./courses/embedded-routers-networking-telephony/README.md)<br><sub>Build dual-SoC OpenWrt networking, firewall segmentation, single-threaded C event loops, ALSA audio, and Asterisk ARI telephony, and learn to read logs like a detective.</sub> | 8 Modules · 6 Labs · 7 Cases · Blueprint | ![Active](https://img.shields.io/badge/Status-Active-1A7F37?style=flat-square) |
@@ -35,6 +36,14 @@ Every course here is distilled from real engineering work — real architectures
 <table>
   <tr>
     <td width="50%" valign="top">
+      <h3>🔌 <a href="./courses/embedded-bootloaders-and-openwrt-bringup/README.md">Embedded Bootloaders, Firmware Reverse Engineering &amp; OpenWrt Bring-Up</a></h3>
+      <p><img src="https://img.shields.io/badge/Status-Active-1A7F37?style=flat-square" alt="Status: Active" /> <sub>Track A · Systems, OS &amp; Embedded Engineering</sub></p>
+      <p>Preserve factory calibration, disassemble mixed-ISA bootloaders, solve real hardware FIFO &amp; Harvard cache-coherency bugs, and port mainline OpenWrt without bricking flash.</p>
+      <p>📚 <strong>3</strong> Modules · <strong>3</strong> Labs · <strong>4</strong> Case Studies</p>
+      <p><code>bootloaders</code> <code>computer-architecture</code> <code>caches</code> <code>reverse-engineering</code> <code>mips</code></p>
+      <p><sub><a href="./courses/embedded-bootloaders-and-openwrt-bringup/README.md">Syllabus</a> · <a href="./courses/embedded-bootloaders-and-openwrt-bringup/setup/README.md">Setup</a> · <a href="./courses/embedded-bootloaders-and-openwrt-bringup/case-studies/README.md">Case Studies</a> · <a href="./courses/embedded-bootloaders-and-openwrt-bringup/reference/hardware-blueprint.md">Hardware Blueprint</a> · <a href="./courses/embedded-bootloaders-and-openwrt-bringup/capstone/README.md">Capstone</a></sub></p>
+    </td>
+    <td width="50%" valign="top">
       <h3>🔧 <a href="./courses/embedded-linux-arm64-bringup/README.md">Embedded Linux and ARM64 SoC Bring-Up</a></h3>
       <p><img src="https://img.shields.io/badge/Status-Active-1A7F37?style=flat-square" alt="Status: Active" /> <sub>Track A · Systems, OS &amp; Embedded Engineering</sub></p>
       <p>Boot mainline Linux on ARM64 SoCs from ROM and Device Trees to MIPI displays, I2C drivers, and V4L2 cameras.</p>
@@ -42,6 +51,8 @@ Every course here is distilled from real engineering work — real architectures
       <p><code>arm64</code> <code>linux-kernel</code> <code>device-tree</code> <code>i2c</code> <code>mipi</code></p>
       <p><sub><a href="./courses/embedded-linux-arm64-bringup/README.md">Syllabus</a> · <a href="./courses/embedded-linux-arm64-bringup/setup/README.md">Setup</a> · <a href="./courses/embedded-linux-arm64-bringup/case-studies/README.md">Case Studies</a> · <a href="./courses/embedded-linux-arm64-bringup/reference/hardware-blueprint.md">Hardware Blueprint</a> · <a href="./courses/embedded-linux-arm64-bringup/capstone/README.md">Capstone</a></sub></p>
     </td>
+  </tr>
+  <tr>
     <td width="50%" valign="top">
       <h3>💿 <a href="./courses/uefi-boot-and-live-diagnostics/README.md">UEFI Boot, Ventoy, and Custom Linux Diagnostic ISOs</a></h3>
       <p><img src="https://img.shields.io/badge/Status-Active-1A7F37?style=flat-square" alt="Status: Active" /> <sub>Track A · Systems, OS &amp; Embedded Engineering</sub></p>
@@ -50,8 +61,6 @@ Every course here is distilled from real engineering work — real architectures
       <p><code>uefi</code> <code>ventoy</code> <code>iso9660</code> <code>grub2</code> <code>qemu</code></p>
       <p><sub><a href="./courses/uefi-boot-and-live-diagnostics/README.md">Syllabus</a> · <a href="./courses/uefi-boot-and-live-diagnostics/setup/README.md">Setup</a> · <a href="./courses/uefi-boot-and-live-diagnostics/case-studies/README.md">Case Studies</a> · <a href="./courses/uefi-boot-and-live-diagnostics/reference/hardware-blueprint.md">Hardware Blueprint</a> · <a href="./courses/uefi-boot-and-live-diagnostics/capstone/README.md">Capstone</a></sub></p>
     </td>
-  </tr>
-  <tr>
     <td width="50%" valign="top">
       <h3>📡 <a href="./courses/embedded-routers-networking-telephony/README.md">Embedded Linux Routers, Networking &amp; Real-Time Telephony</a></h3>
       <p><img src="https://img.shields.io/badge/Status-Active-1A7F37?style=flat-square" alt="Status: Active" /> <sub>Track B · Networking, Telephony &amp; Distributed Systems</sub></p>
@@ -60,6 +69,8 @@ Every course here is distilled from real engineering work — real architectures
       <p><code>openwrt</code> <code>networking</code> <code>c-event-loop</code> <code>alsa</code> <code>telephony</code></p>
       <p><sub><a href="./courses/embedded-routers-networking-telephony/README.md">Syllabus</a> · <a href="./courses/embedded-routers-networking-telephony/setup/README.md">Setup</a> · <a href="./courses/embedded-routers-networking-telephony/case-studies/README.md">Case Studies</a> · <a href="./courses/embedded-routers-networking-telephony/reference/hardware-blueprint.md">Hardware Blueprint</a> · <a href="./courses/embedded-routers-networking-telephony/capstone/README.md">Capstone</a></sub></p>
     </td>
+  </tr>
+  <tr>
     <td width="50%" valign="top">
       <h3>🌿 <a href="./courses/git-and-github-engineering/README.md">Git, GitHub &amp; Collaborative Software Engineering</a></h3>
       <p><img src="https://img.shields.io/badge/Status-Active-1A7F37?style=flat-square" alt="Status: Active" /> <sub>Track C · Software Architecture, Web &amp; Security Engineering</sub></p>
@@ -68,8 +79,6 @@ Every course here is distilled from real engineering work — real architectures
       <p><code>git</code> <code>github</code> <code>version-control</code> <code>ci-cd</code> <code>worktrees</code></p>
       <p><sub><a href="./courses/git-and-github-engineering/README.md">Syllabus</a> · <a href="./courses/git-and-github-engineering/setup/README.md">Setup</a> · <a href="./courses/git-and-github-engineering/case-studies/README.md">Case Studies</a> · <a href="./courses/git-and-github-engineering/reference/hardware-blueprint.md">Hardware Blueprint</a> · <a href="./courses/git-and-github-engineering/capstone/README.md">Capstone</a></sub></p>
     </td>
-  </tr>
-  <tr>
     <td width="50%" valign="top">
       <h3>⏱️ <a href="./courses/reliable-subprocesses-and-event-loops/README.md">Reliable Subprocesses and Event Loops</a></h3>
       <p><img src="https://img.shields.io/badge/Status-Draft-BF8700?style=flat-square" alt="Status: Draft" /> <sub>Track C · Software Architecture, Web &amp; Security Engineering</sub></p>
@@ -78,6 +87,8 @@ Every course here is distilled from real engineering work — real architectures
       <p><code>subprocess</code> <code>event-loop</code> <code>asyncio</code> <code>timeouts</code> <code>pipes</code></p>
       <p><sub><a href="./courses/reliable-subprocesses-and-event-loops/README.md">Syllabus</a> · <a href="./courses/reliable-subprocesses-and-event-loops/setup/README.md">Setup</a> · <a href="./courses/reliable-subprocesses-and-event-loops/case-studies/README.md">Case Studies</a> · <a href="./courses/reliable-subprocesses-and-event-loops/reference/hardware-blueprint.md">Hardware Blueprint</a></sub></p>
     </td>
+  </tr>
+  <tr>
     <td width="50%" valign="top">
       <h3>💾 <a href="./courses/spi-flash-memory-and-embedded-extraction/README.md">SPI Flash Memory, Non-Volatile Storage &amp; Embedded Firmware Extraction</a></h3>
       <p><img src="https://img.shields.io/badge/Status-Active-1A7F37?style=flat-square" alt="Status: Active" /> <sub>Track D · Hardware, Electronics &amp; Cyber-Physical Systems</sub></p>
@@ -86,8 +97,6 @@ Every course here is distilled from real engineering work — real architectures
       <p><code>spi-nand</code> <code>spi-nor</code> <code>eeprom</code> <code>esp32</code> <code>embedded-c</code></p>
       <p><sub><a href="./courses/spi-flash-memory-and-embedded-extraction/README.md">Syllabus</a> · <a href="./courses/spi-flash-memory-and-embedded-extraction/setup/README.md">Setup</a> · <a href="./courses/spi-flash-memory-and-embedded-extraction/case-studies/README.md">Case Studies</a> · <a href="./courses/spi-flash-memory-and-embedded-extraction/reference/hardware-blueprint.md">Hardware Blueprint</a> · <a href="./courses/spi-flash-memory-and-embedded-extraction/capstone/README.md">Capstone</a></sub></p>
     </td>
-  </tr>
-  <tr>
     <td width="50%" valign="top">
       <h3>🔎 <a href="./courses/document-question-answering/README.md">Document Question Answering</a></h3>
       <p><img src="https://img.shields.io/badge/Status-Draft-BF8700?style=flat-square" alt="Status: Draft" /> <sub>Track E · AI, Machine Learning &amp; Agentic Systems</sub></p>
@@ -96,7 +105,6 @@ Every course here is distilled from real engineering work — real architectures
       <p><code>retrieval</code> <code>search</code> <code>question-answering</code> <code>evaluation</code> <code>python</code></p>
       <p><sub><a href="./courses/document-question-answering/README.md">Syllabus</a> · <a href="./courses/document-question-answering/setup/README.md">Setup</a> · <a href="./courses/document-question-answering/case-studies/README.md">Case Studies</a> · <a href="./courses/document-question-answering/reference/hardware-blueprint.md">Hardware Blueprint</a> · <a href="./courses/document-question-answering/capstone/README.md">Capstone</a></sub></p>
     </td>
-    <td width="50%" valign="top"><sub><em>More courses coming soon — see <a href="./CATALOG.md">CATALOG.md</a> for all 5 tracks.</em></sub></td>
   </tr>
 </table>
 
