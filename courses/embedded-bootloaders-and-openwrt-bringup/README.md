@@ -43,17 +43,20 @@ By the end of this course, you will be able to:
 4. Trace bare-metal UART polling (`LSR` vs. `RBR`), hardware down-counter timeouts, and XMODEM-CRC (`0x1021`) packet handshakes, and use progressive 1-byte bisection (`idle → EOT → 1B → 2B → full packet`) to isolate silent protocol hangs.
 5. Explain **computer architecture in action**: circular hardware UART FIFOs (`D = 8` stale-slot aliasing), Harvard split L1 Instruction vs. write-back Data Caches (`32 KiB` 4-way, `32 B` lines) backed by unified L2 (`256 KiB`), MIPS `BEV=0` exception vectors (`0x80000180`), and order-swap A/B control experiments.
 6. Design a safe, zero-flash-write **two-stage RAM-boot workflow** (a tiny Stage-1 RAM bootstrapper plus a Stage-2 Linux `initramfs` with SSH and `kexec`) so new kernels can be tested remotely from RAM without risking the bootloader.
+7. Analyze and build **multi-layer embedded configuration vaults** — separating per-device PBKDF2 key hierarchies (`key10` outer CBC vs. `key11` inner fields) from authenticated **AES-256-GCM + AAD** exports, and proving experimentally why unkeyed `CRC32` is not cryptographic authentication.
+8. Drive a **4-wire multiplexed TDM/CSI bus** (`FSC`, `PCLK`, `TXD`, `RXD`) connected to an FXS SLIC codec, enforcing clock-before-reset PLL invariants, CSI framing quirks, mailbox flow control, and clean mainline Linux subsystem layering.
 
 ### Hardware / Hobbyist & Reproduction Track
 Builders following the `[Hardware / Hobbyist Track]` sections and `reference/` blueprints will also be able to:
-1. Probe 3.3 V UART headers safely with a multimeter, diagnose open series-resistor RX paths, and map an unknown board's subsystems (`EN7528`, `MT29F2G01` SPI-NAND, `MT7530` DSA switch, `MT7603E`/`MT7663` PCIe Wi-Fi) to mainline OpenWrt drivers.
-2. Reproduce the exact passive-trigger, `FifoShadowEncoder` (`depth=8`), `64 KiB` cache-evicting XMODEM-1K upload at full `115200` baud (`0.00 ms` delay) to execute unsigned MIPS32 code at `0x80080000` and capture live PCIe/eFuse/GPIO data for authoring a board Device Tree (`.dts`).
+1. Probe 3.3 V UART headers safely with a multimeter, diagnose open series-resistor RX paths, and map an unknown board's subsystems (`EN7528`, `MT29F2G01` SPI-NAND, `MT7530` DSA switch, `MT7603E`/`MT7663` PCIe Wi-Fi, `DXS101` FXS SLIC) to mainline OpenWrt drivers.
+2. Reproduce the exact passive-trigger, `FifoShadowEncoder` (`depth=8`), `64 KiB` cache-evicting XMODEM-1K upload at full `115200` baud (`0.00 ms` delay) to execute unsigned MIPS32 code at `0x80080000`, unlock Gigabit Ethernet (`SCU_958` bit 0), pull all 13/13 SPI-NAND partitions cleanly (avoiding 2-plane off-chip aliasing), and preserve calibrated Wi-Fi + decoded router configs privately.
 
 ### Graduate / Honors Track
 In addition to the core outcomes, graduate/honors students will be able to:
 1. Decode mixed **MIPS32r2 + MIPS16e** little-endian object code (`jalx` mode transitions, PC-relative literal pools, extended `SAVE`/`RESTORE` stack frames) directly from raw flash binaries without symbol tables.
 2. Analyze **MIPS 1004Kc** split Harvard cache coherency (`KSEG0` cached `0x80080000` vs. `KSEG1` uncached `0xa0080000`, CP0 `Config.K0` modes, dirty D-cache lines vs. stale I-cache fetches when a bootloader jumps via `jalr` without `CACHE`/`SYNCI` barriers).
 3. Model UART FIFO overrun and register-latching hazards when a non-standard `serial_tstc()` reads `RBR` without gating on `LSR.DR`.
+4. Evaluate embedded crypto threat models (PBKDF2 iteration vs. HKDF, 32-bit salt birthday bounds in AES-GCM, white-box vs. hardware TEE key ladders) and real-time DMA ring sizing vs. timer-polled control planes in mainline Linux drivers.
 
 ---
 
@@ -68,8 +71,12 @@ In addition to the core outcomes, graduate/honors students will be able to:
 | L2 | [Lab 02: Gated UART + XMODEM-CRC Bootloader Simulator & RAM Uploader](./labs/lab-02-gated-xmodem-and-bootloader-sim/README.md) | Hands-On Lab | Fix FIFO flooding & framing deadlocks, bisect a simulated `0x5a`-gated bootloader, and execute a RAM stub | 75–90 min |
 | 03 | [Module 03: Computer Architecture in Action — Hardware FIFOs, Harvard Split Caches & Exception Vectors](./modules/03-computer-architecture-fifos-caches-and-exceptions/lesson.md) | Lesson | Circular 8B RX FIFO wrap, order-swap A/B debugging, 32 KiB 4-way write-back L1 D/I-cache math, unified L2 eviction, `0x80000180` exception sled | 60–75 min |
 | L3 | [Lab 03: Circular RX FIFO Shadow Tracker & Harvard L1/L2 Cache Coherency Simulator](./labs/lab-03-fifo-shadow-and-cache-coherency/README.md) | Hands-On Lab | Build `FifoShadowEncoder` (64 XMODEM-1K pkts @ 0ms), slice cache tag/index/offset, fix L1 incoherency via 64 KiB eviction & `CACHE`/`SYNCI` | 60–75 min |
-| REF | [Hardware & Register Blueprint](./reference/hardware-blueprint.md) & [Reproduction Cookbook](./reference/reproduction-cookbook.md) | Reference | Full `EN7528`/`TC3162` register map, 13-partition table, `extfs` binary schema, Block B disassembly & live-verified bench commands | As needed |
-| CS | [Real-World Case Studies ("Break & Fix")](./case-studies/README.md) | Break & Fix | 5 sanitized postmortems: open `1 kΩ` RX + `0x5a` gate, FIFO flooding, `0xFF` cal + `KV` leak, 8B FIFO wrap + L1 cache exception, and GIC EIC shadow-register first-IRQ crash | 80 min |
+| 04 | [Module 04: Embedded Configuration Cryptography & Multi-Layer Key Hierarchies](./modules/04-embedded-config-cryptography-and-key-hierarchies/lesson.md) | Lesson | Per-device PBKDF2 key hierarchies (`key10`/`key11`), CBC+CRC32 vs. AES-256-GCM+AAD, legacy `ckn` label drift, A/B bank crypto migration | 55 min |
+| L4 | [Lab 04: Layered Config Vault & AEAD Migration](./labs/lab-04-layered-config-vault-and-aead-migration/README.md) | Hands-On Lab | Pure-stdlib AES-256-CBC & AES-256-GCM vault: derive device keys, encrypt inner fields + outer DB, export AEAD, and prove 1-bit tamper detection | 45–60 min |
+| 05 | [Module 05: Multiplexed Serial Buses (TDM/CSI) & Embedded Linux Driver Architecture](./modules/05-multiplexed-serial-buses-and-driver-architecture/lesson.md) | Lesson | 4-wire TDM+CSI multiplexing (`FSC`/`PCLK`/`TXD`/`RXD`), clocks-before-reset PLL invariants, mailbox FIFO flow control, Linux SPI/ASoC layering | 55 min |
+| L5 | [Lab 05: CSI Bus Framer & Virtual SLIC Bring-Up Simulator](./labs/lab-05-csi-mailbox-and-tdm-framing-simulator/README.md) | Hands-On Lab | Implement `0x7e`/`0xbe` CSI framing (4B padding quirk), clock-first DXS101 bring-up, halfword-swapped 32-bit mailbox RPCs & ESD fault drills | 45–60 min |
+| REF | [Hardware & Register Blueprint](./reference/hardware-blueprint.md) & [Reproduction Cookbook](./reference/reproduction-cookbook.md) | Reference | Full `EN7528`/`TC3162` register map (`UART`, `GIC`, `SCU_958`, `PCM1`/`CSI`), `DXS101` protocol, 2024 config headers, 13-partition table & bench commands | As needed |
+| CS | [Real-World Case Studies ("Break & Fix")](./case-studies/README.md) | Break & Fix | 7 sanitized postmortems: UART RX/`0x5a` gate, FIFO flooding, `0xFF` cal + `KV` leak, 8B wrap + L1 cache, GIC EIC first-IRQ crash, `SCU_958` + 2-plane NAND aliasing, and 2-bank drift + 3-layer config crypto | 110 min |
 | CP | [Capstone Project](./capstone/README.md) | Mini-Project | Build a Two-Stage Bootstrapping & Board-Port Verification Suite (Stage-1 -> Fast Loader -> Manifest Gate) | 3–5 hrs |
 
 ---
@@ -86,6 +93,9 @@ In addition to the core outcomes, graduate/honors students will be able to:
 - **eFUSE:** Microscopic one-time-programmable fuses inside a processor chip used to burn permanent cryptographic keys or secure-boot flags at the factory.
 - **Device Tree (DTS / DTB):** A plain-text hardware description file (`.dts`, compiled to `.dtb`) that tells a mainline Linux kernel which chips, memory addresses, interrupts, and GPIO pins exist on a specific circuit board.
 - **`kexec`:** A Linux mechanism that lets a running Linux system load a brand-new kernel into RAM and reboot directly into it, skipping flash writes completely.
+- **AEAD (Authenticated Encryption with Associated Data):** A modern cipher mode (such as **AES-256-GCM**) that encrypts data *and* attaches a cryptographic authentication tag over the ciphertext and unencrypted metadata (`AAD`), rejecting any single-bit tamper before decryption is trusted.
+- **SLIC (Subscriber Line Interface Circuit):** An analog telephone interface chip (such as the MaxLinear `DXS101`) that supplies 48 V DC battery feed, AC ringing voltage, and analog-to-digital voice conversion for an RJ-11 phone port.
+- **CSI / TDM (Combined Serial Interface / Time-Division Multiplexing):** Multiplexing real-time `8 kHz` PCM voice audio timeslots and half-duplex SPI-style control-register bursts onto the same 4 physical wires (`FSC`, `PCLK`, `TXD`, `RXD`).
 
 ---
 
@@ -95,6 +105,6 @@ In addition to the core outcomes, graduate/honors students will be able to:
 2. Read each module's `lesson.md` and answer `check-yourself.md` before expanding the solutions.
 3. Work through each lab inside `labs/<lab-name>/starter/`, verify every checkpoint with `python3 test_lab.py`, and explore the **Tinker & Explore** prompts before comparing against `solution/`.
 4. Keep [reference/hardware-blueprint.md](./reference/hardware-blueprint.md) and [reference/reproduction-cookbook.md](./reference/reproduction-cookbook.md) open whenever you want exact register bitfields, disassembly addresses, or real-bench steps.
-5. Study the three postmortems in [case-studies/README.md](./case-studies/README.md) and tackle [capstone/README.md](./capstone/README.md).
+5. Study the seven postmortems in [case-studies/README.md](./case-studies/README.md) and tackle [capstone/README.md](./capstone/README.md).
 
 See [COURSE_LOG.md](./COURSE_LOG.md) for how this course grew out of real hardware bring-up and reverse-engineering sessions.
