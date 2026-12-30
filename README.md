@@ -2,9 +2,9 @@
 
 <!-- STATS:START -->
 ![Courses](https://img.shields.io/badge/Courses-8-0969DA?style=for-the-badge)
-![Modules](https://img.shields.io/badge/Modules-36-1A7F37?style=for-the-badge)
-![Hands-On Labs](https://img.shields.io/badge/Hands--On%20Labs-26-8250DF?style=for-the-badge)
-![Case Studies](https://img.shields.io/badge/Case%20Studies-27-BF8700?style=for-the-badge)
+![Modules](https://img.shields.io/badge/Modules-38-1A7F37?style=for-the-badge)
+![Hands-On Labs](https://img.shields.io/badge/Hands--On%20Labs-28-8250DF?style=for-the-badge)
+![Case Studies](https://img.shields.io/badge/Case%20Studies-30-BF8700?style=for-the-badge)
 ![Active Tracks](https://img.shields.io/badge/Active%20Tracks-5%2F5-57606A?style=for-the-badge)
 <!-- STATS:END -->
 
@@ -21,7 +21,7 @@ Every course here is distilled from real engineering work — real architectures
 <!-- COURSES:START -->
 | Track | Course | Content | Status |
 | :--- | :--- | :--- | :--- |
-| 🖥️ **Track A** | 🔌 [**Embedded Bootloaders, Firmware Reverse Engineering & OpenWrt Bring-Up**](./courses/embedded-bootloaders-and-openwrt-bringup/README.md)<br><sub>Preserve factory calibration, disassemble mixed-ISA bootloaders, solve real hardware FIFO & Harvard cache-coherency bugs, and port mainline OpenWrt without bricking flash.</sub> | 3 Modules · 3 Labs · 4 Cases · Blueprint | ![Active](https://img.shields.io/badge/Status-Active-1A7F37?style=flat-square) |
+| 🖥️ **Track A** | 🔌 [**Embedded Bootloaders, Firmware Reverse Engineering & OpenWrt Bring-Up**](./courses/embedded-bootloaders-and-openwrt-bringup/README.md)<br><sub>Preserve factory calibration, disassemble mixed-ISA bootloaders, solve real hardware FIFO/cache/SoC bugs, decode layered config cryptography, and build mainline OpenWrt & voice/CSI drivers.</sub> | 5 Modules · 5 Labs · 7 Cases · Blueprint | ![Active](https://img.shields.io/badge/Status-Active-1A7F37?style=flat-square) |
 | 🖥️ **Track A** | 🔧 [**Embedded Linux and ARM64 SoC Bring-Up**](./courses/embedded-linux-arm64-bringup/README.md)<br><sub>Boot mainline Linux on ARM64 SoCs from ROM and Device Trees to MIPI displays, I2C drivers, and V4L2 cameras.</sub> | 9 Modules · 4 Labs · 5 Cases · Blueprint | ![Active](https://img.shields.io/badge/Status-Active-1A7F37?style=flat-square) |
 | 🖥️ **Track A** | 💿 [**UEFI Boot, Ventoy, and Custom Linux Diagnostic ISOs**](./courses/uefi-boot-and-live-diagnostics/README.md)<br><sub>Trace x86-64 UEFI firmware, El Torito boot catalogs, and build self-contained RAM-booting Linux ISOs with QEMU.</sub> | 3 Modules · 2 Labs · 2 Cases · Blueprint | ![Active](https://img.shields.io/badge/Status-Active-1A7F37?style=flat-square) |
 | 📡 **Track B** | 📡 [**Embedded Linux Routers, Networking & Real-Time Telephony**](./courses/embedded-routers-networking-telephony/README.md)<br><sub>Build dual-SoC OpenWrt networking, firewall segmentation, single-threaded C event loops, ALSA audio, and Asterisk ARI telephony, and learn to read logs like a detective.</sub> | 8 Modules · 6 Labs · 7 Cases · Blueprint | ![Active](https://img.shields.io/badge/Status-Active-1A7F37?style=flat-square) |
@@ -38,9 +38,9 @@ Every course here is distilled from real engineering work — real architectures
     <td width="50%" valign="top">
       <h3>🔌 <a href="./courses/embedded-bootloaders-and-openwrt-bringup/README.md">Embedded Bootloaders, Firmware Reverse Engineering &amp; OpenWrt Bring-Up</a></h3>
       <p><img src="https://img.shields.io/badge/Status-Active-1A7F37?style=flat-square" alt="Status: Active" /> <sub>Track A · Systems, OS &amp; Embedded Engineering</sub></p>
-      <p>Preserve factory calibration, disassemble mixed-ISA bootloaders, solve real hardware FIFO &amp; Harvard cache-coherency bugs, and port mainline OpenWrt without bricking flash.</p>
-      <p>📚 <strong>3</strong> Modules · <strong>3</strong> Labs · <strong>4</strong> Case Studies</p>
-      <p><code>bootloaders</code> <code>computer-architecture</code> <code>caches</code> <code>reverse-engineering</code> <code>mips</code></p>
+      <p>Preserve factory calibration, disassemble mixed-ISA bootloaders, solve real hardware FIFO/cache/SoC bugs, decode layered config cryptography, and build mainline OpenWrt &amp; voice/CSI drivers.</p>
+      <p>📚 <strong>5</strong> Modules · <strong>5</strong> Labs · <strong>7</strong> Case Studies</p>
+      <p><code>bootloaders</code> <code>computer-architecture</code> <code>caches</code> <code>cryptography</code> <code>aead</code></p>
       <p><sub><a href="./courses/embedded-bootloaders-and-openwrt-bringup/README.md">Syllabus</a> · <a href="./courses/embedded-bootloaders-and-openwrt-bringup/setup/README.md">Setup</a> · <a href="./courses/embedded-bootloaders-and-openwrt-bringup/case-studies/README.md">Case Studies</a> · <a href="./courses/embedded-bootloaders-and-openwrt-bringup/reference/hardware-blueprint.md">Hardware Blueprint</a> · <a href="./courses/embedded-bootloaders-and-openwrt-bringup/capstone/README.md">Capstone</a></sub></p>
     </td>
     <td width="50%" valign="top">
