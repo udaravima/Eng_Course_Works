@@ -1,0 +1,17 @@
+{
+  "title": "Optical Networks, GPON and Broadband Gateways",
+  "tagline": "Follow a home internet connection from the fiber to a laptop. Find where a page stops loading.",
+  "track": "B",
+  "icon": "🌐",
+  "status": "Active",
+  "level": "Beginner to advanced",
+  "prerequisites": "[Foundations (00)](./foundations/README.md)",
+  "tags": [
+    "fiber",
+    "gpon",
+    "omci",
+    "wifi",
+    "tr-069",
+    "troubleshooting"
+  ]
+}
