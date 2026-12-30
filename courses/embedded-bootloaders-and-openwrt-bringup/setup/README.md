@@ -4,12 +4,35 @@
 
 ## Required Tools (Laptop Core Track)
 
-All core labs (`Lab 01` and `Lab 02`) and the capstone run in **pure Python 3 standard library** (`struct`, `zlib`, `hashlib`, `json`, `argparse`) — no `pip` packages, root privileges, Docker daemon, or physical hardware required.
+All ten core labs and the capstone run in **pure Python 3 standard library** (`struct`, `zlib`, `hashlib`, `json`, `argparse`) — no `pip` packages, root privileges, Docker daemon, or physical hardware required.
 
 | Tool | Minimum Version | Purpose |
 | :--- | :--- | :--- |
 | `python3` | `3.10+` | Runs all partition carvers, CRC/calibration auditors, MIPS32 stub builders, and the gated UART/XMODEM bootloader simulator |
 | `git` | `2.30+` | Version control and inspecting your changes |
+
+## Short exercises for labs 6 to 10
+
+Tested with Python 3.14.4. From the course folder run `python3 labs/lab-06-device-tree/solution/test_lab.py`. Look for `All examples passed`.
+
+## How to edit your first short exercise
+
+A function is a named set of steps. The lab calls a function named `check` once for each example. The names between the parentheses stand for the values you get. The word `return` sends your answer back. For example, this function checks if a room has space.
+
+```python
+def check(seats, people):
+    if seats < people:
+        return "full"
+    return "space"
+```
+
+Try tracing `check(2, 3)` on paper. Two is less than three, so the answer is `"full"`. Keep the spaces at the start of each line. Python uses them to tell which steps belong together.
+
+- Use `=` to save a value and `==` to check whether two values match.
+- Use `>=` for “at least” and `<=` for “at most”.
+- A list holds several values. For example, `sum([2, 3])` gives 5.
+- Keep quotes around text. Copy the spelling of the expected answer exactly.
+- If you get stuck, open the solution. Cover the last line and predict it.
 
 ### Optional Tools (For Deeper Exploration & Real Hardware)
 

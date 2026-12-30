@@ -1,10 +1,22 @@
 {
   "title": "Embedded Bootloaders, Firmware Reverse Engineering & OpenWrt Bring-Up",
-  "tagline": "Preserve factory calibration, disassemble mixed-ISA bootloaders, solve real hardware FIFO/cache/SoC bugs, decode layered config cryptography, and build mainline OpenWrt & voice/CSI drivers.",
+  "tagline": "Learn how a router starts, how Linux finds its parts and how to test a new system after a restart.",
   "track": "A",
   "icon": "🔌",
   "status": "Active",
   "level": "Undergrad Core + Hobbyist/Repro + Grad/Honors",
   "prerequisites": "[Foundations (00)](./foundations/README.md), basic Python 3 & binary/hex fundamentals",
-  "tags": ["bootloaders", "computer-architecture", "caches", "cryptography", "aead", "slic-pcm-csi", "linux-drivers", "reverse-engineering", "mips", "openwrt", "uart-xmodem"]
+  "tags": [
+    "bootloaders",
+    "computer-architecture",
+    "caches",
+    "cryptography",
+    "aead",
+    "slic-pcm-csi",
+    "linux-drivers",
+    "reverse-engineering",
+    "mips",
+    "openwrt",
+    "uart-xmodem"
+  ]
 }

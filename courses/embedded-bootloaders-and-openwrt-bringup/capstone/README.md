@@ -39,3 +39,9 @@ Design and implement a self-contained CLI tool (`bringup_pipeline.py` + `test_ca
 | **Safety & Preservation** | Skips mirror/CRC checks or leaks raw `KV` values into manifest | Verifies mirrors, inverted CRC-32, `0xFF` warnings, and strict key redaction | Recovers clean copy when one mirror has bit flips and refuses unsafe boot states |
 | **Protocol & State-Machine Rigor** | Spam-triggers FIFO, hangs on `0x5a` in CRC, or hardcodes sleeps blindly | Passive trigger, auto-pads away `0x5a` in CRC-16, clean Stage-1 → Stage-2 handoff | Models L1 I/D-cache coherency (`K0=2` vs `K0=3`) and survives wire fault injection |
 | **Observability & Verification** | Manual runs only; silent timeouts | Automated `test_capstone.py` covering positive and negative paths | Includes quantitative transfer-time benchmark table and state-transition trace logs |
+
+## Restart report
+
+Run [lab 10](../labs/lab-10-final-check/README.md). Make one row per run. Record whether power was lost, which version ran, the wired result and the radio data result. Add a column for the first thing you would check next.
+
+Use the [slot choice](../labs/lab-09-restart/README.md) to explain one way an old version could start. Use the [switch](../labs/lab-07-switch/README.md) and [radio](../labs/lab-08-calibration/README.md) models to create two separate failures. Change one input at a time. Give yourself one point each for a repeatable example, a correct prediction, an explanation and a clear limit on what the test proves.

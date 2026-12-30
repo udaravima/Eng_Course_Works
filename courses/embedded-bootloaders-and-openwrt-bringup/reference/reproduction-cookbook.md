@@ -96,3 +96,19 @@ received len=0x00010000
    ssh root@192.0.2.1 'kexec -l /tmp/next-kernel.bin --command-line="console=ttyS0,115200" && kexec -e'
    ```
 5. **2-Minute Recovery Backstop:** Because `mtd0` is never modified, any bad `kexec` kernel clears on a simple power cycle — and `'x'` (`Zx` at boot) remains available on `J431` at every cold boot.
+
+## 6. Check a start from saved storage
+
+The earlier steps run code in temporary memory. For a start from storage, the first program must also find the saved file, read its layout and pass control to the next program. [Case 8](../case-studies/cs-08-three-stage-bootram-trx-and-cache-flush-traps.md) shows how a file layout error can break this path.
+
+From the course folder, run these offline checks. They make no changes to a board.
+
+```sh
+python3 labs/lab-09-restart/solution/test_lab.py
+python3 labs/lab-10-final-check/solution/test_lab.py
+```
+
+1. Find the change from `trial` to `old` at three failures. Three is a teaching example. Case 8 describes a different limit.
+2. Compare the rows for versions A and B. Record the version that actually ran alongside the one you expected.
+3. Find a row where the right version ran but the wire check failed. Use [the switch lab](../labs/lab-07-switch/README.md) to test a possible reason.
+4. Complete the [restart report](../capstone/README.md#restart-report). Keep the result marked as simulated. A laptop run cannot certify a board.
