@@ -76,7 +76,7 @@ In addition to the core outcomes, graduate/honors students will be able to:
 | 05 | [Module 05: Multiplexed Serial Buses (TDM/CSI) & Embedded Linux Driver Architecture](./modules/05-multiplexed-serial-buses-and-driver-architecture/lesson.md) | Lesson | 4-wire TDM+CSI multiplexing (`FSC`/`PCLK`/`TXD`/`RXD`), clocks-before-reset PLL invariants, mailbox FIFO flow control, Linux SPI/ASoC layering | 55 min |
 | L5 | [Lab 05: CSI Bus Framer & Virtual SLIC Bring-Up Simulator](./labs/lab-05-csi-mailbox-and-tdm-framing-simulator/README.md) | Hands-On Lab | Implement `0x7e`/`0xbe` CSI framing (4B padding quirk), clock-first DXS101 bring-up, halfword-swapped 32-bit mailbox RPCs & ESD fault drills | 45–60 min |
 | REF | [Hardware & Register Blueprint](./reference/hardware-blueprint.md) & [Reproduction Cookbook](./reference/reproduction-cookbook.md) | Reference | Full `EN7528`/`TC3162` register map (`UART`, `GIC`, `SCU_958`, `PCM1`/`CSI`), `DXS101` protocol, 2024 config headers, 13-partition table & bench commands | As needed |
-| CS | [Real-World Case Studies ("Break & Fix")](./case-studies/README.md) | Break & Fix | 7 sanitized postmortems: UART RX/`0x5a` gate, FIFO flooding, `0xFF` cal + `KV` leak, 8B wrap + L1 cache, GIC EIC first-IRQ crash, `SCU_958` + 2-plane NAND aliasing, and 2-bank drift + 3-layer config crypto | 110 min |
+| CS | [Real-World Case Studies ("Break & Fix")](./case-studies/README.md) | Break & Fix | 8 sanitized postmortems: UART RX/`0x5a` gate, FIFO flooding, `0xFF` cal + `KV` leak, 8B wrap + L1 cache, GIC EIC first-IRQ crash, `SCU_958` + 2-plane NAND aliasing, 2-bank drift + 3-layer config crypto, and 3-stage `bootram` TRX + `.MIPS.abiflags` trap | 125 min |
 | CP | [Capstone Project](./capstone/README.md) | Mini-Project | Build a Two-Stage Bootstrapping & Board-Port Verification Suite (Stage-1 -> Fast Loader -> Manifest Gate) | 3–5 hrs |
 
 ---
@@ -105,6 +105,6 @@ In addition to the core outcomes, graduate/honors students will be able to:
 2. Read each module's `lesson.md` and answer `check-yourself.md` before expanding the solutions.
 3. Work through each lab inside `labs/<lab-name>/starter/`, verify every checkpoint with `python3 test_lab.py`, and explore the **Tinker & Explore** prompts before comparing against `solution/`.
 4. Keep [reference/hardware-blueprint.md](./reference/hardware-blueprint.md) and [reference/reproduction-cookbook.md](./reference/reproduction-cookbook.md) open whenever you want exact register bitfields, disassembly addresses, or real-bench steps.
-5. Study the seven postmortems in [case-studies/README.md](./case-studies/README.md) and tackle [capstone/README.md](./capstone/README.md).
+5. Study the eight postmortems in [case-studies/README.md](./case-studies/README.md) and tackle [capstone/README.md](./capstone/README.md).
 
 See [COURSE_LOG.md](./COURSE_LOG.md) for how this course grew out of real hardware bring-up and reverse-engineering sessions.

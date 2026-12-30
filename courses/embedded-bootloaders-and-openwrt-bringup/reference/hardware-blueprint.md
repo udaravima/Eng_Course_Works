@@ -154,3 +154,21 @@ $$\text{timer\_freq} = \frac{\text{hbus\_MHz}}{2}\text{ ticks}/\mu\text{s}, \qqu
 | :--- | :--- | :--- | :--- |
 | **Live Flash DB** (`/configs/config_encryption.cfg` on `mtd4`) | `0x00124124`, `dsz`, `crc32`, `usz`, `ver` | Individually encrypted with per-device **`key11`**: `Base64(0xff \|\| salt8 \|\| AES-256-CBC(val + '\0'))`, `PBKDF2-HMAC-SHA256(key11, salt8, iter=10, dklen=48)` | `zlib` → `0xff \|\| salt8 \|\| AES-256-CBC`, `PBKDF2-HMAC-SHA256(key10, salt8, iter=10, dklen=48)` (`key10`/`key11` derived via `PBKDF2(src0 \|\| src1 \|\| src4, "keyN", iter=100, dklen=64)` Base64 `[:64]`) |
 | **Web-UI Export** (`config.cfg`) | `0x00123123`, `dsz`, `crc32`, `usz`, `fw_magic = 0xfffffffe` | Decrypted to **plaintext** inside the XML prior to compression | `zlib` → `salt4 (4 B) \|\| tag16 (16 B) \|\| AES-256-GCM(ct)`, `PBKDF2-HMAC-SHA256(SHA-512(SN_UPPER \|\| key7_2 \|\| [key18] \|\| OPID \|\| Mnemonic), salt4, iter=10, dklen=44)` (`key[0:32]`, `nonce[32:44]`) + 32-byte static AAD |
+
+---
+
+## 9. Stage-2 3-Stage `bootram` `HDR2` TRX & `flag` Struct Reference
+
+| Structure / Offset | Size | Value / Formula | Purpose |
+| :--- | :---: | :--- | :--- |
+| `HDR2` `+0x00` | 4 B | `"HDR2"` (`0x32524448` LE) | TRX magic verified by Stage-2 (`0x83fb6a60`, no boot-time RSA) |
+| `HDR2` `+0x04` | 4 B | `280` (`0x118`) | Vendor extended header length |
+| `HDR2` `+0x08` | 4 B | `0x400000` (4 MiB) | Total padded partition length covered by header + body |
+| `HDR2` `+0x0c` | 4 B | `~CRC32(body) & 0xffffffff` | Inverted IEEE CRC32 (`JAMCRC`) over bytes `[280 .. 0x400000)` |
+| `HDR2` `+0x50` | 4 B | `0x1000` (4096 B dummy zeros) | Stage-2 flushes `kernel_size * 4` = `16 KiB` at `0x81f00000` before `jalr` |
+| `HDR2` `+0x7c` | 4 B | `0x80002000` | Legacy load address field |
+| `HDR2` `+0x9c` | 4 B | `bootram_size` | Byte length of LZMA-alone (`5d 00 00 80 00` + 64-bit LE size) decompressed from `+280+kernel_size+rootfs_size` to `0x81f00000` |
+| `flag` `+0x04` | 4 B | `0` = `image0`, `1` = `linux` | Active A/B OS bank selector (124 B plain struct, no checksum) |
+| `flag` `+0x10` | 4 B | `0`..`8` (rollback at `9`) | `boot_fail_num` incremented by Stage-2 on every boot; cleared by init script on healthy boot |
+| `flag` `+0x38` | 4 B | `0x00000000` = UART ON | `serial_disable` (`0xffffffff` disables UART via `SCU_284` bits 28–29) |
+| `flag` `+0x3c` | 8+ B | `"Bootbase..."` | Signature string verified before writing `flag`/`flagback` |
