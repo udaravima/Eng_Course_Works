@@ -6,5 +6,5 @@
   "status": "Draft",
   "level": "Undergrad Core + Hobbyist/Repro + Grad/Honors",
   "prerequisites": "[Foundations (00)](./foundations/README.md), basic Python 3",
-  "tags": ["subprocess", "event-loop", "asyncio", "timeouts", "pipes", "reliability"]
+  "tags": ["subprocess", "event-loop", "asyncio", "timeouts", "pipes", "reliability", "data-freshness"]
 }
