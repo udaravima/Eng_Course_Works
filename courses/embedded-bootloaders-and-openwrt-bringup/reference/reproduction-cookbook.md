@@ -66,19 +66,22 @@ received len=0x00010000
 
 ---
 
-## 4. Phase C: Stage-1 Fast Bootstrapper & Live Hardware Capture
+## 4. Phase C: Stage-1 Fast-UART Loader (`576,000` Baud) & Mainline Linux RAM Boot
 
-1. **Escape `20 ms` `0x5a` XMODEM:** Upload a 1-packet (`128 B`, `0x5a`-free) MIPS32 **Stage-1 raw-UART loader** to `0x80080000` (takes `~3 s`). Stage 1 polls `(LSR & 0x01)` directly at full UART speed (`115200`–`460800` baud, no `0x5a` prefix), reads `[uint32_le len][uint32_le crc32][payload]` into `0x80100000`, flushes L1 caches (`synci`), and jumps to Stage 2 (RAM **U-Boot** or OpenWrt `econet/en7528` `initramfs`).
-2. **Capture the Live Board Port Kit (Read-Only):** Once on a live root shell, copy these artifacts to your untracked offline vault:
+1. **Upload Stage-1 (`~10 s`, zero flash writes):** Pad the `1,484 B` MIPS32r2 `stage1_loader.bin` to `64 KiB` and upload via `FifoShadowEncoder(depth=8)` XMODEM-1K to `0x80080000`.
+2. **Self-Relocate & Boost UART0 `5×`:** Stage-1 copies itself to `0x83f00000` (63 MiB mark — safely clear of `vmlinuz.bin` at `0x80020000` and uncompressed Linux at `0x81000000..0x81ff8550`), flushes L1 D/I caches (`cache 0x19` + `cache 0x10` + `jr.hb`), prints `S1 OK 24=00000000 28=00000004 2c=ea00fde8`, and exposes raw LSR-polled commands (`'P'` ping, `'R'`/`'W'` read32/write32, `'C'` live CP0 dump, `'L'` raw stream + 32-bit FNV-1a checksum, `'G'` cache flush + GIC/CP0 cleanup + jump).
+3. **Stream a 7.18 MiB OpenWrt `initramfs` in `~128 s`:** Writing `XINCLKDR = 1` (`0xbfbf0028`) switches UART0 cleanly from `115,200` to **`576,000` baud (`54.5 KiB/s`)**; after FNV-1a verification, writing `XINCLKDR = 4` restores `115,200` baud cleanly for the Linux console.
+4. **Clean GIC EIC + Shadow Register Sets Before Jumping to Linux (`'G'`):** Loop `vpe = 0..3` via `GIC_VL_OTHER` (`0xbf8c8080`) to clear `GIC_VO_CTL.EIC` (bit 0 at `0xbf8cc000`), mask stale GIC IRQs, and zero all 64 `GIC_VO_EIC_SHADOW_SET` entries (`0xbf8cc100..0xbf8cc1fc`), then clear `CP0.SRSCtl`/`SRSMap`/`Cause`/`Status` and `eret` to `CSS = 0` before `jr.hb 0x80020000` (see [CS-05](../case-studies/cs-05-gic-eic-shadow-register-set-first-irq-crash.md)).
+5. **Verify Live OpenWrt 6.18.x Root Shell & Capture Board Facts (Read-Only):**
    ```sh
-   cat /proc/mtd > /tmp/mtd.txt
-   cat /proc/bus/pci/devices > /tmp/pci_devices.txt
-   cat /sys/kernel/debug/gpio > /tmp/gpio_map.txt 2>/dev/null
-   # Save vendor board GPIO/LED/switch config & live Wi-Fi eFuse/EEPROM blobs:
-   cp /usr/cfg/hcfg/*.cfg /tmp/ 2>/dev/null
-   hexdump -C /sys/bus/pci/devices/0000:01:00.0/config > /tmp/pcie_rc0.txt
-   hexdump -C /sys/bus/pci/devices/0000:02:00.0/config > /tmp/pcie_rc1.txt
+   lspci -nn
+   cat /proc/mtd
+   ip link
+   iw phy | grep -E "Wiphy|Band"
+   ls -la /sys/kernel/debug/ieee80211/phy*/mt76/
+   cat /sys/kernel/debug/gpio
    ```
+   *(Confirmed live on first boot: all 4 MIPS 1004Kc CPUs, 432 MiB RAM, all 13 read-only SPI-NAND MTD partitions with Micron BMT/BBT `163`, USB 3.1 xHCI, and both PCIe Wi-Fi radios `14c3:7603` + `14c3:7663` with firmware loaded.)*
 
 ---
 

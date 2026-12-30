@@ -75,12 +75,18 @@
 | `0xbfbf0008` | `CR_UART_IIR` / `FCR` | Written `0x0f` at `0x80001c76` → enables **16-byte RX/TX FIFOs** and resets both FIFOs |
 | `0xbfbf000c` | `CR_UART_LCR` | `0x80` (`DLAB=1`) during baud setup; `0x03` (`8N1`) during normal operation |
 | `0xbfbf0014` | `CR_UART_LSR` | Bit `0` (`0x01`) = `DR` (Data Ready); Bit `5` (`0x20`) = `THRE` (TX Holding Register Empty) |
-| `0xbfbf0024` | `CR_UART_XYD` | Fractional baud-rate multiplier/divider register |
+| `0xbfbf0024` | `CR_UART_MISC` | Live value `0x00000000` at `115200` baud |
+| `0xbfbf0028` | `CR_UART_XINCLKDR` | Clock divider: `4` (`div = 10`, `115,200` baud) → write **`1`** (`div = 2`) for exact **`5×` (`576,000` baud, `0.000%` error)**; write `4` to restore `115,200` |
+| `0xbfbf002c` | `CR_UART_XYD` | Fractional baud-rate multiplier/divider (`0xea00fde8` = `59904 / 65000` at `hbus = 225 MHz`) |
 | `0xbfbf0100` | `CR_TIMER_CTL` | Written `0x00000000` at `0x80000468` right before `jalr 0x80080000` to stop timers |
 | `0xbfbf010c` | `CR_TIMER1_LDV` | Timer 1 reload value (`500 × hbus_MHz × 10` = `10 ms` period, set at `0x800071b4`) |
 | `0xbfbf0110` | `CR_TIMER1_CVR` | Timer 1 current down-counter value (`read_timer1()` @ `0x80007240`), ticks at `hbus_MHz / 2` MHz |
-| `0xbfb00284` | `CR_CHIP_SCU_CLK` | Bits `[19:10]` (`(reg << 12) >> 22` @ `0x80001c60`) = `hbus_MHz`; Bit `28` (`0x10000000`) = TX mute flag |
-| `0xbf8c0300` | `CR_INTC_MASK0/1` | `0xbf8c0300` & `0xbf8c0304` written `0xffffffff` at `0x8000045c` before `jalr 0x80080000` |
+| `0xbfb00284` | `CR_CHIP_SCU_CLK` | Live value `0x02038400` → Bits `[19:10]` = `225 MHz` (`hbus_MHz`); Bit `28` (`0x10000000`) = TX mute flag |
+| `0xbf8e0080` | `GCR_GIC_BASE` | MIPS Coherence Manager GIC base register (live value `0x1f8c0001`: GIC enabled at `0x1f8c0000`) |
+| `0xbf8c0300` | `GIC_SH_RMASK0/1` | Shared GIC interrupt mask-clear registers (`0xbf8c0300` & `0xbf8c0304`, write `0xffffffff` to mask all shared IRQs) |
+| `0xbf8c8000` | `GIC_VL_CTL` | VPE-Local Control: Bit `0` = `GIC_VX_CTL_EIC`. Block A (`0xbfc00f44`) sets `EIC = 1` (`0x0000001f`) on all 4 VPEs — **must clear bit 0 before booting Linux!** |
+| `0xbf8c8080` | `GIC_VL_OTHER` | VPE-Other selector (`0..3`): selects which VPE appears in the `0xbf8cc000` (`GIC_VO_*`) window |
+| `0xbf8c8100` | `GIC_VL_EIC_SHADOW_SET[n]` | Per-vector EIC shadow register set (`0xbf8c8100 + 4*n`, `n = 0..63`; mirrored at `0xbf8cc100` for VPE-Other). Zero all 64 entries across VPEs `0..3` before Linux handoff |
 
 ### Exact Timeout Equations (`0x80005cbc`)
 $$\text{timer\_freq} = \frac{\text{hbus\_MHz}}{2}\text{ ticks}/\mu\text{s}, \qquad \text{target\_ticks}(a_0) = \left(\frac{\text{hbus\_MHz}}{2}\right) \times a_0 \times 10{,}000 \implies T(a_0) = 10\text{ ms} \times a_0$$
@@ -108,3 +114,43 @@ $$\text{timer\_freq} = \frac{\text{hbus\_MHz}}{2}\text{ ticks}/\mu\text{s}, \qqu
 | `0x80005d44` | `MIPS16e` | `xmodemReceive(cb)` | Georges Menie XMODEM-CRC/1K receiver; **note `0x80005d8e` has no `default:` start-byte reject!** |
 | `0x80005f10` | `MIPS16e` | `receive_image(dst,0)` | Sets `*0x8000e1e0 = dst` (`0x80080000`), registers UART callbacks, invokes `0x80005d44` |
 | `0x800093b0` | `MIPS16e` | `verify_flash_img` | eFUSE + RSA/AES/HMAC checks — **called only for flash images, NEVER by `0x80000360`** |
+
+
+---
+
+## 6. Live Hardware Enablement Registers: Ethernet (`SCU_958`), Dual-Bank Flags & Voice (`PCM1`/`CSI` + `DXS101`)
+
+### 6.1 Ethernet Frame-Engine Reset Gate & Live Wi-Fi Calibration Offsets
+- **`SCU_958` (`0x1fb00958` / `0xbfb00958`), Bit `0`:** Undocumented Hardware Forwarding Engine reset/isolation bit left asserted on cold Block-B RAM boots (Stage-2 bypassed). Clearing `BIT(0)` unlocks `econet_eth` (`1fb50000.ethernet`) and `mt7530-mmio` (`1fb58000.ethernet-switch`) at `1Gbps/Full` across `lan1`–`lan4` (PHYs `0x09`–`0x0c`).
+- **2-Plane `MT29F2G01` SPI-NAND Live Dump:** `READ FROM CACHE` requires bit `12` of the 16-bit column address to carry `block_num & 1` (Plane Select). Reading live via Linux `spi-nand` recovers the real MediaTek Wi-Fi calibration blobs on odd-numbered `extfs` eraseblocks:
+  - 2.4 GHz `MT7603E` (`0000:01:00.0`, `14c3:7603`): `extfs + 0xa0044`, length `0x400` bytes.
+  - 5 GHz `MT7663` (`0001:01:00.0`, `14c3:7663`): `extfs + 0xe0044`, length `0x4da8` bytes.
+- **Stage-2 Dual-Bank `HDR2` & `mtd8` Flag Struct:**
+  - `HDR2` TRX header is **280 bytes (`0x118`)** (decompresses kernel to `0x80002000`).
+  - `mtd8`/`mtd9` (`flag`/`flagback`) holds a 124-byte raw struct (no checksum): offset `+0x10` = `boot_fail_num` (auto-rolls back to the other OS bank after 9 failures); offset `+0x38` = `serial_disable` (`0xffffffff` disables UART; `0x00000000` keeps boot UART permanently enabled without modifying `mtd0`).
+
+### 6.2 EN7528 PCM1 (`0x1fbd0000`) & CSI (`0x1fbd1000`) + MaxLinear DXS101 SLIC Map
+
+| Physical Addr | Block / Register | Purpose / Bitfields |
+| :--- | :--- | :--- |
+| `0x1fa2015c` | `CHIP_SCU` `REG_PON_I2C_MODE` | `BIT(19)` = `"pcm1"` (`GPIO 12–15`: `FSC`/`PCLK`/`TXD`/`RXD`); `BIT(16)` = `"pcm_spi_rst"` (`GPIO 2` = `RESETQ`). `GPIO 1` is `red:power` LED (CSI polling mode, no external IRQ pin). |
+| `0x1fbd0000` | `PCM1` `pcmCtrl` | Master PCM/TDM control (default `0x0500040a`); **must drive `8 kHz FSC` + `2.048/4.096 MHz PCLK` BEFORE releasing `RESETQ`** (`≥ 20 µs` low, `≥ 2.0 ms` PLL lock wait) or DXS101 trips ESD. |
+| `0x1fbd0004..20` | `txTimeSlotCfg0..3`, `rxTimeSlotCfg0..3` | 8-channel TX/RX TDM timeslot assignments |
+| `0x1fbd0024..40` | `ISR`, `INTMask`, `tx/rxPolling`, `tx/rxRingBaseAddr`, `txrxRingSizeAndOff`, `txRxDMA` | 29-bit physical DMA ring bases; stride `9` words (`36 B`), `15` descs (`0x9f` = `540 B`); `txRxDMA` bit 0 = TX, bit 1 = RX |
+| `0x1fbd1004` | `CSI_TX_DATA` | Write 8-bit command/payload byte to start TX |
+| `0x1fbd1008` | `CSI_CTRL_STAT` | Write `BIT(0)` (`0x1`) to clock in 1 RX byte; poll `BIT(1)` (`0x2`) for TX complete (W1C); poll `BIT(2)` (`0x4`) for RX ready (W1C) |
+| `0x1fbd100c` | `CSI_RX_DATA` | Read 8-bit received byte after `BIT(2)` asserts |
+
+**DXS101 (`PEF32001VSV12`, `IBB12` 12 V buck-boost) CSI Framing & Host Registers:**
+- **Write (`0x7e`):** `[0x7e, reg, payload...]` (`<= 4` payload bytes per burst, big-endian 16-bit halfwords; **CSI quirk:** 2-byte writes to `reg != 0x14` duplicate the halfword to 4 payload bytes).
+- **Read (`0xbe`):** `[0xbe, reg]` then read `<= 4` payload bytes (big-endian `>H`).
+- **Registers:** `0x06` `SYS_CTRL` (`0x0084` = soft reset retaining CSI mode), `0x08` `IRQ_MASK0` (`0x0801`), `0x0a` `IRQ_MASK1` (`0x0300`), `0x10` `IRQ_STAT`, `0x12` `IRQ_ACK`, `0x14` `MBX_FIFO` (halfword-swapped 32-bit mailbox words), `0x18` `MBX_STAT` (`[7:0] << 1` = free inbox bytes; `[15:8]` = outbox 16-bit words), `0x20` `BOOT_CFG` (`0x0003` download / `0x0000` normal), `0x24` `BOOT_STAT` (poll until `(val & 0xff) >= 0x10`).
+
+---
+
+## 7. 2024 (`BBDR2404`) Configuration Container & Key-Hierarchy Formats (Sanitized)
+
+| Container | Header Magic (`<5I` LE) | Inner Secret XML Fields (`ckn="key3"`) | Outer Compression & Cipher |
+| :--- | :--- | :--- | :--- |
+| **Live Flash DB** (`/configs/config_encryption.cfg` on `mtd4`) | `0x00124124`, `dsz`, `crc32`, `usz`, `ver` | Individually encrypted with per-device **`key11`**: `Base64(0xff \|\| salt8 \|\| AES-256-CBC(val + '\0'))`, `PBKDF2-HMAC-SHA256(key11, salt8, iter=10, dklen=48)` | `zlib` → `0xff \|\| salt8 \|\| AES-256-CBC`, `PBKDF2-HMAC-SHA256(key10, salt8, iter=10, dklen=48)` (`key10`/`key11` derived via `PBKDF2(src0 \|\| src1 \|\| src4, "keyN", iter=100, dklen=64)` Base64 `[:64]`) |
+| **Web-UI Export** (`config.cfg`) | `0x00123123`, `dsz`, `crc32`, `usz`, `fw_magic = 0xfffffffe` | Decrypted to **plaintext** inside the XML prior to compression | `zlib` → `salt4 (4 B) \|\| tag16 (16 B) \|\| AES-256-GCM(ct)`, `PBKDF2-HMAC-SHA256(SHA-512(SN_UPPER \|\| key7_2 \|\| [key18] \|\| OPID \|\| Mnemonic), salt4, iter=10, dklen=44)` (`key[0:32]`, `nonce[32:44]`) + 32-byte static AAD |
