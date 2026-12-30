@@ -1,0 +1,25 @@
+"""Small teaching model. All observations are fictional."""
+def check(cold, version, wired, copied):
+    # TODO: Return the first missing check in order of restart, version, wire and radio data. Return checks passed if all pass.
+    return None
+
+
+examples = [
+    ((True, 'A', True, True), 'version'),
+    ((True, 'B', False, True), 'wire'),
+    ((False, 'B', True, True), 'restart'),
+    ((True, 'B', True, False), 'radio data'),
+    ((True, 'B', True, True), 'checks passed'),
+]
+
+if __name__ == "__main__":
+    for inputs, expected in examples:
+        result = check(*inputs)
+        if result is None:
+            print("Start here: edit check() and run again.")
+            break
+        if result != expected:
+            raise AssertionError(f"Input {inputs} gave {result!r}. Expected {expected!r}.")
+        print(inputs, "->", result)
+    else:
+        print("All examples passed")

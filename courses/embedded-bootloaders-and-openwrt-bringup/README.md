@@ -60,6 +60,18 @@ In addition to the core outcomes, graduate/honors students will be able to:
 
 ---
 
+## Follow a router through a restart
+
+Start with [setup](setup/README.md). For a plain English introduction, read these five short lessons in order. Each lab uses only made-up data. Run the commands in its own guide. Finish with the [restart report](capstone/README.md#restart-report).
+
+| Step | Lesson | Laptop lab |
+|---|---|---|
+| 06 | [How Linux finds a chip](modules/06-device-tree/lesson.md) | [Try it](labs/lab-06-device-tree/README.md) |
+| 07 | [Why a wired port can light up and still pass no data](modules/07-switch/lesson.md) | [Try it](labs/lab-07-switch/README.md) |
+| 08 | [Why a Wi-Fi driver needs factory measurements](modules/08-calibration/lesson.md) | [Try it](labs/lab-08-calibration/README.md) |
+| 09 | [Will the software survive a restart?](modules/09-restart/lesson.md) | [Try it](labs/lab-09-restart/README.md) |
+| 10 | [Final project — prove which system works](modules/10-final-check/lesson.md) | [Try it](labs/lab-10-final-check/README.md) |
+
 ## Course Roadmap
 
 | # | Module / Lab / Reference | Type | Key Concepts | Estimated Time |
@@ -103,7 +115,7 @@ In addition to the core outcomes, graduate/honors students will be able to:
 
 1. Complete [setup/README.md](./setup/README.md) and run the one-line verification check.
 2. Read each module's `lesson.md` and answer `check-yourself.md` before expanding the solutions.
-3. Work through each lab inside `labs/<lab-name>/starter/`, verify every checkpoint with `python3 test_lab.py`, and explore the **Tinker & Explore** prompts before comparing against `solution/`.
+3. For labs 1 to 5, work through each lab inside `labs/<lab-name>/starter/`, verify every checkpoint with `python3 test_lab.py`, and explore the **Tinker & Explore** prompts before comparing against `solution/`.
 4. Keep [reference/hardware-blueprint.md](./reference/hardware-blueprint.md) and [reference/reproduction-cookbook.md](./reference/reproduction-cookbook.md) open whenever you want exact register bitfields, disassembly addresses, or real-bench steps.
 5. Study the eight postmortems in [case-studies/README.md](./case-studies/README.md) and tackle [capstone/README.md](./capstone/README.md).
 
