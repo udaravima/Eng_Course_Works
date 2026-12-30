@@ -1,5 +1,7 @@
 # Engineering Course Works
 
+[Download the course authoring skill and starter kit](https://github.com/udaravima/Eng_Course_Works/releases/tag/skill-v1.0.0) · [Installation and updates](skills/README.md)
+
 <!-- STATS:START -->
 ![Courses](https://img.shields.io/badge/Courses-9-0969DA?style=for-the-badge)
 ![Modules](https://img.shields.io/badge/Modules-51-1A7F37?style=for-the-badge)
