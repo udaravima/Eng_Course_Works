@@ -18,7 +18,7 @@ This is the master index of all courses in **Engineering Course Works**. Courses
 ### 🖥️ Track A — Systems, OS & Embedded Engineering
 | Course | Content | Level | Prerequisites | Status |
 | :--- | :--- | :--- | :--- | :--- |
-| 🔌 [Embedded Bootloaders, Firmware Reverse Engineering & OpenWrt Bring-Up](./courses/embedded-bootloaders-and-openwrt-bringup/README.md)<br><sub>`courses/embedded-bootloaders-and-openwrt-bringup`</sub> | 5M · 5L · 8CS · Ref | Undergrad Core + Hobbyist/Repro + Grad/Honors | [Foundations (00)](./foundations/README.md), basic Python 3 & binary/hex fundamentals | ![Active](https://img.shields.io/badge/Status-Active-1A7F37?style=flat-square) |
+| 🔌 [Embedded Bootloaders, Firmware Reverse Engineering & OpenWrt Bring-Up](./courses/embedded-bootloaders-and-openwrt-bringup/README.md)<br><sub>`courses/embedded-bootloaders-and-openwrt-bringup`</sub> | 10M · 10L · 8CS · Ref | Undergrad Core + Hobbyist/Repro + Grad/Honors | [Foundations (00)](./foundations/README.md), basic Python 3 & binary/hex fundamentals | ![Active](https://img.shields.io/badge/Status-Active-1A7F37?style=flat-square) |
 | 🔧 [Embedded Linux and ARM64 SoC Bring-Up](./courses/embedded-linux-arm64-bringup/README.md)<br><sub>`courses/embedded-linux-arm64-bringup`</sub> | 9M · 4L · 5CS · Ref | Undergrad Core + Hobbyist/Repro + Grad/Honors | [Foundations (00)](./foundations/README.md), basic C & Python 3 | ![Active](https://img.shields.io/badge/Status-Active-1A7F37?style=flat-square) |
 | 💿 [UEFI Boot, Ventoy, and Custom Linux Diagnostic ISOs](./courses/uefi-boot-and-live-diagnostics/README.md)<br><sub>`courses/uefi-boot-and-live-diagnostics`</sub> | 3M · 2L · 2CS · Ref | Undergrad Core + Hobbyist/Repro + Grad/Honors | [Foundations (00)](./foundations/README.md), basic Linux terminal | ![Active](https://img.shields.io/badge/Status-Active-1A7F37?style=flat-square) |
 
@@ -26,6 +26,7 @@ This is the master index of all courses in **Engineering Course Works**. Courses
 | Course | Content | Level | Prerequisites | Status |
 | :--- | :--- | :--- | :--- | :--- |
 | 📡 [Embedded Linux Routers, Networking & Real-Time Telephony](./courses/embedded-routers-networking-telephony/README.md)<br><sub>`courses/embedded-routers-networking-telephony`</sub> | 8M · 6L · 7CS · Ref | Undergrad Core + Hobbyist/Repro + Grad/Honors | [Foundations (00)](./foundations/README.md), basic C & Python 3 | ![Active](https://img.shields.io/badge/Status-Active-1A7F37?style=flat-square) |
+| 🌐 [Optical Networks, GPON and Broadband Gateways](./courses/optical-networks-and-broadband-gateways/README.md)<br><sub>`courses/optical-networks-and-broadband-gateways`</sub> | 8M · 8L · 2CS · Ref | Beginner to advanced | [Foundations (00)](./foundations/README.md) | ![Active](https://img.shields.io/badge/Status-Active-1A7F37?style=flat-square) |
 
 ### 🛡️ Track C — Software Architecture, Web & Security Engineering
 | Course | Content | Level | Prerequisites | Status |
